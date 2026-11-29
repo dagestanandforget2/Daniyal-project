@@ -1,0 +1,21 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.05)
+w=whoosh(.7,300,1600,600,.5,1.0); add(w,0.0,.14,sweep(w,.3,-.2)); add(thud(95,44,.35,.2,12),0.9,.15)
+for t in (0.15,0.3): txt(t)
+for t in (2.4,2.52): txt(t)
+S0=3.6;DT=.76
+for i in range(6):
+    s=S0+i*DT; w=whoosh(.4,400,1500,700,.6,1.0); add(w,s-.42,.09,sweep(w,.4-.15*i,.2-.15*i)); add(clack(.7),s-.08,.09); txt(s,.06)
+add(whoosh(.5,300,1800,700,.5,1.0),7.85,.14)
+add(slap(),8.2,.3); add(thud(90,40,.45,.35,11),8.22,.45); add(shimmer(1.2,6200,.5),8.3,.06)
+for t in (8.3,8.42,8.6): txt(t)
+add(whoosh(.8,250,1300,500,.6,1.0),9.85,.12)
+for t in (10.2,10.32,10.5): txt(t)
+add(whoosh(.7,250,1300,500,.6,1.0),11.7,.12)
+for i in range(7): add(tick(.8),12.15+i*.13,.12)
+add(whoosh(.9,200,1200,450,.6,1.0),13.25,.14)
+for t in (13.75,13.87,14.05): txt(t)
+w=whoosh(.8,300,1500,600,.5,1.0); add(w,15.1,.14,sweep(w,-.4,.4))
+endcard(15.5)
+master('sfx.wav')
