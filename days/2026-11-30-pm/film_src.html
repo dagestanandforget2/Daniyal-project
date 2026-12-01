@@ -1,0 +1,153 @@
+<!--FONTS Gilda Display:gilda-display:latin:400:normal;Figtree:figtree:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lattice Light</title>
+<style>
+/*FONTS*/
+:root{--lime:#E8DFCF;--sand:#CBB89A;--umb:#3A2E24;--ink:#1A1714;--ox:#6E1F2A;--gold:#B88A3A;--hd:'Gilda Display',serif;--ui:'Figtree',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:linear-gradient(170deg,#EFE7D9 0%,var(--lime) 45%,#D9CDB8 100%)}
+#wall{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(120,95,60,.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(120,95,60,.045) 0 1px,transparent 1px 96px)}
+.st3d{position:absolute;inset:0;perspective:1700px;perspective-origin:270px 330px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f6f1e6 0 4.5px,#d8cfbc 4.5px 7.5px)}
+.papery{background:repeating-linear-gradient(to bottom,#f6f1e6 0 4.5px,#d8cfbc 4.5px 7.5px)}
+#shadow{position:absolute;left:120px;top:585px;width:330px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(58,46,36,.45),rgba(58,46,36,0))}
+#lat{position:absolute;left:-400px;top:-400px;width:1340px;height:1760px;opacity:.5;
+ background:radial-gradient(circle at 50% 50%,transparent 0 15px,rgba(58,46,36,.55) 16px 20px,transparent 21px) 0 0/44px 44px,
+ radial-gradient(circle at 50% 50%,rgba(58,46,36,.5) 0 5px,transparent 6px) 22px 22px/44px 44px,
+ repeating-linear-gradient(45deg,transparent 0 27px,rgba(58,46,36,.32) 27px 31px),repeating-linear-gradient(-45deg,transparent 0 27px,rgba(58,46,36,.32) 27px 31px)}
+#dim{position:absolute;inset:0;background:#2a2018;opacity:0}
+#sun{position:absolute;left:-600px;top:-300px;width:520px;height:1700px;opacity:0;mix-blend-mode:screen;
+ background:linear-gradient(to right,rgba(255,214,150,0),rgba(255,214,150,.55) 35%,rgba(255,236,200,.75) 50%,rgba(255,214,150,.55) 65%,rgba(255,214,150,0))}
+#scrim{position:absolute;left:0;top:598px;width:540px;height:362px;background:linear-gradient(to bottom,rgba(232,223,207,0),rgba(232,223,207,.96) 16%,#E8DFCF)}
+#mark{position:absolute;left:44px;top:620px;width:34px;height:2px;background:var(--ox)}
+.h{position:absolute;left:44px;top:634px;font-family:var(--hd);font-weight:400;font-size:42px;line-height:1.04;color:var(--ink);white-space:nowrap;letter-spacing:-.2px}
+.h .b{color:var(--ox)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:45px;width:410px;font-family:var(--ui);font-weight:400;font-size:15.5px;line-height:1.36;color:#5A4A3A;opacity:0}
+.note b{font-weight:600;color:var(--ink)}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--lime)}
+#end:before{content:'';position:absolute;left:30px;right:30px;top:30px;bottom:30px;border:1.5px solid var(--gold);border-radius:240px 240px 6px 6px}
+#lgo{position:absolute;left:180px;top:170px;width:180px;height:180px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:var(--ox);color:#F4ECDD;font-family:var(--ui);font-weight:600;font-size:22px;padding:17px 40px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF1D2;opacity:0}
+#grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="wall"></div>
+ <div id="shadow"></div>
+ <div class="st3d"><div class="cam" id="cam"></div></div>
+ <div id="lat"></div>
+ <div id="dim"></div>
+ <div id="sun"></div>
+ <div id="scrim"></div>
+ <div id="mark"></div>
+
+ <div class="sc" data-o="2.6">
+  <div class="h"><span class="ln"><span data-r="-0.6">Sharh Thalathat al-Usul,</span></span><span class="ln"><span data-r="-0.55" class="b">in Arabic hardcover.</span></span></div>
+  <div class="note" style="top:728px" data-n="-0.45">By <b>Shaykh Muhammad ibn Salih al-Uthaymeen.</b></div>
+ </div>
+ <div class="sc" data-o="4.85">
+  <div class="h"><span class="ln"><span data-r="2.8">Series number four,</span></span><span class="ln"><span data-r="2.9" class="b">in the top panel.</span></span></div>
+  <div class="note" style="top:728px" data-n="3.05">The Shaykh's collected works, numbered ٤ on the cover.</div>
+ </div>
+ <div class="sc" data-o="7.05">
+  <div class="h"><span class="ln"><span data-r="5.0">Black boards,</span></span><span class="ln"><span data-r="5.1" class="b">gold in the light.</span></span></div>
+ </div>
+ <div class="sc" data-o="9.3">
+  <div class="h"><span class="ln"><span data-r="7.25">The title, set on</span></span><span class="ln"><span data-r="7.35" class="b">an oxblood panel.</span></span></div>
+  <div class="note" style="top:728px" data-n="7.55">شرح ثلاثة الأصول</div>
+ </div>
+ <div class="sc" data-o="11.45">
+  <div class="h"><span class="ln"><span data-r="9.5">Muhammad ibn Salih</span></span><span class="ln"><span data-r="9.6" class="b">al-Uthaymeen.</span></span></div>
+ </div>
+ <div class="sc" data-o="13.4">
+  <div class="h"><span class="ln"><span data-r="11.65">Gold tooling</span></span><span class="ln"><span data-r="11.75" class="b">down the spine.</span></span></div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="13.6">From the Shaykh's</span></span><span class="ln"><span data-r="13.7" class="b">Charitable Foundation.</span></span></div>
+ </div>
+
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:390px;font-family:var(--hd);font-size:48px;color:var(--ink)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:458px;font-size:17px;color:#6A5A48">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:516px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:610px;font-size:16px;color:var(--ox);font-weight:600">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.4,.85],.55,.75);
+var cam=$('cam'),bk=makeBook(cam,'sth');
+var gl=el('','left:0;top:0;width:100%;height:100%;pointer-events:none',bk.f.front);
+gl.style.background='linear-gradient(120deg,rgba(255,230,160,0) 40%,rgba(255,236,180,.6) 50%,rgba(255,230,160,0) 60%)';
+gl.style.backgroundSize='300% 100%';gl.style.opacity=0;
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var BH=294,BW=210,CT=480;
+function Y(f,s,sy){return sy-CT-(f-.5)*BH*s}
+function X(f,s){return -(f-.5)*BW*s}
+var B0=-150;
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -34,B0+26,-34,5,1.62],
+ [1.2, -4,B0,-8,2,1.74],
+ [2.6, 0,B0,-3,1,1.76],
+ [3.2, X(.33,3.0),Y(.17,3.0,330),0,0,3.0],
+ [4.6, X(.33,3.0)+6,Y(.17,3.0,330),0,0,3.0],
+ [5.1, 0,B0+4,0,0,1.72],
+ [6.9, 0,B0+4,0,0,1.74],
+ [7.45,X(.43,2.35),Y(.44,2.35,340),0,0,2.35],
+ [9.1, X(.43,2.35)-4,Y(.44,2.35,340),0,0,2.35],
+ [9.65,X(.42,2.9),Y(.66,2.9,330),0,0,2.9],
+ [11.3,X(.42,2.9)+4,Y(.66,2.9,330),0,0,2.9],
+ [11.9,0,B0,-84,0,1.74],
+ [13.3,0,B0-4,-80,1,1.78],
+ [13.9,10,B0,-28,3,1.7],
+ [15.0,0,B0-4,-22,2,1.74],
+ [18,0,B0-4,-22,2,1.74]];
+var HIT=5.75;
+window.__seek=function(t){
+  var a=keyed(KEY,t),g=1;
+  // hero: room dims 5.0-5.4, sun shaft sweeps 5.3-6.4, gold flares on HIT
+  var dimv=sm((t-5.0)/.35)*(1-sm((t-5.8)/.5));
+  $('dim').style.opacity=dimv*.42;
+  g*=1-dimv*.35;
+  var sp=io(cl((t-5.25)/1.2));
+  $('sun').style.opacity=t>5.2&&t<6.6?Math.sin(cl((t-5.2)/1.4)*Math.PI)*.95:0;
+  $('sun').style.transform='rotate(24deg) translateX('+lerp(0,1500,sp)+'px)';
+  var k=t-HIT;
+  if(k>0)g+=.28*Math.exp(-k*3);
+  var tilt=k>-.5&&k<1.2?Math.sin(cl((k+.5)/1.7)*Math.PI)*-10:0;
+  var ex=ic((t-15.0)/.6);
+  var sh=t<.6?Math.sin(t*20)*Math.exp(-t*6)*3:0;
+  pose(bk,{x:a[0],y:a[1]+sh-ex*120,z:0,ry:a[2]+tilt,rx:a[3],s:a[4],g:g,op:1,hide:ex>.99});
+  $('shadow').style.opacity=(1-sm((a[4]-1.9)/.3))*(1-ex);
+  var gp=cl((t-5.6)/.9);gl.style.opacity=t>5.55&&t<6.55?Math.sin(gp*Math.PI):0;gl.style.backgroundPosition=(100-gp*100)+'% 0';
+  $('flash').style.opacity=k>0?.35*Math.exp(-k*6):0;
+  // lattice shadow drifts slowly, jumps with the sun
+  var lx=-t*6-sp*60,ly=t*3;
+  $('lat').style.transform='rotate(-18deg) translate('+lx+'px,'+ly+'px)';
+  $('lat').style.opacity=.42*(1-ex)+(dimv*.25);
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  $('mark').style.opacity=t<15?1:1-sm((t-15)/.2);
+  // end card: limestone arch panel rises from the bottom
+  var ep=io((t-15.0)/.65);
+  $('end').style.transform='translateY('+((1-ep)*101)+'%)';
+  var st=t-15.65;
+  var lq=oc(st/.5);$('lgo').style.opacity=cl(st/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.95],['e2',16.1],['e3',16.3],['e4',16.6]].forEach(function(o){var q=oc((t-o[1])/.45);var el_=$(o[0]);el_.style.opacity=cl((t-o[1])/.2);el_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>17.0?((t-17.0)%1.4)/1.4:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>
