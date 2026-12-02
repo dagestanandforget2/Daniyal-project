@@ -1,0 +1,151 @@
+<!--FONTS Petrona:petrona:latin:800:normal;Petrona:petrona:latin:700:italic;Public Sans:public-sans:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Full Circle</title>
+<style>
+/*FONTS*/
+:root{--saf:#E2A12C;--saf2:#B97E17;--ink:#17110C;--ch:#4A1422;--pap:#F7EEDC;--hd:'Petrona',serif;--ui:'Public Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(circle at 50% 34%,#F0B544 0%,var(--saf) 38%,var(--saf2) 100%)}
+#ringw{position:absolute;left:20px;top:80px;width:500px;height:500px}
+#ring{position:absolute;inset:0}
+#ring text{font-family:var(--ui);font-weight:600;font-size:15.5px;letter-spacing:2.6px;fill:var(--ch)}
+.st3d{position:absolute;inset:0;perspective:1700px;perspective-origin:270px 330px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f6f1e6 0 4.5px,#d8cfbc 4.5px 7.5px)}
+.papery{background:repeating-linear-gradient(to bottom,#f6f1e6 0 4.5px,#d8cfbc 4.5px 7.5px)}
+#shadow{position:absolute;left:115px;top:572px;width:310px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,10,.5),rgba(60,30,10,0))}
+#scrim{position:absolute;left:0;top:600px;width:540px;height:360px;background:linear-gradient(to bottom,rgba(185,126,23,0),rgba(196,135,28,.95) 15%,#C4871C)}
+#mark{position:absolute;left:44px;top:614px;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ch);box-sizing:border-box}
+.h{position:absolute;left:44px;top:640px;font-family:var(--hd);font-weight:800;font-size:40px;line-height:1.05;color:var(--ink);white-space:nowrap;letter-spacing:-.6px}
+.h .b{color:var(--ch);font-style:italic;font-weight:700}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:45px;width:400px;font-family:var(--ui);font-weight:400;font-size:15.5px;line-height:1.36;color:#3A2410;opacity:0}
+.note b{font-weight:600;color:var(--ink)}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--ch);clip-path:circle(0px at 270px 330px)}
+#end:before{content:'';position:absolute;left:70px;top:130px;width:400px;height:400px;border-radius:50%;border:1.5px solid rgba(226,161,44,.55)}
+#lgo{position:absolute;left:190px;top:200px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--saf);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:22px;padding:17px 40px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF0C8;opacity:0}
+#grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="ringw"><svg id="ring" viewBox="0 0 500 500"><defs><path id="cp" d="M250,250 m-212,0 a212,212 0 1,1 424,0 a212,212 0 1,1 -424,0"/></defs>
+  <circle cx="250" cy="250" r="230" fill="none" stroke="#4A1422" stroke-width="1.5" opacity=".55"/>
+  <circle cx="250" cy="250" r="196" fill="none" stroke="#4A1422" stroke-width="1" opacity=".35"/>
+  <text><textPath href="#cp" textLength="1325" lengthAdjust="spacing">THE EXPLANATION OF AN-NAWAWI'S FORTY HADITH ✦ EXPLAINED BY SHAYKH DR. SALEH AL-FAWZAN ✦ </textPath></text></svg></div>
+ <div id="shadow"></div>
+ <div class="st3d"><div class="cam" id="cam"></div></div>
+ <div id="scrim"></div>
+ <div id="mark"></div>
+
+ <div class="sc" data-o="2.6">
+  <div class="h"><span class="ln"><span data-r="-0.6">The Forty Hadith,</span></span><span class="ln"><span data-r="-0.55" class="b">explained by al-Fawzan.</span></span></div>
+  <div class="note" style="top:736px" data-n="-0.45"><b>An-Nawawi's Forty Hadith,</b> English hardcover.</div>
+ </div>
+ <div class="sc" data-o="4.85">
+  <div class="h"><span class="ln"><span data-r="2.8">The Arabic title,</span></span><span class="ln"><span data-r="2.9" class="b">in a gold cartouche.</span></span></div>
+  <div class="note" style="top:736px" data-n="3.05">Above the English title on the cover.</div>
+ </div>
+ <div class="sc" data-o="7.05">
+  <div class="h"><span class="ln"><span data-r="5.0">Gold on black,</span></span><span class="ln"><span data-r="5.1" class="b">turned full circle.</span></span></div>
+ </div>
+ <div class="sc" data-o="9.3">
+  <div class="h"><span class="ln"><span data-r="7.25">Explained by Shaykh</span></span><span class="ln"><span data-r="7.35" class="b">Saleh al-Fawzan.</span></span></div>
+ </div>
+ <div class="sc" data-o="11.45">
+  <div class="h"><span class="ln"><span data-r="9.5">Translated by</span></span><span class="ln"><span data-r="9.6" class="b">Ibrahim Abdur-Rauf.</span></span></div>
+  <div class="note" style="top:736px" data-n="9.8">Published by <b>Dar Makkah International.</b></div>
+ </div>
+ <div class="sc" data-o="13.4">
+  <div class="h"><span class="ln"><span data-r="11.65">Title and explainer,</span></span><span class="ln"><span data-r="11.75" class="b">down the spine.</span></span></div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="13.6">One volume,</span></span><span class="ln"><span data-r="13.7" class="b">in English.</span></span></div>
+ </div>
+
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:390px;font-family:var(--hd);font-weight:800;font-size:46px;color:var(--pap)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:458px;font-size:17px;color:#E8C9A0">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:516px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:610px;font-size:16px;color:var(--saf);font-weight:600">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.3,-.4,.86],.55,.75);
+var cam=$('cam'),bk=makeBook(cam,'fh');
+var gl=el('','left:0;top:0;width:100%;height:100%;pointer-events:none',bk.f.front);
+gl.style.background='linear-gradient(120deg,rgba(255,230,160,0) 40%,rgba(255,236,180,.6) 50%,rgba(255,230,160,0) 60%)';
+gl.style.backgroundSize='300% 100%';gl.style.opacity=0;
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var BH=300,BW=207,CT=480;
+function Y(f,s,sy){return sy-CT-(f-.5)*BH*s}
+function X(f,s){return -(f-.5)*BW*s}
+var B0=-150;
+var KEY=[
+ [0,   -30,B0+30,-38,6,1.6],
+ [1.2, -4,B0,-8,2,1.72],
+ [2.6, 0,B0,-3,1,1.74],
+ [3.2, X(.5,2.7),Y(.27,2.7,360),0,0,2.7],
+ [4.6, X(.5,2.7)+6,Y(.27,2.7,360),0,0,2.7],
+ [5.1, 0,B0+4,0,0,1.7],
+ [6.9, 0,B0+4,0,0,1.72],
+ [7.45,X(.5,2.6),Y(.6,2.6,400),0,0,2.6],
+ [9.1, X(.5,2.6)-5,Y(.6,2.6,400),0,0,2.6],
+ [9.65,X(.5,2.5),Y(.76,2.5,420),0,0,2.5],
+ [11.3,X(.5,2.5)+5,Y(.76,2.5,420),0,0,2.5],
+ [11.9,0,B0,84,0,1.72],
+ [13.3,0,B0-4,80,1,1.76],
+ [13.9,-10,B0,28,3,1.68],
+ [15.0,0,B0-4,22,2,1.72],
+ [18,0,B0-4,22,2,1.72]];
+var HIT=5.85;
+window.__seek=function(t){
+  var a=keyed(KEY,t),g=1;
+  // hero: ring tightens and whips, book spins one full turn 5.2-5.85, lands, ring bursts outward
+  var sp=io(cl((t-5.15)/.7));
+  var spin=sp*360;
+  var k=t-HIT;
+  if(k>0)g+=.3*Math.exp(-k*3);
+  var hop=t>5.15&&t<HIT?Math.sin(cl((t-5.15)/.7)*Math.PI)*-26:0;
+  var squash=k>0&&k<.5?Math.sin(cl(k/.5)*Math.PI)*Math.exp(-k*4)*.05:0;
+  var ex=ic((t-15.0)/.6);
+  var sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*7:0;
+  var blur=t>5.3&&t<5.8?Math.sin(cl((t-5.3)/.5)*Math.PI)*3:0;
+  pose(bk,{x:a[0]+sh*.6,y:a[1]+hop+sh-ex*30,z:0,ry:a[2]+spin,rx:a[3],s:a[4]*(1+squash)*(1-ex*.9),g:g,op:1-sm((t-15.3)/.3),blur:blur,hide:t>15.7});
+  $('shadow').style.opacity=(1-sm((a[4]-1.9)/.3))*(1-ex)*(1-Math.abs(hop)/40);
+  var gp=cl((t-6.0)/.8);gl.style.opacity=t>5.95&&t<6.85?Math.sin(gp*Math.PI)*.9:0;gl.style.backgroundPosition=(100-gp*100)+'% 0';
+  $('flash').style.opacity=k>0?.4*Math.exp(-k*6):0;
+  // ring: slow turn, whip during hero, tighten then burst
+  var rot=t*9+io(cl((t-5.0)/1.0))*540+(t>14.9?io(cl((t-14.9)/.8))*180:0);
+  var tight=sm((t-4.95)/.35)*(1-sm((t-5.75)/.1));
+  var burst=k>0?Math.sin(cl(k/.9)*Math.PI*.5)*Math.exp(-k*2.2)*.5:0;
+  var rs=(1-tight*.12)+burst+(t<.6?(1-oc(t/.6))*.25:0);
+  var push=sm((a[4]-1.8)/.5);
+  $('ringw').style.transform='scale('+(rs*(1+push*.35))+') rotate('+rot+'deg)';
+  $('ringw').style.opacity=(1-push*.75)*(1-sm((t-15.1)/.3))*(t<.3?.4+2*t:1);
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*4)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*4)+'px)':'none';
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  $('mark').style.opacity=t<15?1:1-sm((t-15)/.2);
+  $('mark').style.transform='rotate('+rot+'deg)';
+  // end card: a cherry disc opens from the book's centre
+  var ep=io((t-15.1)/.7);
+  $('end').style.clipPath='circle('+(ep*1100)+'px at 270px 330px)';
+  var st=t-15.7;
+  var lq=oc(st/.5);$('lgo').style.opacity=cl(st/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.95],['e2',16.1],['e3',16.3],['e4',16.6]].forEach(function(o){var q=oc((t-o[1])/.45);var el_=$(o[0]);el_.style.opacity=cl((t-o[1])/.2);el_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>17.0?((t-17.0)%1.4)/1.4:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>
