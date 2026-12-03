@@ -1,0 +1,159 @@
+<!--FONTS Eczar:eczar:latin:500,800:normal;Reddit Sans:reddit-sans:latin:400,700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Side Band</title>
+<style>
+/*FONTS*/
+:root{--nv:#141A36;--nv2:#0A0E20;--ox:#6A1C26;--gd:#D8AE55;--bn:#F3ECDD;--sl:#C9B9AE;--hd:'Eczar',serif;--ui:'Reddit Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(80% 50% at 50% 33%,#26315E 0%,var(--nv) 55%,var(--nv2) 100%)}
+#rules{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 89px,rgba(216,174,85,.13) 89px 90px)}
+#cols{position:absolute;inset:0;perspective:1400px;perspective-origin:270px 400px}
+.col{position:absolute;top:0;width:90px;height:960px;transform-style:preserve-3d}
+.col .fa,.col .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.col .fa{background:url(band.jpg) repeat-y;background-size:90px 1212px;box-shadow:inset -1px 0 0 rgba(0,0,0,.5)}
+.col .fa i{position:absolute;inset:0;display:block;background:var(--nv2);opacity:0}
+.col .fb{transform:rotateY(180deg);background:linear-gradient(90deg,#5A1620,var(--ox) 30%,#73202B 70%,#5A1620);border-left:1px solid rgba(216,174,85,.55)}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 315px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+#shadow{position:absolute;left:100px;width:340px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(3,5,14,.65),rgba(3,5,14,0))}
+#dock{position:absolute;left:0;top:584px;width:540px;height:376px;background:linear-gradient(180deg,#701E29,#57151F)}
+#dock:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--gd)}
+#dock:after{content:'';position:absolute;left:0;right:0;top:7px;height:1px;background:var(--gd);opacity:.7}
+.h{position:absolute;left:34px;top:606px;font-family:var(--hd);font-weight:800;font-size:37px;line-height:1.04;color:var(--bn);white-space:nowrap;letter-spacing:-.6px}
+.h .b{color:var(--gd);font-weight:500}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:35px;width:420px;font-family:var(--ui);font-weight:400;font-size:16px;line-height:1.32;color:var(--sl);opacity:0}
+.note b{font-weight:700;color:var(--bn)}
+#lgo{position:absolute;left:190px;top:150px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gd);color:var(--nv2);font-family:var(--ui);font-weight:700;font-size:22px;padding:17px 40px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#plate{position:absolute;left:60px;top:120px;width:420px;height:560px;background:rgba(20,6,10,.55);border:1px solid rgba(216,174,85,.7);border-radius:10px;opacity:0}
+#flash{position:absolute;inset:0;background:#FFEBC0;opacity:0}
+#grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rules"></div>
+ <div id="cols"></div>
+ <div id="shadow"></div>
+ <div class="st3d"><div class="cam" id="cam"></div></div>
+ <div id="dock"></div>
+
+ <div class="sc" data-o="2.55">
+  <div class="h"><span class="ln"><span data-r="-0.62">Kashf ash-Shubuhat,</span></span><span class="ln"><span data-r="-0.58" class="b">explained by</span></span><span class="ln"><span data-r="-0.54" class="b">Ibn al-Uthaymeen.</span></span></div>
+  <div class="note" style="top:744px" data-n="-0.4"><b>Arabic hardcover,</b> followed by Sharh al-Usul as-Sittah.</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.75">No. 5 in the Shaykh's</span></span><span class="ln"><span data-r="2.85" class="b">collected works.</span></span></div>
+  <div class="note" style="top:704px" data-n="3.0">The series mark, at the head of the cover's side band.</div>
+ </div>
+ <div class="sc" data-o="7.2">
+  <div class="h"><span class="ln"><span data-r="5.92">Tooled in gold,</span></span><span class="ln"><span data-r="6.02" class="b">top to bottom.</span></span></div>
+  <div class="note" style="top:704px" data-n="6.2">The side band: gold strapwork on oxblood and navy.</div>
+ </div>
+ <div class="sc" data-o="9.35">
+  <div class="h"><span class="ln"><span data-r="7.5">Sharh Kashf</span></span><span class="ln"><span data-r="7.6" class="b">ash-Shubuhat.</span></span></div>
+  <div class="note" style="top:704px" data-n="7.8">The title, in gold on an oxblood panel.</div>
+ </div>
+ <div class="sc" data-o="11.45">
+  <div class="h"><span class="ln"><span data-r="9.65">Followed by Sharh</span></span><span class="ln"><span data-r="9.75" class="b">al-Usul as-Sittah.</span></span></div>
+  <div class="note" style="top:704px" data-n="9.95">Two works, bound in one Arabic volume.</div>
+ </div>
+ <div class="sc" data-o="13.4">
+  <div class="h"><span class="ln"><span data-r="11.75">By Shaykh Muhammad</span></span><span class="ln"><span data-r="11.85" class="b">ibn Salih al-Uthaymeen.</span></span></div>
+  <div class="note" style="top:704px" data-n="12.05">His name in gold, below the title.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="13.75">Gold lettering,</span></span><span class="ln"><span data-r="13.85" class="b">down the spine.</span></span></div>
+  <div class="note" style="top:704px" data-n="14.05">From the Ibn Uthaymeen Charitable Foundation.</div>
+ </div>
+
+ <div id="plate"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:350px;font-family:var(--hd);font-weight:800;font-size:46px;color:var(--bn)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:420px;font-size:17px;color:var(--sl)">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:490px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:584px;font-size:16px;color:var(--gd);font-weight:700">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.3,-.42,.86],.5,.8);
+var cam=$('cam'),bk=makeBook(cam,'ks');
+// six columns, each a copy of the cover's own side band (cut from the real photo)
+var COLS=[],GAP=[0,.22,.4,.54,.65,.74];
+for(var i=0;i<6;i++){var c=el('col','left:'+(i*90)+'px',$('cols'));var a=el('fa','',c);var sh=el('','',a,null,'i');el('fb','',c);
+  COLS.push({c:c,a:a,sh:sh,i:i,dir:i%2?1:-1,t0:4.78+GAP[i],off:i*173})}
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var BH=300,BW=209,CT=480,SY=315,B0=-165;
+function Y(f,s,sy){return sy-CT-(f-.5)*BH*s}
+function X(f,s){return -(f-.5)*BW*s}
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -22,B0+34,-38,5,1.5],
+ [1.3, -4,B0,-11,2,1.6],
+ [2.5, 0,B0,-5,1,1.62],
+ [3.0, X(.78,2.9),Y(.17,2.9,SY),0,0,2.9],
+ [4.55,X(.78,2.9)+4,Y(.19,2.9,SY),0,0,2.9],
+ [4.95,0,B0+30,-14,4,1.18],
+ [5.95,0,B0,0,0,1.6],
+ [7.1, 0,B0,-7,1,1.62],
+ [7.5, X(.43,2.3),Y(.34,2.3,SY),0,0,2.3],
+ [9.3, X(.43,2.3)-4,Y(.34,2.3,SY),0,0,2.3],
+ [9.7, X(.43,2.8),Y(.445,2.8,SY),0,0,2.8],
+ [11.4,X(.43,2.8)+4,Y(.445,2.8,SY),0,0,2.8],
+ [11.8,X(.43,2.6),Y(.655,2.6,SY),0,0,2.6],
+ [13.35,X(.43,2.6)-4,Y(.655,2.6,SY),0,0,2.6],
+ [13.8,0,Y(.36,3.0,SY),-86,0,3.0],
+ [14.9,0,Y(.36,3.0,SY)+14,-84,1,3.0],
+ [18,0,Y(.36,3.0,SY)+14,-84,1,3.0]];
+var HIT=5.95;
+window.__seek=function(t){
+  var a=keyed(KEY,t),k=t-HIT,g=1,blur=0,spin=0;
+  // hero: the book pulls back and whips one full turn, landing on HIT
+  if(t>4.95&&t<HIT){var hp=io((t-4.95)/(HIT-4.95));spin=360*hp;blur=Math.sin(hp*Math.PI)*8}
+  if(k>0)g+=.3*Math.exp(-k*4);
+  var squash=k>0&&k<.5?Math.sin(cl(k/.5)*Math.PI)*Math.exp(-k*4)*.05:0;
+  var sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*8:0;
+  var ex=io((t-15.0)/.5);
+  pose(bk,{x:a[0]+sh*.5,y:a[1]+sh+ex*900,ry:a[2]+spin,rx:a[3],s:a[4]*(1+squash),g:g,blur:blur,hide:t>15.6});
+  $('shadow').style.top=(CT+a[1]+BH*a[4]/2-22)+'px';
+  $('shadow').style.opacity=(1-sm((a[4]-1.9)/.3))*(1-ex)*.9;
+  // columns: slide in from alternating ends (accelerating), reels race, stop dead on HIT, then dim to a texture
+  var dim=1-.8*sm((t-6.5)/.8), endp=0;
+  COLS.forEach(function(C){
+    var p=oc((t-C.t0)/.32), ty=C.dir*(1-p)*1000;
+    var race=t<HIT?Math.pow(cl((t-5.1)/(HIT-5.1)),2)*900*C.dir:0;
+    var drift=t>HIT?(t-HIT)*7*C.dir:0;
+    var snap=k>0&&k<.35?Math.sin(k*40)*Math.exp(-k*12)*10*C.dir:0;
+    C.a.style.backgroundPosition='0px '+(C.off+race+drift)+'px';
+    var fl=io((t-15.0-C.i*.07)/.5); endp=Math.max(endp,fl);
+    C.c.style.transform='translateY('+(ty+snap)+'px) rotateY('+(fl*180)+'deg)';
+    C.c.style.display=t<C.t0-.02?'none':'block';
+    C.sh.style.opacity=(1-Math.max(dim,sm((t-14.95)/.3)))*(t<HIT?0:1)*.95;
+    C.a.style.filter=t>5.2&&t<HIT?'blur('+(cl((t-5.2)/.5)*3).toFixed(1)+'px) brightness(1.1)':'none';
+  });
+  $('rules').style.opacity=1-sm((t-4.8)/.4);
+  $('flash').style.opacity=k>0?.42*Math.exp(-k*6):0;
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*5)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*5)+'px)':'none';
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  // end card: the dock drops away, the band columns turn like louvres to oxblood
+  $('dock').style.transform='translateY('+(io((t-14.95)/.5)*400)+'px)';
+  var st=t-15.6;
+  $('plate').style.opacity=cl(st/.4)*.9;$('plate').style.transform='scale('+lerp(.94,1,oc(st/.5))+')';
+  var lq=oc(st/.5);$('lgo').style.opacity=cl(st/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.85],['e2',16.0],['e3',16.2],['e4',16.5]].forEach(function(o){var q=oc((t-o[1])/.45);var e_=$(o[0]);e_.style.opacity=cl((t-o[1])/.2);e_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>16.9?((t-16.9)%1.4)/1.4:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>

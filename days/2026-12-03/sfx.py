@@ -1,0 +1,23 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.05)
+w=whoosh(.6,300,1500,600,.5,1.0); add(w,0.0,.14,sweep(w,-.3,.2))
+add(thud(90,44,.35,.2,12),0.25,.14)
+add(whoosh(.9,250,1400,500,.6,1.0),2.55,.13); txt(2.75); txt(2.85)
+# hero: columns slide in one by one, reels race, everything stops dead on 5.95
+for i,g in enumerate([0,.22,.4,.54,.65,.74]):
+    w=whoosh(.35,500,2200,900,.5,1.0); add(w,4.78+g,.09,(-.5+i*.2)); add(clack(.5),4.78+g+.3,.07)
+w=whoosh(1.1,400,2800,900,.6,1.0); add(w,4.9,.2,sweep(w,-.5,.5))
+for i in range(12): add(tick(.5),5.1+i*.07,.04+.004*i)
+add(thud(95,42,.4,.3,12),5.95,.45); add(slap(),5.95,.3); add(clack(.8),5.96,.14); add(shimmer(1.0,6200,.5),6.0,.05)
+txt(6.02)
+add(whoosh(.8,300,1300,500,.5,1.0),7.15,.12); txt(7.5); txt(7.6)
+add(whoosh(.8,300,1300,500,.5,1.0),9.4,.12); txt(9.65); txt(9.75)
+add(whoosh(.8,300,1300,500,.5,1.0),11.5,.12); txt(11.75); txt(11.85)
+add(whoosh(.9,200,1200,400,.6,1.0),13.45,.13); txt(13.75); txt(13.85)
+w=whoosh(1.0,200,1500,500,.6,1.0); add(w,14.9,.18)
+for i in range(6): add(flip(.5),15.0+i*.07,.06)
+add(thud(96,42,.4,.25,12),15.6,.2); add(shimmer(1.2,6200,.5),15.6,.05)
+txt(15.85); txt(16.0)
+add(click(1),16.2,.25); add(tick(.6),16.9,.12)
+master('sfx.wav')
