@@ -27,8 +27,6 @@ Available at daralathari.com, link in bio.
 #kashfashshubuhat #ibnuthaymeen #arabicbooks #islamicbooks
 
 ## Video links (reels-drop branch, replaced on the next publish)
-fatal: expected 'acknowledgments', received 'packfile'
-warning: push negotiation failed; proceeding anyway with push
 VIDEO_URL 1203-01_O1_ts.mp4 https://raw.githubusercontent.com/dagestanandforget2/Daniyal-project/reels-drop/1203-01_O1_ts.mp4
 VIDEO_URL 1203-02_O6_sb9.mp4 https://raw.githubusercontent.com/dagestanandforget2/Daniyal-project/reels-drop/1203-02_O6_sb9.mp4
 VIDEO_URL 1203-03_O1_sb.mp4 https://raw.githubusercontent.com/dagestanandforget2/Daniyal-project/reels-drop/1203-03_O1_sb.mp4
