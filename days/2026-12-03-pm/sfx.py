@@ -1,0 +1,23 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.05)
+w=whoosh(.6,300,1500,600,.5,1.0); add(w,0.0,.14,sweep(w,-.3,.2))
+add(thud(90,44,.35,.2,12),0.3,.12)
+add(whoosh(.9,250,1400,500,.6,1.0),2.45,.13); txt(2.75); txt(2.85)
+# hero: four corners lift off the cover and fly to the screen corners
+add(whoosh(.8,300,1600,600,.5,1.0),4.4,.12)
+for i in range(4):
+    w=whoosh(.6,500,2600,900,.5,1.0); add(w,4.85+i*.05,.08,(-.6+i*.4)); add(scrape(.3) if False else tick(.5),4.9+i*.05,.05)
+add(thud(95,42,.4,.3,12),5.55,.45); add(slap(),5.55,.3)
+for i in range(4): add(clack(.7),5.56+i*.03,.1)
+add(shimmer(1.0,6200,.5),5.6,.05); txt(5.65)
+add(whoosh(.8,300,1300,500,.5,1.0),6.4,.12); txt(6.7); txt(6.8)
+add(whoosh(.8,300,1300,500,.5,1.0),8.5,.12); txt(8.85); txt(8.95)
+add(whoosh(.8,300,1300,500,.5,1.0),10.6,.12); txt(10.9); txt(11.0)
+add(whoosh(.9,200,1200,400,.6,1.0),12.65,.13); txt(13.0); txt(13.1)
+w=whoosh(1.0,200,1500,500,.6,1.0); add(w,14.85,.18)
+for i in range(4): add(clack(.6),15.95+i*.04,.08)
+add(thud(96,42,.4,.25,12),15.95,.2); add(shimmer(1.2,6200,.5),15.8,.05)
+txt(16.0); txt(16.1)
+add(click(1),16.3,.25); add(tick(.6),16.95,.12)
+master('sfx.wav')
