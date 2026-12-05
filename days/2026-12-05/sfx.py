@@ -1,0 +1,20 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.05)
+w=whoosh(.6,300,1500,600,.5,1.0); add(w,0.0,.14,sweep(w,-.3,.2))
+add(thud(88,44,.35,.2,12),0.3,.12)
+add(whoosh(.8,250,1400,500,.6,1.0),2.6,.13); txt(2.95); txt(3.05)
+# hero: title lifts off the board, flies up, slams down as a wall
+add(whoosh(.6,300,1400,600,.5,1.0),4.45,.11)
+add(scrape(.4),4.8,.06); add(tick(.5),5.0,.06)
+add(whoosh(.6,500,3000,900,.5,1.0),5.15,.13)
+add(thud(92,40,.45,.3,12),5.75,.48); add(slap(),5.75,.32)
+for i in range(3): add(clack(.7),5.76+i*.03,.1)
+add(shimmer(1.0,6000,.5),5.8,.05); txt(5.85)
+for t0 in (6.95,9.0,11.0,13.0):
+    add(whoosh(.8,300,1300,500,.5,1.0),t0,.12); txt(t0+.4); txt(t0+.5)
+add(whoosh(.9,250,1200,500,.6,1.0),15.0,.12)
+add(thud(96,42,.4,.25,12),15.85,.2); add(shimmer(1.2,6200,.5),15.8,.05)
+txt(16.0); txt(16.15)
+add(click(1),16.35,.25); add(tick(.6),17.0,.12)
+master('sfx.wav')

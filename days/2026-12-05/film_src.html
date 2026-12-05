@@ -1,0 +1,172 @@
+<!--FONTS Abhaya Libre:abhaya-libre:latin:500,800:normal;Instrument Sans:instrument-sans:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blown Up</title>
+<style>
+/*FONTS*/
+:root{--um:#2B1A12;--dk:#140C08;--gd:#D8B15A;--iv:#F1E6D0;--mr:#6E2A22;--tp:#A8977E;--hd:'Abhaya Libre',serif;--ui:'Instrument Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(90% 55% at 50% 34%,#3A2418 0%,var(--um) 50%,var(--dk) 100%)}
+#tool{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(0deg,rgba(216,177,90,.05) 0 1px,transparent 1px 12px)}
+#frame{position:absolute;left:16px;top:16px;right:16px;bottom:16px;border:1px solid rgba(216,177,90,.32);box-shadow:inset 0 0 0 5px rgba(0,0,0,0),inset 0 0 0 6px rgba(216,177,90,.18)}
+#wall,#big{position:absolute;left:0;top:0;background:url(assets/fw_front.jpg) 52.63% 19.375%/161.29% 500% no-repeat;mix-blend-mode:screen;transform-origin:50% 50%;pointer-events:none}
+#wall{opacity:0}
+#big{display:none}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 340px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+#shadow{position:absolute;left:90px;width:360px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+#dock{position:absolute;left:0;top:586px;width:540px;height:400px;background:linear-gradient(180deg,rgba(20,12,8,0) 0,rgba(20,12,8,.88) 30px,rgba(20,12,8,.96) 60px)}
+#orn{position:absolute;left:245px;top:604px;width:0;height:12px;margin-left:0}
+#orn i{position:absolute;top:5px;height:1.5px;background:var(--gd)}
+#orn b{position:absolute;left:-5px;top:1px;width:10px;height:10px;background:var(--gd);transform:rotate(45deg)}
+.h{position:absolute;left:30px;width:430px;top:626px;text-align:center;font-family:var(--hd);font-weight:800;font-size:46px;line-height:.98;color:var(--iv);letter-spacing:-.3px}
+.h .b{color:var(--gd);font-weight:500}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:30px;top:730px;width:430px;text-align:center;font-weight:400;font-size:14px;line-height:1.45;color:var(--tp);opacity:0}
+.note b{font-weight:600;color:var(--iv)}
+#endbg{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--mr);transform-origin:50% 100%}
+#endfr{position:absolute;left:40px;top:150px;width:460px;height:520px;border:1.5px solid var(--gd);border-radius:230px 230px 6px 6px;opacity:0}
+#lgo{position:absolute;left:195px;top:200px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gd);color:var(--dk);font-family:var(--ui);font-weight:600;font-size:21px;padding:14px 38px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFE7B0;opacity:0}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="tool"></div>
+ <div id="wall"></div>
+ <div id="shadow"></div>
+ <div class="st3d" id="st"><div class="cam" id="cam"></div></div>
+ <div id="big"></div>
+ <div id="frame"></div>
+ <div id="dock"></div>
+ <div id="orn"><i id="oL"></i><i id="oR"></i><b></b></div>
+
+ <div class="sc" data-o="2.7">
+  <div class="h"><span class="ln"><span data-r="-0.62">Al-Fawa'id,</span></span><span class="ln"><span data-r="-0.56" class="b">Arabic hardcover.</span></span></div>
+  <div class="note" data-n="-0.45"><b>By Imam Ibn Qayyim al-Jawziyyah.</b><br>Dar Ata'at al-'Ilm. One volume, black boards.</div>
+ </div>
+ <div class="sc" data-o="4.65">
+  <div class="h"><span class="ln"><span data-r="2.95">The title,</span></span><span class="ln"><span data-r="3.05" class="b">in gold calligraphy.</span></span></div>
+  <div class="note" data-n="3.2">Stamped across the grained black board.</div>
+ </div>
+ <div class="sc" data-o="7.05">
+  <div class="h"><span class="ln"><span data-r="5.05">Every stroke,</span></span><span class="ln"><span data-r="5.85" class="b">blown up.</span></span></div>
+  <div class="note" data-n="6.0">The real cover title, lifted off the book and enlarged.</div>
+ </div>
+ <div class="sc" data-o="9.05">
+  <div class="h"><span class="ln"><span data-r="7.35">Gold and maroon</span></span><span class="ln"><span data-r="7.45" class="b">down the spine.</span></span></div>
+  <div class="note" data-n="7.6">Title, author and publisher's mark, as printed.</div>
+ </div>
+ <div class="sc" data-o="11.05">
+  <div class="h"><span class="ln"><span data-r="9.35">Imam Ibn Qayyim</span></span><span class="ln"><span data-r="9.45" class="b">al-Jawziyyah.</span></span></div>
+  <div class="note" data-n="9.6">His name in gold under the title, with his dates (691–751 AH).</div>
+ </div>
+ <div class="sc" data-o="13.05">
+  <div class="h"><span class="ln"><span data-r="11.35">Dar Ata'at</span></span><span class="ln"><span data-r="11.45" class="b">al-'Ilm.</span></span></div>
+  <div class="note" data-n="11.6">The publisher's name, stamped at the foot of the cover.</div>
+ </div>
+ <div class="sc" data-o="14.95">
+  <div class="h"><span class="ln"><span data-r="13.35">One volume,</span></span><span class="ln"><span data-r="13.45" class="b">in Arabic.</span></span></div>
+  <div class="note" data-n="13.6"><b>Al-Fawa'id</b>, Imam Ibn al-Qayyim. Hardcover.</div>
+ </div>
+
+ <div id="endbg"></div>
+ <div id="endfr"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:382px;font-family:var(--hd);font-weight:800;font-size:50px;color:var(--iv);letter-spacing:-.3px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:452px;font-size:15px;color:#E3C9B8">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:506px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:596px;font-size:14px;color:var(--gd);font-weight:600">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.45,.82],.5,.8);
+var cam=$('cam'),bk=makeBook(cam,'fw');
+var BW=203,BH=300,BD=25,CT=480,PY=340,SY=320,B0=-150;
+function Y(v,s){return SY-CT-(v-.5)*BH*s}
+function X(u,s){return -(u-.5)*BW*s}
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -30,B0+26,-44,7,1.64],
+ [1.4, -6,B0,-14,2,1.70],
+ [2.6, 0,B0,-6,1,1.72],
+ [3.0, X(.51,2.9),Y(.26,2.9),0,0,2.9],
+ [4.4, X(.51,2.9)+4,Y(.26,2.9),0,0,2.9],
+ [4.75,0,B0+4,0,0,1.62],
+ [5.15,0,B0+4,0,0,1.62],
+ [5.75,0,B0+150,-10,4,1.22],
+ [6.9, 0,B0+146,-4,2,1.24],
+ [7.3, 0,B0+30,-84,0,1.75],
+ [9.0, 0,B0+36,-80,1,1.75],
+ [9.35,X(.5,3.1),Y(.43,3.1),0,0,3.1],
+ [11.0,X(.5,3.1)-4,Y(.43,3.1),0,0,3.1],
+ [11.35,X(.5,3.0),Y(.89,3.0),0,0,3.0],
+ [13.0,X(.5,3.0)+4,Y(.89,3.0),0,0,3.0],
+ [13.35,0,B0+20,-30,4,1.56],
+ [14.9,0,B0+16,-18,2,1.60],
+ [18,0,B0+16,-18,2,1.60]];
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+// title crop of the real front: u .20-.82, v .155-.355
+var U0=.20,UW=.62,V0=.155,VH=.20, AR=(UW*BW)/(VH*BH);
+var H0=4.75,LIFT=5.15,HIT=5.75,EB=15.0;
+var WW=640,WH=WW/AR,WX=270,WY=212; // the wall: centre and size
+function place(e,cx,cy,w,rot,sc){e.style.width=w+'px';e.style.height=(w/AR)+'px';e.style.transform='translate('+(cx-w/2)+'px,'+(cy-w/AR/2)+'px) rotate('+rot+'deg) scale('+sc+')'}
+window.__seek=function(t){
+  var a=keyed(KEY,t),k=t-HIT,g=1;
+  if(k>0)g+=.25*Math.exp(-k*4);
+  var sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*7:0;
+  pose(bk,{x:a[0]+sh*.4,y:a[1]+sh,ry:a[2],rx:a[3],s:a[4],g:g,hide:t>EB+.9});
+  $('shadow').style.top=(CT+a[1]+BH*a[4]/2-22)+'px';
+  $('shadow').style.opacity=(1-sm((a[4]-1.9)/.3))*(1-sm((t-EB)/.4))*.9;
+  // hero: the title lifts off the front, then flies up and slams down as a wall behind the book
+  var bs=1.62,f=1500/(1500-BD/2*bs);
+  var pw=BW*bs*f,ph=BH*bs*f,px=270+(0-BW*bs/2)*f,py=PY+(CT-PY+(B0+4)-BH*bs/2)*f;
+  var cx0=px+(U0+UW/2)*pw,cy0=py+(V0+VH/2)*ph,w0=UW*pw;
+  var big=$('big'),wall=$('wall');
+  if(t>=H0&&t<HIT){
+    big.style.display='block';
+    var l=ob(cl((t-H0)/(LIFT-H0)));                 // lift off the board
+    var m=io(cl((t-LIFT)/(HIT-LIFT)));              // fly up and grow
+    var cx=lerp(cx0,WX,m),cy=lerp(cy0,WY,m)-14*l*(1-m),w=lerp(w0,WW*1.18,m*m);
+    place(big,cx,cy,w,lerp(-3*l,0,m)+Math.sin(m*Math.PI)*-5,1+.07*l*(1-m));
+    big.style.filter='drop-shadow(0 '+(18*l)+'px '+(16*l)+'px rgba(0,0,0,.8)) contrast(3.6) brightness('+(.8+.25*l)+')';
+    big.style.opacity=1;
+  } else big.style.display='none';
+  // wall (behind the book) after the slam, then settles to a quiet backdrop
+  if(t>=HIT){
+    var q=Math.exp(-k*6);
+    place(wall,WX,WY,WW*(1+.18*q),0,1);
+    var dim=1-.62*sm((t-6.9)/.8);
+    wall.style.opacity=dim*(1-sm((t-EB)/.35));
+    wall.style.filter='contrast(2.6) brightness('+(.8+.6*q)+')';
+    var dr=t>6.9?(t-6.9)*3:0;wall.style.transform+=' translateX('+(-dr)+'px)';
+  } else wall.style.opacity=0;
+  $('flash').style.opacity=k>0?.5*Math.exp(-k*7):0;
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*5)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*5)+'px)':'none';
+  $('frame').style.opacity=(1-sm((t-EB)/.3))*(.6+.4*(k>0?Math.exp(-k*3):0));
+  // text
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  var ow=70*oc((t+.4)/.6)*(1-sm((t-EB)/.3));$('oL').style.left=(-12-ow)+'px';$('oL').style.width=ow+'px';$('oR').style.left='12px';$('oR').style.width=ow+'px';
+  $('orn').style.opacity=1-sm((t-EB)/.3);
+  $('dock').style.opacity=1-sm((t-EB)/.3);
+  // end card: maroon panel (the spine's panels) rises, arched gold frame draws in
+  var eq=io((t-EB-.05)/.6);$('endbg').style.transform='translateY('+((1-eq)*100)+'%)';
+  $('endfr').style.opacity=cl((t-15.6)/.3);$('endfr').style.transform='scale('+lerp(1.08,1,oc((t-15.6)/.6))+')';
+  var lq=oc((t-15.85)/.5);$('lgo').style.opacity=cl((t-15.85)/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',16.0],['e2',16.15],['e3',16.35],['e4',16.6]].forEach(function(o){var q=oc((t-o[1])/.45);var e_=$(o[0]);e_.style.opacity=cl((t-o[1])/.2);e_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>17.0?((t-17.0)%1.3)/1.3:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>
