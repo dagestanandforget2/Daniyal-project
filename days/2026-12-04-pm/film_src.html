@@ -1,0 +1,165 @@
+<!--FONTS Libre Caslon Display:libre-caslon-display:latin:400:normal;Golos Text:golos-text:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Horizon</title>
+<style>
+/*FONTS*/
+:root{--ink:#1E1A2E;--dusk:#3A3155;--dune:#C98B52;--bn:#F3E6D3;--lav:#8C7FB0;--sand:#E9C08A;--hd:'Libre Caslon Display',serif;--ui:'Golos Text',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:var(--ink)}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0%,var(--dusk) 38%,#7A5A6E 58%,#D59A62 70%,#E9C08A 76%)}
+#sun{position:absolute;left:270px;top:690px;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.75),rgba(255,200,130,.25) 45%,rgba(255,200,130,0))}
+#land{position:absolute;left:0;top:0;background-image:url(assets/k_en_front.jpg);background-repeat:no-repeat;overflow:hidden}
+#land:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(233,192,138,.35),rgba(30,26,46,0) 30%,rgba(30,26,46,.25))}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 600px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1eadb 0 4.5px,#cfc6ae 4.5px 7.5px)}
+#shadow{position:absolute;left:100px;width:340px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,22,20,.65),rgba(40,22,20,0))}
+#veil{position:absolute;left:0;top:0;width:540px;height:340px;background:linear-gradient(180deg,var(--ink) 0,rgba(30,26,46,.96) 250px,rgba(30,26,46,0) 340px)}
+.h{position:absolute;left:30px;top:112px;font-family:var(--hd);font-weight:400;font-size:44px;line-height:1.04;color:var(--bn);white-space:nowrap;letter-spacing:-.4px}
+.h .b{color:var(--sand)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:32px;top:224px;width:420px;font-family:var(--ui);font-weight:400;font-size:16px;line-height:1.35;color:#B7ABD3;opacity:0}
+.note b{font-weight:600;color:var(--bn)}
+#mark{position:absolute;left:32px;top:100px;width:0;height:2px;background:var(--dune)}
+#pg{position:absolute;left:30px;top:350px;width:480px;height:264px;background:url(assets/ken_p21_crop.jpg) center/100% 100%;box-shadow:0 30px 50px -18px rgba(20,10,20,.75);opacity:0;transform-origin:50% 100%}
+#dots{position:absolute;inset:0;pointer-events:none}
+.d{position:absolute;width:3px;height:3px;border-radius:50%;background:#F6D9A8}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--ink);transform:translateY(-100%)}
+#end:after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--dune)}
+#lgo{position:absolute;left:195px;top:190px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--sand);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:22px;padding:17px 40px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFE7BE;opacity:0}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="sky"></div>
+ <div id="sun"></div>
+ <div id="land"></div>
+ <div id="dots"></div>
+ <div id="shadow"></div>
+ <div class="st3d"><div class="cam" id="cam"></div></div>
+ <div id="pg"></div>
+ <div id="veil"></div>
+ <div id="mark"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-0.6">The Book of Knowledge,</span></span><span class="ln"><span data-r="-0.55" class="b">in English.</span></span></div>
+  <div class="note" data-n="-0.4"><b>By Imam Muhammad bin S&#257;lih al-&#8216;Uthaymin.</b></div>
+ </div>
+ <div class="sc" data-o="4.4">
+  <div class="h"><span class="ln"><span data-r="2.7">Its title in Arabic</span></span><span class="ln"><span data-r="2.8" class="b">and in English.</span></span></div>
+  <div class="note" data-n="2.95">Both printed at the head of the cover.</div>
+ </div>
+ <div class="sc" data-o="6.7">
+  <div class="h"><span class="ln"><span data-r="4.85">The cover&#8217;s desert,</span></span><span class="ln"><span data-r="4.95" class="b">edge to edge.</span></span></div>
+  <div class="note" data-n="5.2">The dunes, lifted from the real front cover.</div>
+ </div>
+ <div class="sc" data-o="8.7">
+  <div class="h"><span class="ln"><span data-r="6.95">Its contents,</span></span><span class="ln"><span data-r="7.05" class="b">set out on the cover.</span></span></div>
+  <div class="note" data-n="7.2">The subtitle, in violet under the title.</div>
+ </div>
+ <div class="sc" data-o="10.7">
+  <div class="h"><span class="ln"><span data-r="8.95">Imam Muhammad bin</span></span><span class="ln"><span data-r="9.05" class="b">S&#257;lih al-&#8216;Uthaymin.</span></span></div>
+  <div class="note" data-n="9.2">His name, as printed across the dunes.</div>
+ </div>
+ <div class="sc" data-o="12.75">
+  <div class="h"><span class="ln"><span data-r="10.95">Page 21,</span></span><span class="ln"><span data-r="11.05" class="b">inside.</span></span></div>
+  <div class="note" data-n="11.2">Where Section One begins.</div>
+ </div>
+ <div class="sc" data-o="14.8">
+  <div class="h"><span class="ln"><span data-r="13.0">Title and author,</span></span><span class="ln"><span data-r="13.1" class="b">down the spine.</span></span></div>
+  <div class="note" data-n="13.3">The Book of Knowledge, on the shelf.</div>
+ </div>
+
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:372px;font-family:var(--hd);font-size:48px;color:var(--bn)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:442px;font-size:17px;color:#B7ABD3">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:500px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:592px;font-size:16px;color:var(--sand);font-weight:600">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.4,.85],.55,.75);
+var cam=$('cam'),bk=makeBook(cam,'ken');
+var BW=200,BH=300,BD=32,CT=480,SY=600,B0=120,RS1=1.6;
+function Y(v,s){return SY-CT-(v-.5)*BH*s}
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -10,B0+20,-34,4,1.56],
+ [1.3, 0,B0,-8,2,1.66],
+ [2.4, 0,B0,-5,1,1.68],
+ [2.85,0,Y(.19,2.5),0,0,2.5],
+ [4.3, 4,Y(.19,2.5),0,0,2.5],
+ [4.75,0,B0,0,0,RS1],
+ [5.6, 0,B0+10,0,0,1.5],
+ [6.7, 0,B0+10,-6,1,1.52],
+ [7.1, 0,Y(.325,2.9),0,0,2.9],
+ [8.6, -4,Y(.325,2.9),0,0,2.9],
+ [9.0, 0,Y(.84,2.6),0,0,2.6],
+ [10.6,4,Y(.84,2.6),0,0,2.6],
+ [11.0,40,B0+300,-24,6,1.4],
+ [12.6,30,B0+300,-20,6,1.4],
+ [13.05,0,B0+10,84,0,1.7],
+ [14.7,0,B0+16,78,1,1.7],
+ [18,0,B0+16,78,1,1.7]];
+// sand grains carried on the wind after the hit
+_seed=11;var DOTS=[];for(var i=0;i<46;i++){DOTS.push({e:el('d','',$('dots')),x:rnd()*600-60,y:640+rnd()*120,vx:60+rnd()*160,vy:-20-rnd()*90,s:.6+rnd()*1.4,l:1.5+rnd()*3})}
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var H0=4.5,HIT=5.2,EB=14.85;
+// band of the cover photo used for the land: u .2-.8, v .64-.775
+var U0=.2,UF=.6,V0=.64,VF=.135;
+window.__seek=function(t){
+  var a=keyed(KEY,t),k=t-HIT,g=1;
+  if(k>0)g+=.22*Math.exp(-k*4);
+  var sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*7:0;
+  var ex=io((t-EB)/.55);
+  pose(bk,{x:a[0]+sh*.5,y:a[1]+sh-ex*1100,ry:a[2],rx:a[3]+ex*30,s:a[4],g:g,hide:t>EB+.6});
+  $('shadow').style.top=(CT+a[1]+BH*a[4]/2-22)+'px';
+  $('shadow').style.opacity=sm((t-H0-.4)/.4)*(1-sm((a[4]-1.8)/.3))*(1-ex)*.9*(t>10.8&&t<12.8?0:1);
+  // hero: the dune band slides out of the cover and opens into a full horizon
+  var f=1500/(1500-BD/2*RS1);
+  var r0={x:270-BW*RS1*UF/2*f,y:SY+(V0-.5)*BH*RS1*f,w:BW*RS1*UF*f,h:BH*RS1*VF*f};
+  var r1={x:-40,y:640,w:620,h:320};
+  var p=cl((t-H0)/(HIT-H0)),q=io(p),lift=Math.sin(p*Math.PI);
+  var x=lerp(r0.x,r1.x,q),y=lerp(r0.y,r1.y,q)-lift*60,w=lerp(r0.w,r1.w,q),h=lerp(r0.h,r1.h,q);
+  if(k>0){y+=Math.sin(k*40)*Math.exp(-k*8)*5;}
+  var L=$('land');L.style.opacity=t<H0?0:1;
+  L.style.transform='translate('+x+'px,'+y+'px)';L.style.width=w+'px';L.style.height=h+'px';
+  var bw=w/UF,bh=h/VF;L.style.backgroundSize=bw+'px '+bh+'px';L.style.backgroundPosition=(-U0*bw)+'px '+(-V0*bh)+'px';
+  L.style.boxShadow=lift>0.01&&p<1?'0 '+(30*lift)+'px 40px -10px rgba(10,6,14,.6)':'none';
+  // sky warms as the horizon arrives
+  var wq=sm((t-H0-.2)/.9);
+  $('sky').style.opacity=wq;$('sun').style.opacity=wq*(1+(k>0?.6*Math.exp(-k*3):0));
+  $('sun').style.transform='scale('+lerp(.6,1,wq)+')';
+  DOTS.forEach(function(D){var u=t-HIT-.05;if(u<0||u>D.l){D.e.style.opacity=0;return}
+    D.e.style.opacity=(1-u/D.l)*.9;D.e.style.transform='translate('+(D.x+D.vx*u+40*Math.sin(u*2+D.y))+'px,'+(D.y+D.vy*u*(1-u/(D.l*2)))+'px) scale('+D.s+')'});
+  $('flash').style.opacity=k>0?.35*Math.exp(-k*6):0;
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*5)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*5)+'px)':'none';
+  // page 21
+  var pi_=ob((t-10.85)/.6),po=io((t-12.6)/.45);
+  $('pg').style.opacity=t<10.85?0:1-po;
+  $('pg').style.transform='translateY('+((1-pi_)*500+po*-40)+'px) rotate('+((1-pi_)*-8+po*3)+'deg) scale('+(1-po*.1)+')';
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  var mk=0;SC.forEach(function(s_,i){var st=i?SC[i-1].o+.3:-1;if(t>st&&t<s_.o+.1)mk=oc((t-st)/.5)*(1-sm((t-s_.o+.15)/.2))});
+  $('mark').style.width=(44*mk)+'px';
+  // end card
+  var eq=io((t-EB)/.6);$('end').style.transform='translateY('+(-100+eq*100)+'%)';
+  var lq=oc((t-15.6)/.5);$('lgo').style.opacity=cl((t-15.6)/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.8],['e2',15.95],['e3',16.15],['e4',16.4]].forEach(function(o){var q=oc((t-o[1])/.45);var e_=$(o[0]);e_.style.opacity=cl((t-o[1])/.2);e_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>16.8?((t-16.8)%1.4)/1.4:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>
