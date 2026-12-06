@@ -1,0 +1,23 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.05)
+w=whoosh(.6,300,1500,600,.5,1.0); add(w,0.0,.14,sweep(w,-.3,.2))
+add(thud(88,44,.35,.2,12),0.25,.12)
+add(whoosh(.8,250,1400,500,.6,1.0),2.45,.13); txt(2.75); txt(2.85)
+# hero: flip to the back, laser sweep, push onto the barcode, scan, digits slam in
+add(flip(.6),4.6,.22); add(whoosh(.5,400,2200,800,.5,1.0),4.7,.12)
+add(slap(),5.15,.22); add(thud(90,44,.3,.2,12),5.15,.18)
+add(shimmer(.5,7000,.6),5.12,.07); add(scratch(.45),5.15,.05)
+add(whoosh(.45,500,2600,900,.5,1.0),5.55,.12); add(thud(95,42,.35,.25,12),5.95,.25); txt(5.95)
+add(shimmer(.9,8200,.5),5.98,.05)
+for i in range(4): add(click(.7),6.1+i*.02,.12)
+for i in range(13): add(tick(.8),6.22+i*.05,.11,(i-6)/10)
+add(thud(92,40,.45,.3,12),6.94,.42); add(slap(),6.94,.3)
+for i in range(3): add(clack(.7),6.95+i*.03,.09)
+for t0 in (7.55,9.45,11.35,13.25):
+    add(whoosh(.8,300,1300,500,.5,1.0),t0,.12); txt(t0+.4); txt(t0+.5)
+add(shimmer(.8,7600,.5),15.0,.06); add(whoosh(.9,250,1200,500,.6,1.0),15.0,.12)
+add(thud(96,42,.4,.25,12),15.65,.2)
+txt(15.8); txt(15.95)
+add(click(1),16.15,.25); add(tick(.6),16.9,.12)
+master('sfx.wav')
