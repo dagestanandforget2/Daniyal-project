@@ -1,0 +1,164 @@
+<!--FONTS Anton:anton:latin:400:normal;DM Mono:dm-mono:latin:400,500:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lifted Lines</title>
+<style>
+/*FONTS*/
+:root{--or:#E2621F;--or2:#C24E12;--ink:#15110E;--pp:#F7EEDF;--gd:#D7AE5B;--bt:#7A2A0C;--hd:'Anton',sans-serif;--mo:'DM Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(90% 55% at 50% 66%,#EE7330 0%,var(--or) 45%,var(--or2) 100%)}
+#rays{position:absolute;left:-300px;top:-140px;width:1140px;height:1500px;opacity:.10;background:repeating-conic-gradient(from 0deg at 50% 50%,#7A2A0C 0 4deg,transparent 4deg 15deg)}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 560px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:70px;width:400px;height:54px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,18,2,.65),rgba(60,18,2,0))}
+#dock{position:absolute;left:0;top:0;width:540px;height:318px;background:var(--ink)}
+#dock::after{content:'';position:absolute;left:0;right:0;bottom:-9px;height:3px;border-top:2px solid var(--gd);border-bottom:1px solid var(--gd);opacity:.9}
+.h{position:absolute;left:30px;width:440px;top:106px;font-family:var(--hd);font-weight:400;font-size:47px;line-height:1.04;color:var(--pp);letter-spacing:.2px}
+.h .b{color:var(--or)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:30px;top:228px;width:436px;font-weight:400;font-size:13.5px;line-height:1.5;color:#CFC3B2;opacity:0}
+.note b{font-weight:500;color:var(--gd)}
+.strip{position:absolute;background-repeat:no-repeat;box-shadow:0 0 0 0 rgba(0,0,0,0);transform-origin:50% 50%}
+.num{position:absolute;width:44px;text-align:right;font-family:var(--mo);font-weight:500;font-size:22px;color:var(--gd);opacity:0}
+#bar{position:absolute;left:0;width:540px;background:var(--ink);opacity:0}
+#endbg{position:absolute;left:0;top:0;width:540px;height:960px;background:radial-gradient(80% 55% at 50% 38%,#2A201A 0%,var(--ink) 75%)}
+#endrule{position:absolute;left:0;width:540px;height:3px;border-top:2px solid var(--gd);border-bottom:1px solid var(--gd)}
+#lgo{position:absolute;left:195px;top:180px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--or);color:var(--ink);font-family:var(--mo);font-weight:500;font-size:20px;padding:14px 36px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFE3C8;opacity:0}
+#grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rays"></div>
+ <div id="shadow"></div>
+ <div class="st3d" id="st"><div class="cam" id="cam"></div></div>
+ <div id="bar"></div>
+ <div id="strips"></div>
+ <div id="dock"></div>
+
+ <div class="sc" data-o="2.5">
+  <div class="h"><span class="ln"><span data-r="-0.62">Five creed treatises,</span></span><span class="ln"><span data-r="-0.56" class="b">one English volume.</span></span></div>
+  <div class="note" data-n="-0.45"><b>Beautiful Commentary on Five Foundational Treatises of Creed.</b> Imam Muhammad bin Abdul Wahhab, explained by Shaykh Ahmad bin Yahya al-Najmi.</div>
+ </div>
+ <div class="sc" data-o="4.5">
+  <div class="h"><span class="ln"><span data-r="2.65">By Imam Muhammad</span></span><span class="ln"><span data-r="2.75" class="b">bin Abdul Wahhab.</span></span></div>
+  <div class="note" data-n="2.9">His name, under the English title.</div>
+ </div>
+ <div class="sc" data-o="8.3">
+  <div class="h"><span class="ln"><span data-r="4.65">Five treatises,</span></span><span class="ln"><span data-r="4.75" class="b">named on the cover.</span></span></div>
+  <div class="note" data-n="5.2">Each one as printed on the front, one to five.</div>
+ </div>
+ <div class="sc" data-o="10.3">
+  <div class="h"><span class="ln"><span data-r="8.55">Explained by</span></span><span class="ln"><span data-r="8.65" class="b">Shaykh al-Najmi.</span></span></div>
+  <div class="note" data-n="8.8">“Al-'Allamah Ash-Shaykh Ahmad bin Yahya al-Najmi,” as printed.</div>
+ </div>
+ <div class="sc" data-o="12.1">
+  <div class="h"><span class="ln"><span data-r="10.45">Down the spine,</span></span><span class="ln"><span data-r="10.55" class="b">orange on brown.</span></span></div>
+  <div class="note" data-n="10.7">Title, author and explainer.</div>
+ </div>
+ <div class="sc" data-o="13.9">
+  <div class="h"><span class="ln"><span data-r="12.25">Hikmah Publications,</span></span><span class="ln"><span data-r="12.35" class="b">Philadelphia, PA.</span></span></div>
+  <div class="note" data-n="12.5">The publisher's mark on the back cover.</div>
+ </div>
+ <div class="sc" data-o="15.2">
+  <div class="h"><span class="ln"><span data-r="14.05">One volume,</span></span><span class="ln"><span data-r="14.15" class="b">English paperback.</span></span></div>
+ </div>
+
+ <div id="endbg"></div>
+ <div id="endrule"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:360px;font-family:var(--hd);font-size:58px;color:var(--pp);letter-spacing:.4px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:440px;font-size:15px;color:#CFC3B2">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:494px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:584px;font-size:14px;color:var(--gd)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.3,-.4,.86],.55,.65);
+var cam=$('cam'),bk=makeBook(cam,'ft');
+var BW=210,BH=300,BD=43,P=1500,OY=560;
+function fz(s){return P/(P-BD/2*s)}
+// pose x,y so that point (u,v) of the visible face lands on screen (270, sy) at scale s
+function X(u,s){return -(u-.5)*BW*s}
+function Y(v,s,sy){return OY+(sy-OY)/fz(s)-480-(v-.5)*BH*s}
+var B0=Y(.5,1.72,612);
+// hero pose: cover lines centred
+var HS=3.0,HV=.709,HU=.52,HSY=600;
+var LV=[.662,.686,.709,.732,.757],LH=.0236,U0=.34,U1=.72;
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -30,B0+20,-38,7,1.68],
+ [1.3, -6,B0,-10,2,1.72],
+ [2.4, 0,B0,-5,1,1.74],
+ [2.75,X(.5,3.1),Y(.556,3.1,520),0,0,3.1],
+ [4.4, X(.5,3.1)+5,Y(.556,3.1,520),0,0,3.1],
+ [4.95,X(HU,HS),Y(HV,HS,HSY),0,0,HS],
+ [8.35,X(HU,HS),Y(HV,HS,HSY),0,0,HS],
+ [8.7, X(.5,3.1),Y(.835,3.1,560),0,0,3.1],
+ [10.1,X(.5,3.1)-5,Y(.835,3.1,560),0,0,3.1],
+ [10.6,-20,B0+6,74,3,1.9],
+ [11.9,-20,B0+10,64,2,1.9],
+ [12.4,X(.707,3.3),Y(.83,3.3,560),180,0,3.3],
+ [13.7,X(.707,3.3)+5,Y(.83,3.3,560),180,0,3.3],
+ [14.2,0,B0+8,-24,3,1.6],
+ [18,0,B0+14,-18,3,1.6]];
+// strips cut from the real cover at the hero pose
+var f0=fz(HS),PX=270+X(HU,HS),PY=480+Y(HV,HS,HSY);
+function SX(u){return 270+(PX+(u-.5)*BW*HS-270)*f0}
+function SY(v){return OY+(PY+(v-.5)*BH*HS-OY)*f0}
+var FW=BW*HS*f0,FH=BH*HS*f0,ST=[],H0=5.15,HD=.24,RB=7.55;
+LV.forEach(function(v,i){
+  var w=(U1-U0)*FW,h=LH*FH,x0=SX(U0),y0=SY(v-LH/2);
+  var d=el('strip','left:'+x0+'px;top:'+y0+'px;width:'+w+'px;height:'+h+'px;background-image:url(assets/ft_front.jpg);background-size:'+FW+'px '+FH+'px;background-position:'+(-(U0*FW))+'px '+(-((v-LH/2)*FH))+'px;opacity:0',$('strips'));
+  var n=el('num','',$('strips'),'0'+(i+1));
+  ST.push({e:d,n:n,w:w,h:h,x0:x0,y0:y0,ty:410+i*68-h/2,i:i});
+});
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var SLAM=RB+.5,EB=15.2;
+window.__seek=function(t){
+  var a=keyed(KEY,t);
+  var k=t-SLAM,sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*6:0;
+  var lift=sm((t-H0+.1)/.4)*(1-sm((t-RB-.1)/.45));
+  pose(bk,{x:a[0]+sh*.4,y:a[1]+sh,ry:a[2],rx:a[3],s:a[4],g:1-.55*lift+(k>0?.18*Math.exp(-k*4):0),hide:t>EB+.9});
+  $('shadow').style.top=(CT=480,480+a[1]+BH*a[4]/2-18)+'px';
+  $('shadow').style.opacity=(1-sm((a[4]-1.9)/.3))*.9;
+  // hero: the five lines lift off the cover one by one, stack into a list, then slam back
+  var barq=sm((t-H0)/.35)*(1-sm((t-RB-.25)/.3));
+  $('bar').style.top='380px';$('bar').style.height='360px';$('bar').style.opacity=barq*.0;
+  ST.forEach(function(o){
+    var s0=H0+o.i*HD,q=t<s0?0:ob((t-s0)/.42),r0=RB+(4-o.i)*.08,rq=t<r0?0:Math.pow(cl((t-r0)/.32),2.2);
+    var p=q*(1-rq),on=t>=s0-.02&&t<r0+.34;
+    var sc=lerp(1,1.5,p),y=lerp(o.y0,o.ty,p),x=o.x0+(o.i%2?1:-1)*Math.sin(Math.min(1,q)*Math.PI)*14*(1-rq);
+    var e=o.e;e.style.opacity=on?1:0;e.style.top=y+'px';e.style.left=x+'px';
+    e.style.transform='scale('+sc+') rotate('+((o.i%2?1:-1)*2.5*Math.sin(cl((t-s0)/.42)*Math.PI)*(1-rq))+'deg)';
+    e.style.boxShadow=p>.05?'0 0 0 '+(3*p)+'px #E2621F, 0 '+(18*p)+'px '+(30*p)+'px -6px rgba(40,10,0,.75)':'none';
+    var n=o.n;n.style.left=(270-o.w*1.5/2-58)+'px';n.style.top=(o.ty+o.h/2-14)+'px';
+    n.style.opacity=cl((t-s0-.2)/.15)*(1-sm((t-r0+.1)/.15));n.style.transform='translateX('+((1-oc((t-s0-.2)/.3))*-16)+'px)';
+  });
+  $('flash').style.opacity=(k>0?.4*Math.exp(-k*8):0);
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*5)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*5)+'px)':'none';
+  // text
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  // end card: the ink dock drops down over the whole screen
+  var ew=io((t-EB)/.6);
+  $('endbg').style.clipPath='inset(0 0 '+((1-ew)*100)+'% 0)';
+  $('endrule').style.top=(318+ew*650)+'px';$('endrule').style.opacity=t<EB?0:(1-sm((t-EB-.55)/.2));
+  var lq=oc((t-15.7)/.5);$('lgo').style.opacity=cl((t-15.7)/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.85],['e2',16.0],['e3',16.2],['e4',16.45]].forEach(function(o){var q=oc((t-o[1])/.45);var e_=$(o[0]);e_.style.opacity=cl((t-o[1])/.2);e_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>16.9?((t-16.9)%1.3)/1.3:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+  $('rays').style.transform='rotate('+(t*1.2)+'deg)';
+};
+window.__seek(0);
+</script></body></html>
