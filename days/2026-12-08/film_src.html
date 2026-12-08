@@ -1,0 +1,176 @@
+<!--FONTS Literata:literata:latin:400,700:normal;Literata:literata:latin:500:italic;Red Hat Mono:red-hat-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Key Change</title>
+<style>
+/*FONTS*/
+:root{--mr:#6A1E22;--mr2:#3E0F12;--dp:#240809;--gd:#D4AA55;--bn:#F3E8D2;--lt:#151213;--hd:'Literata',serif;--mo:'Red Hat Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(85% 60% at 50% 62%,#7E272B 0%,var(--mr) 42%,var(--mr2) 100%)}
+#grainl{position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 7px)}
+.band{position:absolute;left:0;width:540px;height:7px;border-top:2px solid var(--gd);border-bottom:2px solid var(--gd);box-sizing:border-box}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 560px;overflow:hidden}
+.cam{position:absolute;left:270px;top:480px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:70px;width:400px;height:54px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,2,3,.7),rgba(20,2,3,0))}
+#rowwrap{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:270px 560px}
+.sp{position:absolute;background-size:100% 100%;box-shadow:0 22px 30px -12px rgba(15,0,2,.8)}
+.nm{position:absolute;width:80px;text-align:center;font-family:var(--hd);font-weight:700;font-size:44px;color:var(--gd);opacity:0}
+#rowshadow{position:absolute;left:10px;width:520px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,0,2,.75),rgba(15,0,2,0));opacity:0}
+#txt{position:absolute;left:0;top:0;width:540px;height:300px;background:linear-gradient(to bottom,#3E0F12 0,#4A1417 282px,rgba(74,20,23,0) 300px)}
+.h{position:absolute;left:32px;width:440px;top:112px;font-family:var(--hd);font-weight:700;font-size:44px;line-height:1.08;color:var(--bn);letter-spacing:-.4px}
+.h .b{font-weight:500;font-style:italic;color:var(--gd)}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:34px;top:226px;width:430px;font-weight:400;font-size:13.5px;line-height:1.5;color:#E3CDB8;opacity:0}
+.note b{font-weight:600;color:var(--bn)}
+#endbg{position:absolute;left:0;top:0;width:540px;height:960px;background:radial-gradient(80% 55% at 50% 40%,#3A1215 0%,var(--dp) 78%)}
+#eb1,#eb2{opacity:0}
+#lgo{position:absolute;left:195px;top:200px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gd);color:var(--dp);font-family:var(--mo);font-weight:600;font-size:19px;padding:14px 34px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFE9C4;opacity:0}
+#grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="grainl"></div>
+ <div id="shadow"></div>
+ <div id="rowshadow"></div>
+ <div id="rowwrap"></div>
+ <div class="st3d" id="st"><div class="cam" id="cam"></div></div>
+ <div class="band" id="b1" style="top:286px"></div>
+
+ <div id="txt">
+ <div class="sc" data-o="2.55">
+  <div class="h"><span class="ln"><span data-r="-0.62">All 7 volumes of</span></span><span class="ln"><span data-r="-0.56" class="b">Zad al-Ma'ad.</span></span></div>
+  <div class="note" data-n="-0.45"><b>Imam Ibn Qayyim al-Jawziyyah.</b> Dar Ata'at al-'Ilm, Arabic hardcover set.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h" style="font-size:37px"><span class="ln"><span data-r="2.7">Zad al-Ma'ad fi Hadyi</span></span><span class="ln"><span data-r="2.8" class="b">Khayr al-'Ibad.</span></span></div>
+  <div class="note" data-n="2.95">The full title, in gold on the cover of volume 7.</div>
+ </div>
+ <div class="sc" data-o="6.85">
+  <div class="h"><span class="ln"><span data-r="4.6">Seven spines,</span></span><span class="ln"><span data-r="4.7" class="b">one set.</span></span></div>
+  <div class="note" data-n="4.9">Black boards, maroon labels, gold bands.</div>
+ </div>
+ <div class="sc" data-o="8.75">
+  <div class="h"><span class="ln"><span data-r="6.95">Numbered</span></span><span class="ln"><span data-r="7.05" class="b">one to seven.</span></span></div>
+  
+ </div>
+ <div class="sc" data-o="10.75">
+  <div class="h"><span class="ln"><span data-r="8.85">Imam Ibn Qayyim</span></span><span class="ln"><span data-r="8.95" class="b">al-Jawziyyah.</span></span></div>
+  <div class="note" data-n="9.1">691–751 AH, as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="12.65">
+  <div class="h"><span class="ln"><span data-r="10.85">Volume 7</span></span><span class="ln"><span data-r="10.95" class="b">is the indexes.</span></span></div>
+  <div class="note" data-n="11.1">“Al-Mujallad as-Sabi', al-Faharis,” as printed.</div>
+ </div>
+ <div class="sc" data-o="14.25">
+  <div class="h"><span class="ln"><span data-r="12.75">Dar Ata'at</span></span><span class="ln"><span data-r="12.85" class="b">al-'Ilm.</span></span></div>
+  <div class="note" data-n="13.0">The publisher's name at the foot of the cover.</div>
+ </div>
+ <div class="sc" data-o="15.25">
+  <div class="h"><span class="ln"><span data-r="14.35">Arabic hardcover,</span></span><span class="ln"><span data-r="14.45" class="b">seven volumes.</span></span></div>
+ </div>
+ </div>
+
+ <div id="nums" style="position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:270px 560px"></div>
+ <div id="endbg"></div>
+ <div class="band" id="eb1"></div>
+ <div class="band" id="eb2"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:375px;font-family:var(--hd);font-weight:700;font-size:50px;color:var(--bn);letter-spacing:-.5px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:452px;font-size:15px;color:#E3CDB8">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:505px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:596px;font-size:14px;color:var(--gd)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.3,-.4,.86],.55,.65);
+var cam=$('cam'),bk=makeBook(cam,'zad');
+var BW=209,BH=300,BD=41,P=1500,OY=560;
+function fz(s){return P/(P-BD/2*s)}
+function X(u,s){return -(u-.5)*BW*s}
+function Y(v,s,sy){return OY+(sy-OY)/fz(s)-480-(v-.5)*BH*s}
+var B0=Y(.5,1.8,610);
+// t, x, y, ry, rx, s
+var KEY=[
+ [0,   -30,B0+16,-36,6,1.76],
+ [1.2, -8,B0,-10,2,1.8],
+ [2.45,0,B0,-4,1,1.82],
+ [2.8, X(.5,2.6),Y(.33,2.6,520),0,0,2.6],
+ [4.35,X(.5,2.6)-4,Y(.33,2.6,520),0,0,2.6],
+ [5.0, -207,Y(.5,1.6,580),-90,0,1.6],
+ [11.0,-207,Y(.5,1.6,580),-90,0,1.6],
+ [11.5,X(.5,2.9),Y(.765,2.9,540),0,0,2.9],
+ [12.6,X(.5,2.9)+4,Y(.765,2.9,540),0,0,2.9],
+ [13.0,X(.5,3.0),Y(.9,3.0,560),0,0,3.0],
+ [14.1,X(.5,3.0)-4,Y(.9,3.0,560),0,0,3.0],
+ [14.6,0,B0+8,-26,3,1.75],
+ [18,0,B0+14,-20,3,1.75]];
+// the spine-out row, vol 7 on the left, vol 1 on the right (as the set stands)
+var SZ={7:[156,1146],6:[136,1114],5:[144,1134],4:[150,1134],3:[198,1132],2:[130,1136],1:[216,1146]};
+var RH=480,RT=340,ord=[7,6,5,4,3,2,1],tw=0;
+ord.forEach(function(v){tw+=SZ[v][0]*RH/SZ[v][1]});
+var gx=270-tw/2,SPS=[];
+ord.forEach(function(v,i){
+  var w=SZ[v][0]*RH/SZ[v][1];
+  var d=el('sp','left:'+gx+'px;top:'+RT+'px;width:'+w+'px;height:'+RH+'px;background-image:url(assets/zad_v'+v+'_spine.jpg);opacity:0',$('rowwrap'));
+  var n=el('nm','left:'+(gx+w/2-40)+'px;top:'+(RT-56)+'px',$('nums'),''+v);
+  SPS.push({e:d,n:n,v:v,x:gx,w:w,i:i});gx+=w;
+});
+$('rowshadow').style.top=(RT+RH-14)+'px';
+var RS=[],NO=[],SC=[];
+document.querySelectorAll('.sc').forEach(function(s){SC.push({e:s,o:+s.dataset.o})});
+document.querySelectorAll('[data-r]').forEach(function(e){RS.push({e:e,s:+e.dataset.r})});
+document.querySelectorAll('[data-n]').forEach(function(e){NO.push({e:e,s:+e.dataset.n})});
+var R0=5.0,WV=7.0,SLAM=8.45,EB=15.25;
+window.__seek=function(t){
+  var a=keyed(KEY,t);
+  var k=t-SLAM,sh=k>0?Math.sin(k*55)*Math.exp(-k*9)*6:0;
+  var inRow=t>=R0-.05&&t<11.0;
+  var bx=a[0],by=a[1];
+  if(t>=4.35&&t<5.05){bx=a[0]+lerp(0,-40,sm((t-4.6)/.4))}
+  var back=t>=10.7?io((t-10.7)/.5):0;
+  pose(bk,{x:bx,y:by+(t>=10.6&&t<11.2?(1-back)*420:0),ry:a[2],rx:a[3],s:a[4],blur:(t>4.4&&t<4.95)?3*Math.sin((t-4.4)/.55*Math.PI):0,hide:(t>=R0&&t<10.6)||t>EB+.9});
+  $('shadow').style.top=(480+by+BH*a[4]/2-18)+'px';
+  $('shadow').style.opacity=((t>=R0&&t<11)?0:1)*(1-sm((a[4]-1.9)/.3))*.9;
+  // row: vol 7 lands where the book turned, then vols 6..1 slide in from the right
+  var pi=io((t-8.75)/.6)*(1-io((t-10.15)/.4));
+  var rowOut=t>10.2?io((t-10.2)/.55):0;
+  $('rowshadow').style.opacity=inRow?.9*(1-rowOut):0;
+  SPS.forEach(function(o){
+    var s0=R0+(o.i===0?0:.18+o.i*.2),q=t<s0?0:oc((t-s0)/.32);
+    var x=o.x+(1-q)*(o.i===0?0:300+o.i*20);
+    // hero wave: vol 1 (right) to vol 7 (left), each key lifts and holds
+    var w0=WV+(6-o.i)*.16,lq=t<w0?0:ob((t-w0)/.3),dq=t<SLAM-.12?0:Math.pow(cl((t-SLAM+.12)/.12),2);
+    var lift=lq*(1-dq)*48+(k>0?Math.sin(k*40)*Math.exp(-k*10)*-6:0);
+    var e=o.e;e.style.opacity=inRow?(o.i===0?1:cl(q*3)):0;
+    e.style.transform='translate('+(x-o.x)+'px,'+(-lift+rowOut*(700+o.i*40))+'px) rotate('+(rowOut*(o.i-3)*3)+'deg)';
+    var nq=t<w0+.08?0:oc((t-w0-.08)/.25);
+    o.n.style.opacity=inRow?nq*(1-rowOut)*(1-pi):0;
+    o.n.style.transform='translateY('+(-lift+(1-nq)*14)+'px) scale('+lerp(.6,1,nq)+')';
+  });
+  $('nums').style.transform=$('rowwrap').style.transform='translate('+(pi*-8)+'px,'+(pi*70)+'px) scale('+(1+pi*.45)+')';
+  $('flash').style.opacity=(k>0?.42*Math.exp(-k*8):0);
+  $('stage').style.transform=k>0&&k<.5?'translate('+(Math.sin(k*61)*Math.exp(-k*9)*5)+'px,'+(Math.cos(k*47)*Math.exp(-k*9)*5)+'px)':'none';
+  // text
+  RS.forEach(function(r){var q=t<r.s?0:1-Math.pow(2,-10*cl((t-r.s)/.4));r.e.style.transform='translateY('+((1-q)*110)+'%)'});
+  NO.forEach(function(n){var q=oc((t-n.s)/.3);n.e.style.opacity=t<n.s?0:q;n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+  SC.forEach(function(s_){var o=1-sm((t-s_.o)/.22);s_.e.style.opacity=o;s_.e.style.visibility=o<=0?'hidden':'visible'});
+  // end card: two gold spine bands open from the centre like a maroon label
+  var ew=io((t-EB)/.6);
+  $('endbg').style.clipPath='inset('+((1-ew)*50)+'% 0 '+((1-ew)*50)+'% 0)';
+  $('eb1').style.opacity=t<EB?0:1;$('eb2').style.opacity=t<EB?0:1;
+  $('eb1').style.top=lerp(477,150,ew)+'px';$('eb2').style.top=lerp(477,676,ew)+'px';
+  $('b1').style.opacity=1-sm((t-EB)/.3);
+  var lq=oc((t-15.75)/.5);$('lgo').style.opacity=cl((t-15.75)/.25);$('lgo').style.transform='scale('+lerp(1.2,1,lq)+')';
+  [['e1',15.9],['e2',16.05],['e3',16.25],['e4',16.5]].forEach(function(o){var q=oc((t-o[1])/.45);var e_=$(o[0]);e_.style.opacity=cl((t-o[1])/.2);e_.style.transform='translateY('+((1-q)*24)+'px)'});
+  var pu=t>16.9?((t-16.9)%1.3)/1.3:-1;$('btn').style.transform=pu>=0?'scale('+(1+.045*Math.sin(Math.min(1,pu/.35)*Math.PI))+')':'none';
+};
+window.__seek(0);
+</script></body></html>
