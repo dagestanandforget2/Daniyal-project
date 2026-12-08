@@ -248,7 +248,9 @@ def reel(out_dir, reel_id, op, code):
             else:
                 s, _, hh = fit_text(b['title'], 'InterDisplay-ExtraBold.otf', (100, 92, 84, 76, 68, 60), 960, 3, max_h=BAND1 - BAND0)
                 text_block(fr, b['title'], 'InterDisplay-ExtraBold.otf', s, BAND0 + (BAND1 - BAND0 - hh) / 2,
-                           color=GOLD, alpha=out_a, stagger=(t + .16, .06))
+                           color=GOLD, alpha=out_a,
+                           # a long title speeds up so the last word is fully in before 0.5 s
+                           stagger=(t + .16, min(.06, .42 / max(1, len(b['title'].split()) - 1))))
         a = ease_out(prog(t, t_title, t_title + .4)) * (1 - prog(t, 6.8, 7.0))
         if a > 0:
             yy = text_block(fr, b['title'], 'InterDisplay-ExtraBold.otf', ts_, y_title, alpha=a, rise=(1 - a) * 22, maxw=960)
