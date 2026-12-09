@@ -1,0 +1,157 @@
+<!--FONTS Hepta Slab:hepta-slab:latin:400,800:normal;Fragment Mono:fragment-mono:latin:400:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Laid Flat</title>
+<style>
+/*FONTS*/
+:root{--sl:#7F888C;--sl2:#5D6669;--sl3:#2E3437;--gd:#D7B35E;--gr:#173D2E;--pp:#F3F1EA;--ink:#12201A;--hd:'Hepta Slab',serif;--mo:'Fragment Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(80% 55% at 50% 56%,#9AA2A5 0%,var(--sl) 45%,var(--sl2) 80%,var(--sl3) 100%)}
+#board{position:absolute;inset:-20px;opacity:.22;mix-blend-mode:multiply;background:url(assets/grain.png);background-size:96px 96px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 540px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.pl{backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%;transform-style:flat !important;overflow:hidden}
+.pl i{position:absolute;inset:0;background:#000;opacity:0}
+.inner{background:#EDE6D2}
+#shadow{position:absolute;left:70px;top:790px;width:400px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,26,28,.55),rgba(20,26,28,0))}
+.lab{position:absolute;top:742px;width:140px;margin-left:-70px;text-align:center;font-size:13px;color:var(--pp);opacity:0}
+.lab::before{content:'';display:block;margin:0 auto 6px;width:1px;height:14px;background:var(--gd)}
+#card{position:absolute;left:22px;top:102px;width:452px;height:206px;background:var(--pp);box-shadow:0 14px 30px rgba(10,14,16,.35);transform-origin:20% 0}
+#card::after{content:'';position:absolute;left:20px;right:20px;bottom:16px;height:1px;background:repeating-linear-gradient(to right,#9aa19c 0 6px,transparent 6px 10px)}
+#pin{position:absolute;left:226px;top:94px;width:16px;height:16px;border-radius:50%;background:var(--gd);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.h{position:absolute;left:44px;top:126px;width:420px;font-family:var(--hd);font-size:37px;line-height:1.08;white-space:nowrap;color:var(--ink);letter-spacing:-.6px}
+.h .b{font-weight:400;color:var(--gr)}
+.h .a{font-weight:800}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:44px;top:218px;width:420px;font-size:13px;line-height:1.5;color:#3C4743}
+.note b{font-weight:400;color:var(--ink);background:linear-gradient(transparent 60%,rgba(215,179,94,.45) 60%)}
+.door{position:absolute;top:0;width:270px;height:960px;background:var(--gr);backface-visibility:hidden}
+#dl{left:0;transform-origin:0 50%;box-shadow:inset -2px 0 0 var(--gd)}
+#dr{left:270px;transform-origin:100% 50%;box-shadow:inset 2px 0 0 var(--gd)}
+.door::before{content:'';position:absolute;inset:22px;border:1.5px solid var(--gd);opacity:.7}
+#dl::before{right:-1px;border-right:none}#dr::before{left:-1px;border-left:none}
+#doors{position:absolute;inset:0;perspective:1200px;perspective-origin:270px 480px}
+#lgo{position:absolute;left:195px;top:180px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gd);color:var(--gr);font-family:var(--hd);font-weight:800;font-size:19px;padding:14px 30px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FBF6E6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="board"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"><div id="case"></div></div></div>
+  <div class="lab" id="l1" style="left:135px">back board</div>
+  <div class="lab" id="l2" style="left:270px">spine</div>
+  <div class="lab" id="l3" style="left:405px">front board</div>
+ </div>
+ <div id="card"></div><div id="pin"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1" class="a">Al-'Uthaimin on the</span></span><span class="ln"><span data-r="-1" class="b">Three Principles.</span></span></div>
+  <div class="note" data-n="-1"><b>Commentary on the Three Fundamental<br>Principles of Islam</b>, Muhammad bin 'Abdul-Wahhab.<br>Darussalam, English hardcover.</div>
+ </div>
+ <div class="sc" data-o="4.75">
+  <div class="h"><span class="ln"><span data-r="2.55" class="a">Gold-stamped,</span></span><span class="ln"><span data-r="2.63" class="b">on green boards.</span></span></div>
+  <div class="note" data-n="2.8">The title in gold capitals, the Arabic<br>title above it and a tooled gold border.</div>
+ </div>
+ <div class="sc" data-o="8.2">
+  <div class="h"><span class="ln"><span data-r="4.85" class="a">One case,</span></span><span class="ln"><span data-r="4.93" class="b">laid open flat.</span></span></div>
+  <div class="note" data-n="6.3">Back board, spine and front board of the<br>hardcover, side by side.</div>
+ </div>
+ <div class="sc" data-o="10.3">
+  <div class="h"><span class="ln"><span data-r="8.3" class="a">Title in gold,</span></span><span class="ln"><span data-r="8.38" class="b">down the spine.</span></span></div>
+  <div class="note" data-n="8.55">Gold rules at head and foot, and the<br><b>Darussalam</b> mark near the base.</div>
+ </div>
+ <div class="sc" data-o="13.2">
+  <div class="h"><span class="ln"><span data-r="10.75" class="a">Commentary by</span></span><span class="ln"><span data-r="10.83" class="b">Ibn al-'Uthaimin.</span></span></div>
+  <div class="note" data-n="11.0">“The Virtuous Shaikh Al-'Allâmah Muhammad<br>bin Sâlih Al-'Uthaimîn”, as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="15.05">
+  <div class="h"><span class="ln"><span data-r="13.3" class="a">One volume,</span></span><span class="ln"><span data-r="13.38" class="b">from Darussalam.</span></span></div>
+  <div class="note" data-n="13.55">The text by <b>Muhammad bin 'Abdul-Wahhab</b>,<br>in English, with commentary, in hardcover.</div>
+ </div>
+
+ <div id="doors"><div class="door" id="dl"></div><div class="door" id="dr"></div></div>
+ <div id="endbg" style="position:absolute;inset:0;background:var(--gr);display:none"><div style="position:absolute;inset:22px;border:1.5px solid var(--gd);opacity:.7"></div></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:360px;font-family:var(--hd);font-weight:800;font-size:46px;color:var(--pp);letter-spacing:-.8px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:432px;font-size:14px;color:#BFD0C6">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:490px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:584px;font-size:13px;color:var(--gd)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.4,.85],.55,.6);
+var cam=$('cam'),bk=makeBook(cam,'tp');
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// the unfolding case (sizes match makeBook at s=1.7)
+var BS=1.7,W=197*BS,H=300*BS,D=23*BS,cs=$('case');
+function panel(par,css,bg,cls){var d=el('pl '+(cls||''),css+'width:'+W+'px;height:'+H+'px;'+(bg?'background-image:url('+bg+');':''),par);el('','',d,null,'i');return d}
+var spn=el('','left:'+(-D/2)+'px;top:'+(-H/2)+'px;width:'+D+'px;height:'+H+'px',cs);
+var spf=el('pl','left:0;top:0;width:'+D+'px;height:'+H+'px;background-image:url(assets/tp_spine.jpg)',spn);el('','',spf,null,'i');
+var hf=el('','left:'+D+'px;top:0;width:0;height:'+H+'px;transform-origin:0 50%',spn); // front hinge
+var fo=panel(hf,'left:0;top:0;','assets/tp_front.jpg'), fi=panel(hf,'left:0;top:0;transform:rotateY(180deg) translateZ(1px);',null,'inner');
+var hb=el('','left:0;top:0;width:0;height:'+H+'px;transform-origin:0 50%',spn); // back hinge
+var bo=panel(hb,'left:'+(-W)+'px;top:0;','assets/tp_back.jpg'), bi=panel(hb,'left:'+(-W)+'px;top:0;transform:rotateY(180deg) translateZ(1px);',null,'inner');
+function shade(e,v){e.lastChild.style.opacity=cl(v).toFixed(3)}
+// camera: t, Px, Py, z, SY
+var CK=[[0,270,540,.96,540],[2.35,270,540,1.02,540],[2.95,270,470,1.85,560],[4.3,270,462,1.92,560],[4.85,270,540,1,540],
+ [6.3,270,540,1,540],[8.15,270,540,1.04,540],[8.75,270,545,1.72,610],[10.1,270,540,1.78,610],[10.7,270,540,1,540],
+ [11.2,270,540,1,540],[11.8,270,628,1.9,585],[13.0,270,628,1.96,585],[13.55,270,540,1,540],[15,270,540,1.03,540]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,30,40,-44,9,-4,1.58],[1.0,0,0,-9,2,0,1.7],[2.3,0,0,0,0,0,1.7],[4.9,0,0,0,0,0,1.7]];
+var BK2=[[11.0,0,0,0,0,0,1.7],[13.3,0,0,0,0,0,1.7],[14.1,-6,6,-26,4,0,1.66],[15,-10,10,-30,5,0,1.62]];
+var U0=4.9,U1=6.3,F0=10.2,F1=11.0;
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-U1; if(im>0&&im<.5){sh=Math.sin(im*55)*6*(1-im/.5)}
+  var im2=t-F1; if(im2>0&&im2<.35){sh+=Math.sin(im2*60)*3*(1-im2/.35)}
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+c[2]+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var unf=t>=U0&&t<F1;
+  var b=t<U0+.1?keyed(BK,t):keyed(BK2,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:unf||t>15.6});
+  // the case: fold angle a (90 closed .. 0 flat), progress u (0 closed .. 1 flat)
+  var u=0;
+  if(t>=U0&&t<F0) u=ob((t-U0)/(U1-U0));
+  else if(t>=F0&&t<F1) u=1-io((t-F0)/(F1-F0));
+  var uc=cl(u), a=90*(1-u), gry=-90*(1-uc), gs=lerp(1,.72,uc);
+  cs.style.display=unf?'block':'none';
+  cs.style.transform='translateX('+(-W/2*(1-uc))+'px) translateZ('+(-D/2*(1-uc)*0)+'px) rotateY('+gry+'deg) scale3d('+gs+','+gs+','+gs+')';
+  hf.style.transform='rotateY('+a+'deg)'; hb.style.transform='rotateY('+(-a)+'deg)';
+  // light: flat panels face camera; folding faces darken by angle
+  shade(fo.lastChild?fo:fo,.0); shade(fo,(1-Math.cos(a*Math.PI/180*(1-uc)))*.25);
+  shade(bo,.18*(1-uc)+.08); shade(spf,.35*(1-uc)); shade(fi,.25); shade(bi,.25);
+  var lv=t>6.35&&t<F0?1:0;
+  ['l1','l2','l3'].forEach(function(id,i){var q=ob((t-6.4-i*.12)/.35),e=$(id),o=cl((t-6.4-i*.12)/.15)*(1-sm((t-F0+.1)/.25));e.style.opacity=o;e.style.transform='translateY('+((1-q)*10)+'px)'});
+  $('shadow').style.opacity=t>15.4?0:1;
+  $('shadow').style.transform='scaleX('+lerp(1,1.35,uc)+')';
+  // text scenes
+  SC.forEach(function(s,i){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*60)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // card swing on the slam
+  var cw=im>0&&im<.7?Math.sin(im*16)*2.2*(1-im/.7):0;
+  $('card').style.transform='rotate('+(-1.2+cw)+'deg)';
+  // end card: green case boards swing shut from both edges
+  var E=15.1,dp=oc((t-E)/.55);
+  $('dl').style.transform='rotateY('+lerp(92,0,dp)+'deg)';$('dr').style.transform='rotateY('+lerp(-92,0,dp)+'deg)';
+  $('doors').style.display=t>E-.05?'block':'none';$('endbg').style.display=t>E+.56?'block':'none';
+  var lg=oc((t-E-.6)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.15,1,lg)+')';
+  [['e1',.8],['e2',1.0],['e3',1.2],['e4',1.45]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2?((t-E-2)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>U1?.35*(1-cl((t-U1)/.3)):0)+(t>E+.55?.25*(1-cl((t-E-.55)/.25)):0);
+};
+window.__seek(0);
+</script></body></html>
