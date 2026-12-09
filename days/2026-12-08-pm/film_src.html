@@ -1,0 +1,130 @@
+<!--FONTS Young Serif:young-serif:latin:400:normal;Martian Mono:martian-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Frame Within Frame</title>
+<style>
+/*FONTS*/
+:root{--br:#A27A34;--br2:#D6B062;--br3:#5E4318;--grn:#0F2A24;--bone:#F4ECD8;--mar:#6A2226;--hd:'Young Serif',serif;--mo:'Martian Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(75% 45% at 50% 34%,#E2C27A 0%,var(--br2) 30%,var(--br) 70%,var(--br3) 100%)}
+#brush{position:absolute;inset:-40px 0;opacity:.28;background:repeating-linear-gradient(to bottom,rgba(255,240,200,.25) 0 1px,transparent 1px 3px,rgba(60,40,10,.18) 3px 4px,transparent 4px 7px)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 330px}
+.cam{position:absolute;left:270px;top:330px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:80px;top:560px;width:380px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,25,5,.6),rgba(40,25,5,0))}
+#tun{position:absolute;left:95.75px;top:75px;width:348.5px;height:510px;transform-origin:50% 50%;opacity:0}
+#tun img{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 10px 26px rgba(0,0,0,.45)}
+#dock{position:absolute;left:0;top:600px;width:540px;height:960px;background:var(--grn)}
+#dock::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--br2)}
+#dock::after{content:'';position:absolute;left:0;right:0;top:9px;height:10px;opacity:.7;
+ background:linear-gradient(45deg,transparent 35%,var(--br) 35% 65%,transparent 65%) 0 0/14px 10px,linear-gradient(-45deg,transparent 35%,var(--br) 35% 65%,transparent 65%) 0 0/14px 10px}
+.h{position:absolute;left:34px;top:636px;width:440px;font-family:var(--hd);font-size:40px;line-height:1.06;white-space:nowrap;color:var(--bone);letter-spacing:-.3px}
+.h .b{color:var(--br2)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:34px;top:732px;width:430px;font-size:13px;line-height:1.5;color:#B9C7BE}
+.note b{font-weight:600;color:var(--bone)}
+#lgo{position:absolute;left:195px;top:170px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--br2);color:var(--grn);font-family:var(--mo);font-weight:600;font-size:17px;padding:14px 30px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF6DC;opacity:0}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="brush"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+  <div id="tun"></div>
+ </div>
+ <div id="dock"></div>
+
+ <div class="sc" data-o="2.35">
+  <div class="h"><span class="ln"><span data-r="-1">The Sealed Nectar,</span></span><span class="ln"><span data-r="-1" class="b">in hardcover.</span></span></div>
+  <div class="note" data-n="-1"><b>Safiur-Rahman Al-Mubarakpuri.</b><br>In English, from Darussalam.</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.5">“First Prize</span></span><span class="ln"><span data-r="2.58" class="b">Winner Book.”</span></span></div>
+  <div class="note" data-n="2.75">Printed in gold at the head of the cover,<br>above the Arabic title.</div>
+ </div>
+ <div class="sc" data-o="7.45">
+  <div class="h"><span class="ln"><span data-r="4.8">Gold on green,</span></span><span class="ln"><span data-r="4.88" class="b">frame within frame.</span></span></div>
+  <div class="note" data-n="5.05">The cover’s own gold border, repeated<br>until you land back on the title.</div>
+ </div>
+ <div class="sc" data-o="10.0">
+  <div class="h"><span class="ln"><span data-r="7.6">Biography of</span></span><span class="ln"><span data-r="7.68" class="b">the Noble Prophet.</span></span></div>
+  <div class="note" data-n="7.85">The subtitle on the maroon title panel,<br>under <b>(Ar-Raheequl Makhtum)</b>.</div>
+ </div>
+ <div class="sc" data-o="12.25">
+  <div class="h"><span class="ln"><span data-r="10.15">Safiur-Rahman</span></span><span class="ln"><span data-r="10.23" class="b">Al-Mubarakpuri.</span></span></div>
+  <div class="note" data-n="10.4">Islamic University, Al-Madinah<br>Al-Munawwarah, as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="14.6">
+  <div class="h"><span class="ln"><span data-r="12.4">Ar-Raheeq</span></span><span class="ln"><span data-r="12.48" class="b">al-Makhtum.</span></span></div>
+  <div class="note" data-n="12.65">The Sealed Nectar. Darussalam,<br>English hardcover, one volume.</div>
+ </div>
+
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:350px;font-family:var(--hd);font-size:52px;color:var(--bone)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:428px;font-size:14px;color:#B9C7BE">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:484px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:574px;font-size:13px;color:var(--br2)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.4,.85],.6,.55);
+var cam=$('cam'),bk=makeBook(cam,'sn');
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// nested covers for the frame tunnel
+var R=.66,N=6,TL=[];
+for(var k=0;k<N;k++){var im=document.createElement('img');im.src='assets/sn_front.jpg';$('tun').appendChild(im);TL.push(im)}
+// camera: t, Px, Py, z, SY
+var CK=[[0,270,330,.97,330],[2.3,270,330,1.02,330],[2.9,270,208,2.0,300],[4.35,270,208,2.08,300],[4.85,270,330,1,330],[7.45,270,330,1,330],
+ [8.05,270,355,1.95,330],[9.85,270,355,2.02,330],[10.45,270,446,2.2,330],[12.0,270,446,2.26,330],[12.55,270,330,1,330],[14.6,270,330,1.04,330],[15.3,270,330,.94,330]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,14,30,-40,8,-3,1.55],[1.1,0,0,-8,2,0,1.7],[2.3,0,0,0,0,0,1.7],[4.6,0,0,0,0,0,1.7]];
+var BK2=[[12.3,0,0,0,0,0,1.7],[13.1,0,0,88,0,0,1.7],[13.8,0,0,88,0,0,1.7],[14.6,0,0,-24,4,0,1.72],[15.3,0,40,-20,4,0,1.6]];
+var H0=4.65,H1=12.35; // flat tunnel shown between these
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-7.42; if(im>0&&im<.5){sh=Math.sin(im*55)*6*(1-im/.5)}
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+c[2]+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var b=t<H0+.2?keyed(BK,t):keyed(BK2,t);
+  var flat=t>H0&&t<H1;
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:flat||t>15.4});
+  $('shadow').style.opacity=t>15.4?0:1;
+  // tunnel
+  $('tun').style.opacity=flat?1:0;
+  // layers pop in one by one, then the camera flies through them
+  var p=sm((t-5.7)/1.7); p=p*(N-1);
+  var Z=Math.pow(R,-p);
+  $('tun').style.transform='scale('+Z+')';
+  for(var k=0;k<N;k++){
+    var a=4.75+.17*(k-1), q=k==0?1:ob((t-a)/.32), s=Math.pow(R,k)*(k==0?1:lerp(1.35,1,q));
+    var vis=(k==0||t>a)&&(s*Z<7);
+    TL[k].style.display=vis?'block':'none';
+    TL[k].style.opacity=k==0?1:cl(q*3);
+    TL[k].style.transform='scale('+s+') rotate('+(k==0?0:(1-q)*6*(k%2?1:-1))+'deg)';
+  }
+  // text scenes
+  SC.forEach(function(s,i){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*60)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // end card: the green dock rises over the screen
+  var E=14.75,ep=io((t-E)/.65);
+  $('dock').style.top=lerp(600,0,ep)+'px';
+  var lg=oc((t-E-.5)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.15,1,lg)+')';
+  [['e1',.75],['e2',.95],['e3',1.15],['e4',1.4]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2?((t-E-2)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>7.42?.4*(1-cl((t-7.42)/.3)):0);
+};
+window.__seek(0);
+</script></body></html>
