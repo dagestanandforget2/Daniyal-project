@@ -1,0 +1,123 @@
+<!--FONTS Libre Caslon Display:libre-caslon-display:latin:400:normal;IBM Plex Sans Condensed:ibm-plex-sans-condensed:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Two Faces</title>
+<style>
+/*FONTS*/
+:root{--au:#2B1D36;--au2:#17101E;--au3:#3C2A4A;--gd:#D9B35E;--bone:#F3ECDF;--rose:#C9917F;--hd:'Libre Caslon Display',serif;--sn:'IBM Plex Sans Condensed',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--sn);background:radial-gradient(70% 50% at 50% 58%,var(--au3) 0%,var(--au) 55%,var(--au2) 100%)}
+#lat{position:absolute;inset:0;opacity:.12;background:
+ linear-gradient(45deg,transparent 47%,var(--gd) 47% 53%,transparent 53%) 0 0/60px 60px,
+ linear-gradient(-45deg,transparent 47%,var(--gd) 47% 53%,transparent 53%) 0 0/60px 60px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#p3{position:absolute;inset:0;perspective:1400px;perspective-origin:270px 542px}
+#leaf{position:absolute;left:95px;top:292px;width:350px;height:500px;transform-style:preserve-3d;transform-origin:50% 50%}
+.fc{position:absolute;inset:0;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+#fa{background-image:url(assets/sb9_v1_front.jpg)}
+#fe{background-image:url(assets/sb9_v9_front.jpg);transform:rotateY(180deg)}
+.shd{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#shadow{position:absolute;left:70px;top:760px;width:400px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,0,10,.75),rgba(5,0,10,0))}
+#set{position:absolute;left:0;top:300px;width:540px;height:470px;background:url(assets/sb9_set.jpg) center/100% 100%;opacity:0}
+#dock{position:absolute;left:0;top:0;width:540px;height:262px;background:var(--au2)}
+#dock::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7px;border-top:2px solid var(--gd);border-bottom:2px solid var(--gd);box-sizing:border-box}
+#star{position:absolute;left:256px;top:248px;width:28px;height:28px}
+.h{position:absolute;left:34px;top:100px;width:440px;font-family:var(--hd);font-size:49px;line-height:1.02;white-space:nowrap;color:var(--bone)}
+.h .b{color:var(--gd)}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:36px;top:218px;width:430px;font-size:16px;line-height:1.35;color:var(--rose)}
+.note b{font-weight:600;color:var(--bone)}
+#doorL,#doorR{position:absolute;top:0;width:270px;height:960px;background:var(--au2)}
+#doorL{left:-270px;border-right:2px solid var(--gd)}#doorR{left:540px;border-left:2px solid var(--gd)}
+#lgo{position:absolute;left:195px;top:190px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gd);color:var(--au2);font-weight:600;font-size:20px;padding:15px 34px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF3D6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="lat"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div id="p3"><div id="leaf"><div class="fc" id="fa"><div class="shd" id="sa"></div></div><div class="fc" id="fe"><div class="shd" id="se"></div></div></div></div>
+  <div id="set"></div>
+ </div>
+ <div id="dock"></div>
+ <svg id="star" viewBox="-14 -14 28 28"><g fill="#D9B35E" stroke="#17101E" stroke-width="1.2"><rect x="-8" y="-8" width="16" height="16"/><rect x="-8" y="-8" width="16" height="16" transform="rotate(45)"/></g></svg>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Sahih al-Bukhari,</span></span><span class="ln"><span data-r="-1" class="b">Arabic-English, 9 vols.</span></span></div>
+  <div class="note" data-n="-1">Translated by <b>Dr. Muhammad Muhsin Khan.</b> Darussalam.</div>
+ </div>
+ <div class="sc" data-o="4.55">
+  <div class="h"><span class="ln"><span data-r="2.6">Volume 1,</span></span><span class="ln"><span data-r="2.68" class="b">the Arabic cover.</span></span></div>
+  <div class="note" data-n="2.85">Ahadith 1 to 875, under the volume badge.</div>
+ </div>
+ <div class="sc" data-o="7.55">
+  <div class="h"><span class="ln"><span data-r="5.85">Volume 9,</span></span><span class="ln"><span data-r="5.93" class="b">the English cover.</span></span></div>
+  <div class="note" data-n="6.1">One set, one gold-framed design, mirrored.</div>
+ </div>
+ <div class="sc" data-o="10.05">
+  <div class="h"><span class="ln"><span data-r="7.7">Ahadith 6861</span></span><span class="ln"><span data-r="7.78" class="b">to 7563.</span></span></div>
+  <div class="note" data-n="7.95">Under “Volume: 9” on the English cover.</div>
+ </div>
+ <div class="sc" data-o="12.55">
+  <div class="h"><span class="ln"><span data-r="10.2">Dr. Muhammad</span></span><span class="ln"><span data-r="10.28" class="b">Muhsin Khan.</span></span></div>
+  <div class="note" data-n="10.45">Islamic University, Al-Madina Al-Munawwara.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="12.7">All nine volumes,</span></span><span class="ln"><span data-r="12.78" class="b">ahadith 1 to 7563.</span></span></div>
+  <div class="note" data-n="12.95">Darussalam, Arabic-English hardcover set.</div>
+ </div>
+
+ <div id="doorL"></div><div id="doorR"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:370px;font-family:var(--hd);font-size:54px;color:var(--bone)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:446px;font-size:16px;color:var(--rose)">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:500px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:590px;font-size:14px;color:var(--gd)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// camera: t, Px, Py, zoom, SY (screen y of focus)
+var CK=[[0,270,542,.98,542],[2.45,270,542,1.03,542],[3.0,222,445,2.05,470],[4.4,222,445,2.12,470],[4.95,270,525,1,525],
+ [7.6,270,525,1.02,525],[8.15,303,455,2.0,480],[9.85,303,455,2.06,480],[10.4,309,560,2.15,520],[12.2,309,560,2.2,520],[12.7,270,525,1,525],[18,270,525,1.03,525]];
+// leaf: t, ry, rx, rz, y, s
+var LK=[[0,30,6,-3,20,1.0],[1.15,-4,1,0,0,1.02],[1.6,0,0,0,0,1.02],[4.6,0,0,0,0,1.02]];
+var HA=4.95,HB=6.25; // hero whip: 0 -> 540deg (lands on English face)
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0,im=t-HB;
+  if(im>0&&im<.5)sh=Math.sin(im*58)*7*(1-im/.5);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+c[2]+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var l=keyed(LK,t),ry=l[0],rx=l[1],rz=l[2],y=l[3],s=l[4];
+  if(t>HA){var p=(t-HA)/(HB-HA);ry=t<HB?540*io(p)+0:540+(-14*Math.sin((t-HB)*14)*Math.exp(-(t-HB)*6));
+    var lift=Math.sin(cl(p)*Math.PI);y+=lift*25;s*=1-lift*.12;rx+=lift*8;}
+  // the set takes over
+  var sp=io((t-12.55)/.75);
+  y+=sp*900; $('leaf').style.visibility=sp>.95?'hidden':'visible';
+  $('leaf').style.transform='translateY('+y+'px) rotateZ('+rz+'deg) rotateX('+rx+'deg) rotateY('+ry+'deg) scale('+s+')';
+  var a=ry*Math.PI/180;
+  $('sa').style.opacity=cl(.55-.55*Math.cos(a))*.5+cl(-Math.sin(a))*.1;
+  $('se').style.opacity=cl(.55+.55*Math.cos(a))*.5;
+  $('shadow').style.opacity=(1-sp)*(.7+.3*Math.abs(Math.cos(a)));
+  $('shadow').style.transform='scaleX('+(.45+.55*Math.abs(Math.cos(a)))+')';
+  var so=io((t-12.7)/.8);$('set').style.opacity=cl(so*3);
+  $('set').style.transform='translateY('+lerp(500,0,so)+'px) scale('+lerp(1.04,1,sm((t-13.3)/1.5))+')';
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*70)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  $('star').style.transform='rotate('+(t*12+(t>HA?90*io((t-HA)/(HB-HA)):0))+'deg)';
+  // end card: two doors close from the sides
+  var E=15.0,ep=ob((t-E)/.7);
+  $('doorL').style.left=lerp(-270,0,ep)+'px';$('doorR').style.left=lerp(540,270,ep)+'px';
+  var lg=oc((t-E-.55)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.15,1,lg)+')';
+  [['e1',.8],['e2',1.0],['e3',1.2],['e4',1.45]].forEach(function(q_){var q=oc((t-E-q_[1])/.5),e=$(q_[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2?((t-E-2)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>HB?.45*(1-cl((t-HB)/.3)):0);
+};
+window.__seek(0);
+</script></body></html>
