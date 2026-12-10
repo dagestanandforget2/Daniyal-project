@@ -1,0 +1,153 @@
+<!--FONTS Tenor Sans:tenor-sans:latin:400:normal;Red Hat Mono:red-hat-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Nine Crops</title>
+<style>
+/*FONTS*/
+:root{--oy:#D9D6CC;--st:#A9A396;--ink:#1B1A18;--ox:#5E1A24;--gd:#B8913E;--pp:#F4F2EC;--hd:'Tenor Sans',sans-serif;--mo:'Red Hat Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(75% 50% at 50% 60%,#E6E3DA 0%,var(--oy) 50%,var(--st) 100%)}
+#tex{position:absolute;inset:-20px;opacity:.25;mix-blend-mode:multiply;background:url(assets/grain.png);background-size:110px 110px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 540px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:90px;top:800px;width:360px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,36,30,.5),rgba(40,36,30,0))}
+#grid{position:absolute;inset:0;display:none}
+#gbg{position:absolute;background:var(--ox)}
+.cell{position:absolute;overflow:hidden;background-image:url(assets/sth_front.jpg);background-repeat:no-repeat}
+.cell b{position:absolute;left:7px;top:6px;font-weight:600;font-size:12px;color:var(--pp);background:var(--ox);padding:2px 6px;opacity:0}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-size:35px;line-height:1.1;white-space:nowrap;color:var(--ink);letter-spacing:-.3px}
+.h .b{color:var(--ox)}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:36px;top:202px;width:430px;font-size:13px;line-height:1.55;color:#3A3832}
+.note b{font-weight:600;color:var(--ink)}
+.note::before{content:'';display:block;width:34px;height:2px;background:var(--gd);margin-bottom:9px}
+#scrim{position:absolute;left:0;top:0;width:540px;height:300px;background:linear-gradient(var(--oy) 86%,rgba(217,214,204,0));opacity:0}
+#end{position:absolute;inset:0;display:none}
+.et{position:absolute;width:180px;height:320px;background:var(--pp);backface-visibility:hidden}
+#ends{position:absolute;inset:0;perspective:1100px;perspective-origin:270px 480px}
+#lgo{position:absolute;left:195px;top:170px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:var(--ox);color:var(--pp);font-family:var(--hd);font-size:20px;padding:14px 32px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFFDF6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="tex"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="grid"><div id="gbg"></div></div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Sharh Thalathat al-Usul,</span></span><span class="ln"><span data-r="-1" class="b">in Arabic hardcover.</span></span></div>
+  <div class="note" data-n="-1">By <b>Shaykh Muhammad ibn Salih al-Uthaymeen</b>.<br>Collected works series, No. 4.</div>
+ </div>
+ <div class="sc" data-o="4.55">
+  <div class="h"><span class="ln"><span data-r="2.55">Gold on oxblood,</span></span><span class="ln"><span data-r="2.63" class="b">on black boards.</span></span></div>
+  <div class="note" data-n="2.8">The title شرح ثلاثة الأصول, stamped in gold<br>inside a tooled frame.</div>
+ </div>
+ <div class="sc" data-o="8.55">
+  <div class="h"><span class="ln"><span data-r="4.7">Nine details.</span></span><span class="ln"><span data-r="6.95" class="b">One cover.</span></span></div>
+  <div class="note" data-n="5.4">The front board, cut into nine and looked<br>at up close, then put back together.</div>
+ </div>
+ <div class="sc" data-o="10.65">
+  <div class="h"><span class="ln"><span data-r="8.65">Explained by</span></span><span class="ln"><span data-r="8.73" class="b">Ibn Uthaymeen.</span></span></div>
+  <div class="note" data-n="8.9">Shaykh Muhammad ibn Salih al-Uthaymeen,<br>named in gold under the title.</div>
+ </div>
+ <div class="sc" data-o="12.75">
+  <div class="h"><span class="ln"><span data-r="10.75">Title and author</span></span><span class="ln"><span data-r="10.83" class="b">down the spine.</span></span></div>
+  <div class="note" data-n="11.0">Gold on black, with the series mark<br>at the head of the spine.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="12.85">From the Ibn Uthaymeen</span></span><span class="ln"><span data-r="12.93" class="b">Charitable Foundation.</span></span></div>
+  <div class="note" data-n="13.1">Its name sits in the panel at the foot<br>of the cover. Arabic, one volume.</div>
+ </div>
+
+ <div id="ends"></div>
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:350px;font-family:var(--hd);font-size:46px;color:var(--ink);letter-spacing:-.5px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:420px;font-size:14px;color:#4A473F">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:478px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:572px;font-size:13px;font-weight:600;color:var(--ox)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.4,-.35,.85],.6,.55);
+var cam=$('cam'),bk=makeBook(cam,'sth');
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// flat cover: same footprint as the 3D book at s=1.7, centred at (270,560)
+var CW=210*1.7*1.012,CH=294*1.7*1.012,CX=270-CW/2,CY=560-CH/2;
+var GX=18,GY=262,GW=504,GH=640,GAP=8,gw=(GW-2*GAP)/3,gh=(GH-2*GAP)/3,cw=CW/3,ch=CH/3;
+var cells=[];
+for(var i=0;i<3;i++)for(var j=0;j<3;j++){var c=el('cell','',$('grid'));var lb=el('','',c,'0'+(i*3+j+1),'b');
+  var S=Math.max(gw/cw,gh/ch)*1.95; cells.push({e:c,l:lb,i:i,j:j,S:S});}
+// zoom focus per cell (fraction inside its own third, so each crop lands on a detail)
+var FOC=[[.5,.45],[.55,.5],[.45,.45],[.55,.5],[.5,.5],[.5,.5],[.6,.55],[.5,.6],[.45,.55]];
+function grid(t){
+  var H0=4.75,H1=5.75,R0=7.55,R1=8.05; // open, hold, slam back
+  if(t<H0-.05||t>R1+.25){$('grid').style.display='none';return false}
+  $('grid').style.display='block';
+  var open=0;
+  cells.forEach(function(c,k){
+    var d=(c.i+c.j)*.07, p;
+    if(t<R0) p=oc((t-H0-d)/(H1-H0-.2)); else p=1-Math.pow(cl((t-R0-(4-(c.i+c.j))*.03)/(R1-R0-.12)),2.4);
+    p=cl(p); open=Math.max(open,p);
+    var fx=CX+c.j*cw, fy=CY+c.i*ch, tx=GX+c.j*(gw+GAP), ty=GY+c.i*(gh+GAP);
+    var x=lerp(fx,tx,p),y=lerp(fy,ty,p),w=lerp(cw,gw,p),h=lerp(ch,gh,p);
+    var s=lerp(1,c.S,p), f=FOC[k], ccx=(c.j+f[0])*cw, ccy=(c.i+f[1])*ch;
+    // final: bg pos = -(j*cw); grid: centre the focus point
+    var bx=lerp(-c.j*cw, w/2-ccx*s, p), by=lerp(-c.i*ch, h/2-ccy*s, p);
+    // slight drift while held
+    var dr=t>H1&&t<R0?(t-H1)*6*(k%2?1:-1):0;
+    c.e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+(w+.6)+'px;height:'+(h+.6)+'px;background-size:'+(CW*s)+'px '+(CH*s)+'px;background-position:'+(bx+dr)+'px '+by+'px';
+    c.l.style.opacity=cl((t-H1+.1-k*.04)/.15)*(1-cl((t-R0+.05)/.1));
+  });
+  var g=$('gbg');var ox=lerp(CX,GX-6,open),oy=lerp(CY,GY-6,open);
+  g.style.cssText='left:'+ox+'px;top:'+oy+'px;width:'+lerp(CW,GW+12,open)+'px;height:'+lerp(CH,GH+12,open)+'px;opacity:'+cl(open*3);
+  return true;
+}
+// camera: t, Px, Py, z, SY
+var CK=[[0,270,560,.97,575],[2.35,270,560,1.03,575],[2.95,262,535,1.9,600],[4.25,262,532,1.96,600],[4.7,270,560,1,560],
+ [8.3,270,560,1,560],[8.75,270,668,1.95,600],[10.2,270,668,2.0,600],[10.7,270,560,1,575],
+ [11.3,266,560,1.42,600],[12.3,266,560,1.48,600],[12.85,270,748,2.2,610],[14.6,270,748,2.26,610],[15,270,560,1.2,560]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,18,30,-48,8,-3,1.62],[1.1,0,20,-10,2,0,1.7],[2.3,0,20,0,0,0,1.7],[4.7,0,20,0,0,0,1.7]];
+var BK2=[[8.05,0,20,0,0,0,1.7],[10.7,0,20,0,0,0,1.7],[11.3,0,20,-74,0,0,1.75],[12.3,0,20,-80,2,0,1.75],[12.8,0,20,0,0,0,1.7],[15,0,20,0,0,0,1.7]];
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-8.05; if(im>0&&im<.5){sh=Math.sin(im*55)*6*(1-im/.5)}
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+c[2]+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var g=grid(t);
+  var b=t<6?keyed(BK,t):keyed(BK2,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:g||t>15.6});
+  $('shadow').style.opacity=g||t>15.4?0:1;
+  $('scrim').style.opacity=g?1:cl((c[2]-1.08)/.35);
+  SC.forEach(function(s,i){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*60)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // end card: nine paper tiles flip in (echo of the grid)
+  var E=15.05;
+  $('ends').style.display=t>E-.05?'block':'none'; $('end').style.display=t>E+.75?'block':'none';
+  ET.forEach(function(e,k){var q=ob((t-E-(e.i+e.j)*.06)/.45);e.d.style.transform='rotateX('+lerp(-95,0,q)+'deg)';e.d.style.opacity=t>E+(e.i+e.j)*.06?1:0});
+  var lg=oc((t-E-.8)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.95],['e2',1.15],['e3',1.35],['e4',1.6]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2.2?((t-E-2.2)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>8.05?.4*(1-cl((t-8.05)/.3)):0)+(t>4.75&&t<5.2?.18*(1-cl((t-4.75)/.3)):0);
+};
+var ET=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var d=el('et','left:'+(j*180)+'px;top:'+(i*320)+'px;transform-origin:50% 0',$('ends'));ET.push({d:d,i:i,j:j})}
+$('end').style.cssText+='background:var(--pp)';
+window.__seek(0);
+</script></body></html>
