@@ -1,0 +1,22 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+add(rumble(18.4),.1,.06)
+w=whoosh(.55,300,1600,600,.45,1.0); add(w,0.0,.14,sweep(w,-.3,.2))
+add(thud(94,44,.3,.2,12),1.05,.08)
+add(whoosh(.6,260,1400,500,.6,1.0),2.4,.12); txt(2.6)
+# hero: lights cut, the beam runs the gold border, lights slam back on
+add(click(1.2),4.72,.3); add(thud(70,38,.25,.1,14),4.74,.08)
+wl=whoosh(1.7,180,1500,400,.8,1.0); add(wl,4.95,.13,sweep(wl,-.4,.4))
+add(scrape(1.6),5.0,.06)
+for k,tt in enumerate([5.42,5.86,6.2,6.45]): add(tick(.8),tt,.14,(.4,.4,-.4,-.4)[k])
+add(click(1.2),6.58,.28); add(slap(),6.62,.26); add(thud(84,40,.45,.3,12),6.64,.4)
+add(shimmer(1.4,6800,.4),6.7,.06); txt(6.7)
+add(whoosh(.6,300,1300,500,.5,1.0),8.35,.12); txt(8.65)
+add(whoosh(.7,250,1300,500,.5,1.0),10.6,.13); txt(10.8)
+add(whoosh(.6,300,1300,500,.5,1.0),12.8,.12); txt(12.95)
+# end card: lights cut, the saffron spot swells to fill the screen
+add(click(1.1),15.0,.25)
+we=whoosh(.8,200,1600,500,.6,1.0); add(we,15.15,.15,sweep(we,0,0))
+add(thud(90,42,.35,.2,12),15.75,.16)
+add(click(1),16.4,.2); add(tick(.6),17.1,.1)
+master('sfx.wav')

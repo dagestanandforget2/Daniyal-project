@@ -1,0 +1,151 @@
+<!--FONTS Rufina:rufina:latin:400,700:normal;Martian Mono:martian-mono:latin:400,600:normal;Noto Naskh Arabic:noto-naskh-arabic:arabic:700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lights Out</title>
+<style>
+/*FONTS*/
+:root{--pt:#0F2A2A;--pt2:#1F4644;--sf:#F2B640;--bn:#F1EBDD;--rs:#B4532A;--sl:#9FB7B1;--hd:'Rufina',serif;--mo:'Martian Mono',monospace;--ar:'Noto Naskh Arabic',serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(80% 55% at 50% 58%,#2A5653 0%,var(--pt2) 38%,var(--pt) 100%)}
+#tex{position:absolute;inset:-20px;opacity:.35;mix-blend-mode:soft-light;background:url(assets/grain.png);background-size:110px 110px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 540px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:80px;top:806px;width:380px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(3,12,12,.7),rgba(3,12,12,0))}
+#dark{position:absolute;inset:0;opacity:0}
+#beam{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
+#trail{position:absolute;left:0;top:0;width:540px;height:960px;opacity:0;overflow:visible}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-weight:700;font-size:38px;line-height:1.08;white-space:nowrap;color:var(--bn);letter-spacing:-.4px}
+.h .b{color:var(--sf);font-weight:400;font-style:normal}
+.ln{overflow:hidden;display:block;padding-bottom:5px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:36px;top:208px;width:430px;font-size:12.5px;line-height:1.65;color:var(--sl);letter-spacing:-.1px}
+.note b{font-weight:600;color:var(--bn)}
+.note .a{font-family:var(--ar);font-size:16px;color:var(--sf);line-height:1}
+.note::before{content:'';display:block;width:28px;height:3px;background:var(--rs);margin-bottom:10px}
+#scrim{position:absolute;left:0;top:0;width:540px;height:310px;background:linear-gradient(var(--pt) 82%,rgba(15,42,42,0));opacity:0}
+#disc{position:absolute;inset:0;background:var(--sf);display:none}
+#lgo{position:absolute;left:195px;top:170px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:var(--pt);color:var(--bn);font-family:var(--hd);font-weight:700;font-size:21px;padding:14px 32px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF3D6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="tex"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="dark"></div>
+ <div id="beam"></div>
+ <svg id="trail" viewBox="0 0 540 960"><defs><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path id="tp" fill="none" stroke="#F2B640" stroke-width="3.5" stroke-linecap="round" filter="url(#gl)"/></svg>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Fully vocalised Arabic,</span></span><span class="ln"><span data-r="-1" class="b">in one volume.</span></span></div>
+  <div class="note" data-n="-1"><b>Al-Mutoon al-Jami'ah li Talib al-'Ilm</b>,<br>compiled by Dr. Abdul Muhsin al-Qasim.</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.55">Al-Mutoon al-Jami'ah</span></span><span class="ln"><span data-r="2.63" class="b">li Talib al-'Ilm.</span></span></div>
+  <div class="note" data-n="2.8"><span class="a">متون طالب العلم</span>&nbsp; the title, in gold<br>calligraphy on a black board.</div>
+ </div>
+ <div class="sc" data-o="8.45">
+  <div class="h"><span class="ln"><span data-r="4.95">Traced in gold,</span></span><span class="ln"><span data-r="6.66" class="b">edge to edge.</span></span></div>
+  <div class="note" data-n="5.3">A chain border, tooled in gold<br>all the way round the cover.</div>
+ </div>
+ <div class="sc" data-o="10.6">
+  <div class="h"><span class="ln"><span data-r="8.6">Verified against</span></span><span class="ln"><span data-r="8.68" class="b">160 manuscripts.</span></span></div>
+  <div class="note" data-n="8.85">As printed on the cover:<br><span class="a">محققة على (١٦٠) مخطوطة</span></div>
+ </div>
+ <div class="sc" data-o="12.8">
+  <div class="h"><span class="ln"><span data-r="10.75">Compiled by</span></span><span class="ln"><span data-r="10.83" class="b">Dr. al-Qasim.</span></span></div>
+  <div class="note" data-n="11.0"><b>Dr. Abdul Muhsin ibn Muhammad al-Qasim</b>,<br>Imam and Khatib of al-Masjid an-Nabawi.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="12.9">Titled in gold</span></span><span class="ln"><span data-r="12.98" class="b">down the spine.</span></span></div>
+  <div class="note" data-n="13.15">Black hardcover. One volume.<br>Fully vocalised Arabic.</div>
+ </div>
+
+ <div id="disc"></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:350px;font-family:var(--hd);font-weight:700;font-size:46px;color:var(--pt);letter-spacing:-.6px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:420px;font-size:13px;color:#4A3A16">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:478px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:572px;font-size:12px;font-weight:600;color:var(--pt)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.4,-.35,.85],.6,.55);
+var cam=$('cam'),bk=makeBook(cam,'mt');
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// border rectangle of the real cover (book front-on at s=1.7, centred at 270,560)
+var CW=209*1.7*1.012,CH=300*1.7*1.012,CX=270-CW/2,CY=560-CH/2;
+var BX0=CX+CW*.045,BY0=CY+CH*.03,BX1=CX+CW*.955,BY1=CY+CH*.97;
+// path: from top centre, clockwise
+var PTS=[[270,BY0],[BX1,BY0],[BX1,BY1],[BX0,BY1],[BX0,BY0],[270,BY0]];
+var SEG=[],PER=0;for(var i=0;i<PTS.length-1;i++){var L=Math.hypot(PTS[i+1][0]-PTS[i][0],PTS[i+1][1]-PTS[i][1]);SEG.push(L);PER+=L}
+$('tp').setAttribute('d','M'+PTS.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L'));
+$('tp').setAttribute('stroke-dasharray',PER.toFixed(1)+' '+PER.toFixed(1));
+function at(u){var d=u*PER;for(var i=0;i<SEG.length;i++){if(d<=SEG[i]||i==SEG.length-1){var q=SEG[i]?d/SEG[i]:0;return[lerp(PTS[i][0],PTS[i+1][0],q),lerp(PTS[i][1],PTS[i+1][1],q)]}d-=SEG[i]}}
+var H0=4.72,R0=5.0,R1=6.6;
+function hero(t){
+  // darkness: snaps on at H0, slams off at R1; again at 15.0 for the end card
+  var dk=0;
+  if(t>H0&&t<R1+.4) dk=(t<R1?cl((t-H0)/.06):1-oc((t-R1)/.3));
+  var E=15.0; if(t>E) dk=cl((t-E)/.08);
+  var u=io(cl((t-R0)/(R1-R0)));
+  var p=t<R0?[270,BY0]:at(Math.min(u,1));
+  var R=t<R0?lerp(10,62,oc((t-H0-.08)/.25)):62;
+  if(t<H0+.08) R=0;
+  if(t>R1) {p=[270,560];R=lerp(62,700,oc((t-R1)/.35))}
+  var ex=0; // end card: spot from the centre of the book
+  if(t>E){p=[270,560];R=lerp(0,240,oc((t-E-.1)/.45));}
+  $('dark').style.opacity=dk;
+  $('dark').style.background='radial-gradient(circle at '+p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px, rgba(4,14,14,0) '+R.toFixed(1)+'px, rgba(4,14,14,.87) '+(R+55).toFixed(1)+'px)';
+  $('beam').style.opacity=(t>H0+.05&&t<R1+.2)?(1-cl((t-R1)/.2))*.9:0;
+  $('beam').style.background='radial-gradient(circle at '+p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px, rgba(242,182,64,.42) 0px, rgba(242,182,64,.12) '+(R*.9).toFixed(1)+'px, rgba(242,182,64,0) '+(R+30).toFixed(1)+'px)';
+  var tr=$('tp');tr.setAttribute('stroke-dashoffset',(PER*(1-u)).toFixed(1));
+  $('trail').style.opacity=t<R0?0:t<R1?1:Math.max(0,1-(t-R1-.5)/.6);
+  tr.setAttribute('stroke-width',t>R1?(3.5+5*(1-cl((t-R1)/.5))).toFixed(2):'3.5');
+  // end card: the spot becomes a saffron disc that swells over everything
+  var dsc=$('disc');
+  if(t>E+.5){var q=io(cl((t-E-.5)/.55));dsc.style.display='block';dsc.style.clipPath='circle('+lerp(240,1150,q).toFixed(1)+'px at 270px 560px)';dsc.style.opacity=1}
+  else dsc.style.display='none';
+}
+// camera: t, Px, Py, z, SY
+var CK=[[0,270,560,.97,575],[2.35,270,560,1.03,575],[2.9,270,440,1.85,592],[4.25,270,442,1.9,592],[4.7,270,560,1,560],
+ [8.3,270,560,1,560],[8.8,270,539,2.05,600],[10.15,270,539,2.1,600],
+ [10.65,270,650,1.9,612],[12.25,270,650,1.96,612],[12.85,270,560,1.12,585],[14.6,270,560,1.18,585],[15,270,560,1.18,585]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,18,30,-48,8,-3,1.62],[1.1,0,20,-10,2,0,1.7],[2.3,0,20,0,0,0,1.7],[12.8,0,20,0,0,0,1.7],[13.35,0,20,-76,2,0,1.72],[14.5,0,20,-82,3,0,1.72],[15,0,20,-30,0,0,1.7]];
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-R1; if(im>0&&im<.5){sh=Math.sin(im*55)*7*(1-im/.5)}
+  var pz=t>R1&&t<R1+.4?.035*Math.sin(cl((t-R1)/.4)*Math.PI):0;
+  var z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  hero(t);
+  var b=keyed(BK,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:t>16.2});
+  $('scrim').style.opacity=cl((c[2]-1.08)/.35);
+  SC.forEach(function(s,i){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*60)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  var E=15.0;
+  var lg=oc((t-E-.95)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',1.1],['e2',1.3],['e3',1.5],['e4',1.75]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2.3?((t-E-2.3)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>R1?.45*(1-cl((t-R1)/.35)):0);
+};
+window.__seek(0);
+</script></body></html>
