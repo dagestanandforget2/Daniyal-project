@@ -5,18 +5,22 @@
          when the opening has one, is large, written in word by word and stays up for 2 seconds.
   2-7 s  body: title and author on top, the book keeps moving and turns to show spine and back.
   7-9 s  end card: one more product fact, DAR AL ATHARI, daralathari.com.
+  Sound: a recited-poem clip from audio/ runs under the whole reel (voice only, fades out over
+         the last second). audio/pick.py chooses it: the clip used longest ago, and the same clip
+         for the same book on the following day, so both days of a test block sound the same.
 
 No text is ever drawn in the top 15% or the bottom 25% of the frame (the renderer stops if it is).
 
 Usage:
   python3 render_v3.py --list
-  python3 render_v3.py <out_dir> <reel_id>:<opening>:<book> [...]
+  python3 render_v3.py <out_dir> <reel_id>:<opening>:<book>[:<clip>] [...]
   e.g. python3 render_v3.py out 1115-01:O1:zad 1115-02:O4:tp
+  A fourth field forces a clip (an id from audio/index.csv). REEL_AUDIO=off renders silent reels.
 
 Every line in BOOKS_T is a product fact read from the cover or the Shopify product page.
 Before a book is used, check its lines against the live product page; fix the table if they differ.
 O1 is only for books with a real count on them (volumes, texts, treatises). Never a page count."""
-import sys, os, math
+import sys, os, math, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reelkit import *  # noqa: F401,F403
 
@@ -186,7 +190,27 @@ def glint(img, g):
     return img
 
 
-def reel(out_dir, reel_id, op, code):
+def add_audio(path, tag, clip=None):
+    """Lays a poem clip under a finished reel and returns the clip id (None if audio is off)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if os.environ.get('REEL_AUDIO', 'on') == 'off' or not os.path.exists(os.path.join(here, 'audio', 'index.csv')):
+        return None
+    sys.path.insert(0, os.path.join(here, 'audio'))
+    import pick as poem
+    clip = poem.pick(tag, force=clip)
+    tmp = path[:-4] + '_a.mp4'
+    fade = 0.9
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-i', poem.path(clip), '-filter_complex',
+                    f'[1:a]atrim=0:{DUR},afade=t=out:st={DUR - fade}:d={fade},apad=whole_dur={DUR},'
+                    'aformat=sample_rates=44100:channel_layouts=stereo[a]',
+                    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+                    '-t', str(DUR), '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, path)
+    print(f'audio {os.path.basename(path)}  {clip}')
+    return clip
+
+
+def reel(out_dir, reel_id, op, code, clip=None):
     b = BOOKS_T[code]
     if op not in openings_for(code):
         raise SystemExit(f'{code} cannot use {op}. It can use: {", ".join(openings_for(code))}')
@@ -257,7 +281,9 @@ def reel(out_dir, reel_id, op, code):
             text_block(fr, b['by'], 'Inter-Medium.otf', bs_, yy + 14, color=MUTE, alpha=a)
         end_card(fr, t, 7.0, b['end'], 'daralathari.com')
 
-    return render(out_dir, reel_id, DUR, draw)
+    path = render(out_dir, reel_id, DUR, draw)
+    add_audio(path, code, clip)
+    return path
 
 
 if __name__ == '__main__':
@@ -266,5 +292,5 @@ if __name__ == '__main__':
             print(f"{c:5} {'set' if b['kind'] == 'set' else 'book':4} {' '.join(openings_for(c)):18} {b['title']}")
         sys.exit(0)
     for job in sys.argv[2:]:
-        rid, op, code = job.split(':')
-        reel(sys.argv[1], f"{rid}_{op}_{code.replace('_', '')}", op, code)
+        rid, op, code, *clip = job.split(':')
+        reel(sys.argv[1], f"{rid}_{op}_{code.replace('_', '')}", op, code, clip[0] if clip else None)

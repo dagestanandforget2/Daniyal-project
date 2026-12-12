@@ -34,24 +34,41 @@ personal name. Commit as `dar-al-athari-tasks <autopost-bot@users.noreply.github
 - `render_v3.py`  the renderer and the book table `BOOKS_T` (one entry per book: title, author
   line, Arabic title, the O1/O4/O5 lines and the end-card fact). `python3 render_v3.py --list`
   shows every book and the openings it can use.
-- `reelkit.py`  shared drawing helpers (PIL frames piped to ffmpeg, 1080x1920, 30 fps, silent
-  audio track).
+- `reelkit.py`  shared drawing helpers (PIL frames piped to ffmpeg, 1080x1920, 30 fps).
+- `audio/`  recited-poem clips the owner supplied on Dec 12, 2026 (voice only), `pick.py` which
+  chooses one per reel, and `used.csv`, the log of what was used. See "Sound" below.
 - `books/`  real photos of each book: `<code>_front.jpg`, `_spine.jpg`, `_back.jpg`, or one
   `<code>_set.jpg` for a set.
 - `fonts/`  Inter and Amiri (Arabic, shaped with raqm).
 - `tools/publish.sh`  puts a batch's videos online for Metricool (branch `reels-drop`).
-- `batch-sheet.csv`  one row per reel made: id, date, slot, opening, book, status, Metricool id.
+- `batch-sheet.csv`  one row per reel made: id, date, slot, opening, book, status, Metricool id,
+  and the poem clip in the last column (`audio`; empty = a silent reel).
 - `score-sheet.csv`  one row per reel read: views, 3-second hold, average watch, shares, saves.
 - `batches/batch-YYYY-MM-DD/captions.md`  that day's captions.
 - `notes/`  working notes. `old/`  the earlier renderers and the Claude Duet handover, for
   reference only. Do not render with them.
+
+## Sound (from the Dec 13, 2026 batch)
+Every reel carries one recited-poem clip under the whole 9 seconds, fading out over the last
+second. `render_v3.py` adds it by itself and prints `audio <file> <clip id>` after each reel.
+- The clip is the one used longest ago. A book that ran yesterday gets yesterday's clip again, so
+  in a two-day block each book sounds the same on both days and the two openings are compared on
+  the same sound. Audio is never the difference between a champion reel and a challenger reel
+  unless the block is an audio test named in the plan doc.
+- Write each reel's clip id in the `audio` column of `batch-sheet.csv` and commit `audio/used.csv`
+  with the sheets.
+- The poem is background sound only. Never transcribe, translate, quote or describe it on screen
+  or in a caption, and name no poet or reciter. Captions do not change. No music, no instruments.
+- Reels dated before Dec 13 were silent. When comparing hold rates across that date, say so.
+- `REEL_AUDIO=off python3 render_v3.py ...` renders silent reels. A fourth job field forces a clip:
+  `1213-01:O1:zad:rijal-03`.
 
 ## Rendering
 ```
 python3 render_v3.py --list
 python3 render_v3.py /tmp/out 1115-01:O1:zad 1115-02:O2:mt 1115-03:O1:ks 1115-04:O2:ts 1115-05:O1:sb
 ```
-Each job writes `<id>_<opening>_<book>.mp4` (9 s, about 2 to 6 MB) and `<id>_<opening>_<book>_check.jpg`,
+Each job writes `<id>_<opening>_<book>.mp4` (9 s, about 5 to 9 MB, with its poem clip) and `<id>_<opening>_<book>_check.jpg`,
 a strip of the frames at 0, 0.5, 1.5, 4 and 8 s with the two no-text lines drawn in red. Look at
 every check strip before sending a batch: the book must be large and readable at 0 s, the opening
 line fully legible at 0.5 s and still there at 1.5 s, and the Arabic must match the cover.
@@ -90,8 +107,9 @@ count exists, leave `o1=None`.
    "Available at daralathari.com, link in bio.", then hashtags. The hashtag count marks the arm:
    champion reels carry exactly 4 hashtags, challenger reels exactly 5.
 9. `tools/publish.sh /tmp/out` and keep the VIDEO_URL lines.
-10. Add the five rows to `batch-sheet.csv` (status `awaiting yes`), commit sheets and captions to
-    `trial-reels` and push. Never commit videos.
+10. Add the five rows to `batch-sheet.csv` (status `awaiting yes`, the clip id in the `audio`
+    column), commit sheets, captions and `audio/used.csv` to `trial-reels` and push. Never commit
+    videos.
 11. Send the owner the batch: the five videos, the captions, the slots, and three lines on what
     was scored and decided. On Mondays add the past week's two or three best reels (72 hours or
     older) as candidates to share to the main feed. Then wait for his yes.
