@@ -30,9 +30,20 @@ def clips():
 
 def log():
     if not os.path.exists(USED):
-        return []
+        open(USED, 'w', encoding='utf-8').write('date,tag,clip\n')
     with open(USED, newline='', encoding='utf-8') as f:
-        return [r for r in csv.DictReader(f) if r.get('clip')]
+        rows = [r for r in csv.DictReader(f) if r.get('clip')]
+    # TikTok studio: each day folder keeps its clip in poem.txt, so the rotation still moves on
+    # if a run forgot to commit used.csv.
+    import glob
+    seen = {(r['date'], r['tag']) for r in rows}
+    for pt in sorted(glob.glob(os.path.join(HERE, '..', 'days', '*', 'poem.txt'))):
+        tag = os.path.basename(os.path.dirname(pt))
+        clip = open(pt, encoding='utf-8').read().strip().split('\n')[0]
+        if clip and (tag[:10], tag) not in seen:
+            rows.append({'date': tag[:10], 'tag': tag, 'clip': clip})
+    rows.sort(key=lambda r: r['date'])
+    return rows
 
 
 def pick(tag, date=None, force=None, peek=False):
