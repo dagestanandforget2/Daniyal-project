@@ -1,0 +1,150 @@
+<!--FONTS Gabarito:gabarito:latin:800:normal;Gabarito:gabarito:latin:500:normal;Kode Mono:kode-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blink</title>
+<style>
+/*FONTS*/
+:root{--f1:#D9D4C4;--f2:#CFCAB9;--f3:#A9A391;--ink:#17191F;--blu:#2A3FB0;--grn:#1F7A45;--gld:#C9A24A;--hd:'Gabarito',sans-serif;--mo:'Kode Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--mo);background:radial-gradient(90% 62% at 50% 60%,var(--f1) 0%,var(--f2) 50%,var(--f3) 100%)}
+#tex{position:absolute;inset:-20px;opacity:.35;mix-blend-mode:multiply;background:url(assets/grain.png);background-size:120px 120px}
+#plate{position:absolute;left:22px;top:22px;right:22px;bottom:22px;border:1px solid rgba(23,25,31,.18);border-radius:6px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 540px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#shadow{position:absolute;left:70px;top:812px;width:400px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,36,26,.5),rgba(40,36,26,0))}
+#box{position:absolute;left:276px;top:559px;width:80px;height:38px;opacity:0}
+#box i{position:absolute;width:12px;height:12px;border:0 solid var(--gld)}
+#box i:nth-child(1){left:0;top:0;border-left-width:2px;border-top-width:2px}
+#box i:nth-child(2){right:0;top:0;border-right-width:2px;border-top-width:2px}
+#box i:nth-child(3){left:0;bottom:0;border-left-width:2px;border-bottom-width:2px}
+#box i:nth-child(4){right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+#hx,#vx{position:absolute;background:rgba(23,25,31,.55);opacity:0}
+#hx{left:0;top:600px;width:540px;height:1px}
+#vx{left:270px;top:330px;width:1px;height:600px}
+#ret{position:absolute;left:190px;top:520px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(23,25,31,.55);opacity:0}
+#rd{position:absolute;left:36px;top:712px;font-size:15px;font-weight:600;color:var(--ink);opacity:0;letter-spacing:.5px}
+#rd b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gld);margin-right:10px;vertical-align:0}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-weight:800;font-size:38px;line-height:1.06;white-space:nowrap;color:var(--ink);letter-spacing:-.9px}
+.h .b{color:var(--grn);font-weight:500;letter-spacing:-.6px}
+.ln{overflow:hidden;display:block;padding-bottom:6px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:36px;top:208px;width:430px;font-size:13px;line-height:1.6;color:#3A3A36}
+.note b{font-weight:600;color:var(--ink)}
+.note::before{content:'';display:block;width:30px;height:3px;background:var(--blu);margin-bottom:10px}
+#scrim{position:absolute;left:0;top:0;width:540px;height:385px;background:linear-gradient(var(--f2) 84%,rgba(207,202,185,0));opacity:0}
+#slab{position:absolute;inset:0;background:var(--f1);display:none}
+#slab::after{content:'';position:absolute;inset:0;opacity:.3;mix-blend-mode:multiply;background:url(assets/grain.png);background-size:100px 100px}
+#lgo{position:absolute;left:195px;top:170px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:var(--blu);color:#F4F2EA;font-family:var(--hd);font-weight:800;font-size:21px;padding:14px 32px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFFDF4;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="tex"></div>
+ <div id="plate"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+  <div id="box"><i></i><i></i><i></i><i></i></div>
+ </div>
+ <div id="hx"></div><div id="vx"></div><div id="ret"></div>
+ <div id="rd"><b></b><span id="rdt">VOL. 2</span></div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Fiqh, in two English</span></span><span class="ln"><span data-r="-1" class="b">hardcover volumes.</span></span></div>
+  <div class="note" data-n="-1"><b>Fiqh According to the Qur'an &amp; Sunnah</b>,<br>compiled by Muhammad Subhi bin Hasan Hallaq.</div>
+ </div>
+ <div class="sc" data-o="4.55">
+  <div class="h"><span class="ln"><span data-r="2.55">According to the</span></span><span class="ln"><span data-r="2.63" class="b">Qur'an &amp; Sunnah.</span></span></div>
+  <div class="note" data-n="2.8">FIQH in green on white, above a blue<br>panel with a domed mosque.</div>
+ </div>
+ <div class="sc" data-o="8.25">
+  <div class="h"><span class="ln"><span data-r="5.2">Same cover,</span></span><span class="ln"><span data-r="6.45" class="b">Volume 1, Volume 2.</span></span></div>
+  <div class="note" data-n="6.65">Two matching covers. The gold<br>volume line tells them apart.</div>
+ </div>
+ <div class="sc" data-o="10.6">
+  <div class="h"><span class="ln"><span data-r="8.45">Vol. 1 and Vol. 2,</span></span><span class="ln"><span data-r="8.53" class="b">down the spines.</span></span></div>
+  <div class="note" data-n="8.7">Darussalam hardcover,<br>a matching two-volume set.</div>
+ </div>
+ <div class="sc" data-o="12.85">
+  <div class="h"><span class="ln"><span data-r="10.75">The Arabic title,</span></span><span class="ln"><span data-r="10.83" class="b">on the back.</span></span></div>
+  <div class="note" data-n="11.0"><b>al-Lubab fi Fiqh as-Sunnah wal-Kitab</b>,<br>printed on the back of each volume.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h" style="font-size:35px"><span class="ln"><span data-r="12.95">Compiled by Muhammad</span></span><span class="ln"><span data-r="13.03" class="b">Subhi bin Hasan Hallaq.</span></span></div>
+  <div class="note" data-n="13.2">Published by <b>Darussalam</b>.<br>English hardcover, two volumes.</div>
+ </div>
+
+ <div id="slab"></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:350px;font-family:var(--hd);font-weight:800;font-size:46px;color:var(--ink);letter-spacing:-1px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:422px;font-size:13px;color:#4A4A44">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:478px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:572px;font-size:12px;font-weight:600;color:var(--grn)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.4,-.4,.85],.62,.55);
+var cam=$('cam'),bk=makeBook(cam,'fq1'),bk2=makeBook(cam,'fq2');
+var V1='url(assets/fq_v1_front.jpg)',V2='url(assets/fq_v2_front.jpg)';
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// blink comparator: front texture toggles at these times (starts on Vol. 2 after the drop)
+var D0=4.8,D1=5.12;
+var TOG=[5.5,5.76,5.97,6.14,6.28,6.4,6.52,6.95,7.35,7.75,8.05];
+function blinkState(t){var n=0;for(var i=0;i<TOG.length;i++)if(t>=TOG[i])n++;return n%2===0?2:1}
+// camera: t, Px, Py, z, SY
+var CK=[[0,270,560,.95,585],[2.35,270,560,1.02,585],[2.9,270,420,1.7,600],[4.35,270,424,1.76,600],[4.8,270,560,1,580],
+ [5.1,270,560,1,580],[6.3,270,560,1.04,585],[6.62,316,578,2.45,600],[7.85,316,578,2.55,600],[8.3,270,560,1.02,580],
+ [10.4,270,560,1.08,580],[10.95,270,560,1,580],[11.35,270,445,2.0,610],[12.55,270,447,2.06,610],[13.05,270,560,1,560],[14.8,270,560,1.06,560],[15,270,560,1.06,560]];
+// book: t, x, y, ry, rx, rz, s, z
+var B1=[[0,22,30,-52,8,-3,1.62,0],[1.1,0,20,-10,2,0,1.7,0],[2.3,0,20,0,0,0,1.7,0],[8.1,0,20,0,0,0,1.7,0],[8.9,-72,20,80,0,0,1.55,0],
+ [10.4,-72,20,83,2,0,1.58,0],[11.0,0,20,180,0,0,1.7,0],[12.6,0,20,180,0,0,1.7,0],[13.2,-112,30,354,0,0,1.0,0],[15,-112,30,358,0,0,1.02,0]];
+var B2=[[8.1,0,20,0,0,0,1.7,-60],[8.9,72,20,80,0,0,1.55,0],[10.4,72,20,83,2,0,1.58,0],[11.0,430,20,-140,0,0,1.6,-80],[12.6,430,20,-140,0,0,1.6,-80],
+ [13.2,112,30,-10,0,0,1.0,0],[15,112,30,-6,0,0,1.02,0]];
+var IM=D1;
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-IM; if(im>0&&im<.45){sh=Math.sin(im*55)*6*(1-im/.45)}
+  var i2=t-6.62; if(i2>0&&i2<.3){sh+=Math.sin(i2*60)*3*(1-i2/.3)}
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+c[2]+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // vol 1 (its front carries the blink between D1 and 8.1)
+  var b=keyed(B1,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],z:b[6],hide:t>16.2});
+  var bs=(t>=D1&&t<8.1)?blinkState(t):1;
+  bk.f.front.style.backgroundImage=bs===2?V2:V1;
+  // vol 2: drops into registration, then hidden while the blink runs, then slides out from behind
+  if(t>=D0-.02&&t<D1){var p=ob(cl((t-D0)/(D1-D0)));pose(bk2,{x:0,y:lerp(-980,20,p),ry:0,rx:lerp(-14,0,p),rz:lerp(-4,0,p),s:1.7,z:6,blur:(1-p)*6})}
+  else if(t>=8.1&&t<16.2){var q=keyed(B2,t);pose(bk2,{x:q[0],y:q[1],ry:q[2],rx:q[3],rz:q[4],s:q[5],z:q[6]})}
+  else pose(bk2,{hide:true});
+  // comparator overlay
+  var ov=sm((t-5.05)/.3)*(1-sm((t-8.0)/.3));
+  $('hx').style.opacity=ov*.9;$('vx').style.opacity=ov*.9;
+  var rr=ov*(1-sm((t-6.45)/.2));$('ret').style.opacity=rr;$('ret').style.transform='scale('+lerp(1.4,1,oc((t-5.05)/.5))+')';
+  var bx=oc((t-6.62)/.25)*(1-sm((t-8.0)/.25));$('box').style.opacity=bx;$('box').style.transform='scale('+lerp(1.8,1,ob((t-6.62)/.35))+')';
+  var rd=ov;$('rd').style.opacity=rd;$('rdt').textContent=(bs===2?'VOL. 2':'VOL. 1');
+  $('rd').querySelector('b').style.opacity=(t>=D1&&TOG.some(function(x){return t>=x&&t<x+.08}))?1:.35;
+  $('scrim').style.opacity=cl((c[2]-1.1)/.35);
+  SC.forEach(function(s){var out=sm((t-s.o+.14)/.22);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*115)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  var E=15.0;
+  var sl=$('slab');if(t>E){sl.style.display='block';sl.style.transform='translateY('+((1-ob(cl((t-E)/.42)))*100).toFixed(2)+'%)'}else sl.style.display='none';
+  var lg=oc((t-E-.6)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.8],['e2',1.0],['e3',1.2],['e4',1.45]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2.1?((t-E-2.1)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  var fl=t>IM?.3*(1-cl((t-IM)/.3)):0; var bl=TOG.reduce(function(a,x){return a+(t>=x&&t<x+.05?.06:0)},0);
+  $('flash').style.opacity=fl+bl;
+};
+window.__seek(0);
+</script></body></html>
