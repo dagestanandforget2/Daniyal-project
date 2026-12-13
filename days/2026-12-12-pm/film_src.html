@@ -1,0 +1,141 @@
+<!--FONTS Sorts Mill Goudy:sorts-mill-goudy:latin:400:normal;Sorts Mill Goudy:sorts-mill-goudy:latin:400:italic;Golos Text:golos-text:latin:400,600:normal;Vazirmatn:vazirmatn:arabic:700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Vitrine</title>
+<style>
+/*FONTS*/
+:root{--wall:#A33A2A;--wall2:#6E2018;--bone:#EDE6D8;--brass:#C9A24A;--ink:#1A1414;--paper:#FBF7EE;--hd:'Sorts Mill Goudy',serif;--ui:'Golos Text',sans-serif;--ar:'Vazirmatn',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(70% 46% at 50% 52%,#B4452F 0%,var(--wall) 48%,var(--wall2) 100%)}
+#panels{position:absolute;inset:0;background:
+  linear-gradient(to right,transparent 22px,rgba(0,0,0,.16) 22px,rgba(0,0,0,.16) 24px,rgba(255,220,180,.08) 24px,rgba(255,220,180,.08) 25px,transparent 25px,transparent 515px,rgba(0,0,0,.16) 515px,rgba(0,0,0,.16) 517px,rgba(255,220,180,.08) 517px,rgba(255,220,180,.08) 518px,transparent 518px)}
+#tex{position:absolute;inset:-20px;opacity:.28;mix-blend-mode:soft-light;background:url(assets/grain.png);background-size:110px 110px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#beam{position:absolute;left:-60px;top:-200px;width:660px;height:1100px;background:radial-gradient(38% 44% at 50% 52%,rgba(255,226,180,.28),rgba(255,226,180,0) 70%);mix-blend-mode:screen}
+#plinth{position:absolute;left:38px;top:806px;width:464px;height:400px;background:linear-gradient(to bottom,#F7F2E8 0,#F7F2E8 14px,#D9CFBD 14px,#E6DECF 60px,#CFC4AF 100%);box-shadow:0 -1px 0 rgba(0,0,0,.25)}
+#plinth::after{content:'';position:absolute;left:0;top:14px;width:100%;height:30px;background:linear-gradient(rgba(60,30,10,.28),rgba(60,30,10,0))}
+#shadow{position:absolute;left:80px;top:796px;width:380px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,15,5,.6),rgba(40,15,5,0))}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 540px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#hood{position:absolute;left:58px;top:300px;width:424px;height:506px}
+#hood .gl{position:absolute;inset:0;border:1.5px solid rgba(255,245,230,.55);background:linear-gradient(100deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#hood .cap{position:absolute;left:-6px;top:-10px;width:436px;height:10px;background:linear-gradient(#E8C873,#A57F31);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+#hood .foot{position:absolute;left:-4px;bottom:-4px;width:432px;height:6px;background:linear-gradient(#D8B45E,#8C6A28)}
+#hood .edge{position:absolute;top:0;width:1px;height:100%;background:rgba(255,250,240,.5)}
+#gleam{position:absolute;inset:0;overflow:hidden}
+#gleam i{position:absolute;top:-120px;width:70px;height:760px;background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));transform:rotate(18deg)}
+#gleam b{position:absolute;top:-120px;width:22px;height:760px;background:linear-gradient(to right,rgba(255,255,255,0),rgba(255,255,255,.3),rgba(255,255,255,0));transform:rotate(18deg)}
+#scrim{position:absolute;left:0;top:0;width:540px;height:330px;background:linear-gradient(#7A2519 0%,#8E3022 70%,rgba(142,48,34,0));opacity:0}
+.h{position:absolute;left:34px;top:102px;width:440px;font-family:var(--hd);font-weight:400;font-size:43px;line-height:1.0;white-space:nowrap;color:var(--paper);letter-spacing:-.4px}
+.h .b{font-style:italic;color:#F2CF7E}
+.ln{overflow:hidden;display:block;padding-bottom:5px}
+.ln>span{display:inline-block}
+.lab{position:absolute;left:34px;top:210px;max-width:330px;padding:9px 13px 10px 13px;background:var(--paper);color:var(--ink);font-size:12.5px;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 22px rgba(50,10,5,.25);transform-origin:0 0}
+.lab b{font-weight:600}
+.lab .no{display:block;font-size:10.5px;color:#7A5A20;margin-bottom:3px;font-weight:600}
+.lab .a{font-family:var(--ar);font-weight:700;font-size:16px;line-height:1.5;color:#6A1C26;direction:rtl;display:block;text-align:left}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--bone);transform:translateY(100%)}
+#end::before{content:'';position:absolute;left:0;top:0;width:100%;height:14px;background:#F7F2E8;box-shadow:0 14px 26px rgba(60,30,10,.18)}
+#lgo{position:absolute;left:195px;top:196px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:var(--wall);color:var(--paper);font-family:var(--hd);font-size:25px;padding:12px 32px 14px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF1DA;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="panels"></div>
+ <div id="tex"></div>
+ <div id="rig">
+  <div id="beam"></div>
+  <div id="plinth"></div>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+  <div id="hood"><div class="gl"></div><div class="edge" style="left:36px"></div><div class="edge" style="left:388px"></div><div id="gleam"><i id="g1"></i><b id="g2"></b></div><div class="cap"></div><div class="foot"></div></div>
+ </div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Two explanations,</span></span><span class="ln"><span data-r="-1" class="b">one Arabic hardcover.</span></span></div>
+  <div class="lab" data-n="-1"><b>Sharh Kashf ash-Shubuhat</b>, followed by<br><b>Sharh al-Usul as-Sittah</b><br>Shaykh Muhammad ibn Salih al-Uthaymeen</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.55">Both titles,</span></span><span class="ln"><span data-r="2.63" class="b">in one cartouche.</span></span></div>
+  <div class="lab" data-n="2.8"><span class="a">شرح كشف الشبهات ويليه شرح الأصول الستة</span>As stamped in gold on the front board.</div>
+ </div>
+ <div class="sc" data-o="8.45">
+  <div class="h"><span class="ln"><span data-r="5.75">Made to be read,</span></span><span class="ln"><span data-r="5.83" class="b">not just displayed.</span></span></div>
+  <div class="lab" data-n="6.05">Arabic hardcover, gold on navy<br>and oxblood boards.</div>
+ </div>
+ <div class="sc" data-o="10.6">
+  <div class="h"><span class="ln"><span data-r="8.6">Explained by Shaykh</span></span><span class="ln"><span data-r="8.68" class="b">Ibn al-Uthaymeen.</span></span></div>
+  <div class="lab" data-n="8.85"><span class="a">محمد بن صالح العثيمين</span>His name, as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="12.75">
+  <div class="h"><span class="ln"><span data-r="10.75">No. 5 in the Shaykh’s</span></span><span class="ln"><span data-r="10.83" class="b">collected works.</span></span></div>
+  <div class="lab" data-n="11.0">Published by the Ibn Uthaymeen<br>Charitable Foundation.</div>
+ </div>
+ <div class="sc" data-o="15.0">
+  <div class="h"><span class="ln"><span data-r="12.9">Titled in gold,</span></span><span class="ln"><span data-r="12.98" class="b">down the spine.</span></span></div>
+  <div class="lab" data-n="13.15">Sharh Kashf ash-Shubuhat · Arabic hardcover</div>
+ </div>
+
+ <div id="end">
+ </div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:372px;font-family:var(--hd);font-size:50px;color:var(--ink);letter-spacing:-.5px">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:444px;font-size:14px;color:#7A5A20;font-weight:600">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:500px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:590px;font-size:13px;color:var(--ink)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.45,.85],.62,.55);
+var cam=$('cam'),bk=makeBook(cam,'ks');
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+var H0=4.7, LAND=6.3, E=15.1;
+// camera: t, Px, Py, zoom, screenY
+var CK=[[0,270,560,.97,560],[2.35,270,560,1.01,560],[2.85,220,467,1.85,600],[4.4,220,467,1.92,600],[4.85,270,560,.98,560],
+ [8.3,270,540,1.04,556],[8.75,216,618,2.0,612],[10.45,216,618,2.06,612],[10.9,404,380,2.35,610],[12.6,404,380,2.42,610],
+ [13.05,270,560,1.28,600],[15,270,560,1.33,600]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,0,23,-30,4,0,1.6],[1.2,0,23,-7,1,0,1.6],[2.3,0,23,0,0,0,1.6],[H0+.45,0,23,0,0,0,1.6],[5.35,0,8,-24,-5,0,1.63],[LAND,0,-5,360,0,0,1.72],
+ [12.75,0,-5,360,0,0,1.72],[13.3,-40,-5,288,0,0,1.62],[15,-40,-5,282,0,0,1.62]];
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-LAND; if(im>0&&im<.4){sh=Math.sin(im*52)*5*(1-im/.4)}
+  var pz=t>LAND&&t<LAND+.4?.035*Math.sin(cl((t-LAND)/.4)*Math.PI):0;
+  var z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var b=keyed(BK,t), bob=t>LAND?Math.sin((t-LAND)*1.9)*3*sm((t-LAND)/.6):0;
+  pose(bk,{x:b[0],y:b[1]+bob,ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:t>E+.6});
+  // hood lifts away in the hero
+  var hl=io(cl((t-H0)/.85));
+  $('hood').style.transform='translateY('+(-hl*1150)+'px) rotate('+(hl*-2)+'deg)';
+  $('hood').style.display=hl>=1?'none':'block';
+  var gp=lerp(-160,520,oc(cl(t/1.6)))+ (t>H0? lerp(0,640,io(cl((t-H0)/.6))):0);
+  $('g1').style.left=gp+'px';$('g2').style.left=(gp+90)+'px';
+  // shadow: tight on the plinth, soft once the book floats
+  var lift=sm((t-H0-.4)/1.2), sw=lerp(1,.78,lift)+bob*.01;
+  $('shadow').style.transform='scaleX('+sw+')';$('shadow').style.opacity=lerp(1,.55,lift);
+  $('beam').style.opacity=lerp(.75,1,sm((t-H0)/1));
+  $('scrim').style.opacity=cl((c[2]-1.12)/.4)*(t<E?1:0);
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*60)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateY('+((1-q)*10)+'px) rotate('+((1-q)*-3)+'deg)'});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // end card: a bone plinth-panel rises over everything
+  var ep=io(cl((t-E)/.6));$('end').style.transform='translateY('+((1-ep)*100)+'%)';
+  var lg=oc((t-E-.55)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.75],['e2',.95],['e3',1.15],['e4',1.4]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2?((t-E-2)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=(t>LAND?.35*(1-cl((t-LAND)/.35)):0);
+};
+window.__seek(0);
+</script></body></html>
