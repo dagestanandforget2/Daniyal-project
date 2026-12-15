@@ -1,0 +1,133 @@
+<!--FONTS Bricolage Grotesque:bricolage-grotesque:latin:500,800:normal;Overpass Mono:overpass-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Lifted Off the Cover</title>
+<style>
+/*FONTS*/
+:root{--ol:#3A3F26;--ol2:#23271A;--ink:#12140C;--gold:#D2AC57;--pis:#D9E3A6;--paper:#F3EEDC;--mar:#7A2030;--hd:'Bricolage Grotesque',sans-serif;--ui:'Overpass Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(85% 60% at 50% 58%,#4A5030 0%,var(--ol) 38%,var(--ol2) 74%,var(--ink) 100%)}
+#tex{position:absolute;inset:-20px;opacity:.22;mix-blend-mode:soft-light;background:url(assets/grain.png);background-size:110px 110px}
+#hatch{position:absolute;inset:-60px;opacity:.07;background:repeating-linear-gradient(90deg,#D9E3A6 0 1px,transparent 1px 22px)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#shadow{position:absolute;left:90px;top:850px;width:360px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,6,2,.7),rgba(5,6,2,0))}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.ly{background:url(title_gold.png) 0 0/100% 100% no-repeat;transform-style:flat !important}
+#scrim{position:absolute;left:0;top:0;width:540px;height:345px;background:linear-gradient(#1B1E12 0%,#20241A 86%,rgba(32,36,26,0));opacity:0}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-weight:800;font-size:44px;line-height:1.02;white-space:nowrap;color:var(--paper);letter-spacing:-1.2px}
+.h .b{color:var(--pis);font-weight:500;letter-spacing:-.8px}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:36px;top:226px;max-width:420px;padding-left:12px;border-left:3px solid var(--mar);color:#C3C9A2;font-size:17px;line-height:1.5;font-weight:400}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;display:none}
+.el{position:absolute;left:0;top:0;width:540px;height:960px;border-top:2px solid var(--gold)}
+#lgo{position:absolute;left:190px;top:188px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--pis);color:var(--ink);font-family:var(--hd);font-weight:800;font-size:27px;letter-spacing:-.5px;padding:10px 34px 13px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF0C4;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="hatch"></div>
+ <div id="tex"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.35">
+  <div class="h"><span class="ln"><span data-r="-1">Ad-Da' wa ad-Dawa',</span></span><span class="ln"><span data-r="-1" class="b">Arabic hardcover.</span></span></div>
+  <div class="nt" data-n="-1">By Imam Ibn al-Qayyim.<br>Dar Ata'at al-'Ilm. One volume.</div>
+ </div>
+ <div class="sc" data-o="4.5">
+  <div class="h"><span class="ln"><span data-r="2.5">The title,</span></span><span class="ln"><span data-r="2.58" class="b">in gold on black.</span></span></div>
+  <div class="nt" data-n="2.75">Gold lettering on black grained boards.</div>
+ </div>
+ <div class="sc" data-o="7.35">
+  <div class="h"><span class="ln"><span data-r="6.3">Lifted off</span></span><span class="ln"><span data-r="6.38" class="b">the cover.</span></span></div>
+ </div>
+ <div class="sc" data-o="10.0">
+  <div class="h"><span class="ln"><span data-r="8.0">By Imam</span></span><span class="ln"><span data-r="8.08" class="b">Ibn al-Qayyim.</span></span></div>
+  <div class="nt" data-n="8.25">691–751 AH, printed under his name.</div>
+ </div>
+ <div class="sc" data-o="12.25">
+  <div class="h" style="font-size:40px"><span class="ln"><span data-r="10.45">Edited by Muhammad</span></span><span class="ln"><span data-r="10.53" class="b">Ajmal al-Islahi.</span></span></div>
+  <div class="nt" data-n="10.7">As printed on the cover.<br>No. 17 in the series of his works.</div>
+ </div>
+ <div class="sc" data-o="15.2">
+  <div class="h"><span class="ln"><span data-r="12.5">Maroon labels,</span></span><span class="ln"><span data-r="12.58" class="b">gold down the spine.</span></span></div>
+  <div class="nt" data-n="12.75">Arabic text. One volume. Hardcover.</div>
+ </div>
+
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:372px;font-family:var(--hd);font-weight:800;font-size:48px;letter-spacing:-1.2px;line-height:1;color:var(--paper)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:442px;font-size:17px;color:#C3C9A2">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:498px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:586px;font-size:17px;font-weight:600;color:var(--gold)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.45,.85],.62,.55);
+var cam=$('cam'),bk=makeBook(cam,'aar');
+// the gold title, cut from the real cover photo (u .17-.83, v .26-.47), as a stack of layers
+var S0=1.7, TW=216*.66*S0, TH=310*.21*S0, TY0=40-.135*310*S0, TZ0=25*S0+1, N=18;
+var ex=el('','left:0;top:0;width:0;height:0',cam),LY=[];
+for(var i=N-1;i>=0;i--){var d=el('ly','left:'+(-TW/2)+'px;top:'+(-TH/2)+'px;width:'+TW+'px;height:'+TH+'px',ex);
+  var v=i==0?1.12:.22+.45*(1-i/N);d.style.filter='brightness('+v.toFixed(2)+')'+(i==0?' drop-shadow(0 0 2px rgba(255,230,160,.35))':'');LY[i]=d}
+var LAND=6.3, E=15.35;
+var ET=[];for(var i=0;i<6;i++){var c=['#2C3120','#262A1B','#212416','#1C1F12','#181A0F','#14160C'][i];ET.push(el('el','background:'+c,$('end')))}
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// camera: t, Px, Py, zoom, screenY
+var CK=[[0,270,580,.93,600],[2.3,270,580,1.0,600],[2.85,270,507,1.85,585],[4.4,270,507,1.9,585],[4.95,270,560,.95,585],[7.4,270,560,.95,585],
+ [7.9,270,580,1.0,600],[8.35,270,600,1.5,600],[10.0,270,600,1.55,600],[10.45,351,656,2.5,600],[12.2,351,656,2.58,600],[12.75,270,580,1.42,570],[14.2,270,580,1.48,570],[14.85,270,580,1.1,600],[15.3,270,580,1.12,600]];
+// book: t, x, y, ry, rx, rz, s, g
+var BK=[[0,0,40,-36,7,-3,1.7,1],[1.25,0,40,-9,1,0,1.7,1],[2.2,0,40,0,0,0,1.7,1],[4.9,0,40,0,0,0,1.7,1],[5.7,0,190,-20,10,0,1.42,.5],[7.3,0,190,-10,10,0,1.42,.5],[7.85,0,40,0,0,0,1.7,1],
+ [12.3,0,40,0,0,0,1.7,1],[12.95,0,40,-76,0,0,1.7,1],[14.2,0,40,-84,0,0,1.7,1],[14.85,0,40,-26,3,0,1.7,1],[15.3,0,40,-22,3,0,1.7,1]];
+// lifted title: t, y, z, rx, s, depth
+var XK=[[4.75,TY0,TZ0,0,1,0],[5.15,TY0-6,TZ0+55,0,1.05,1],[5.8,-110,140,14,1.75,1.45],[6.3,-110,140,8,1.85,1.45],[7.35,-110,140,6,1.85,1.45],[7.85,TY0,TZ0,0,1,0]];
+function exRY(t){if(t<5.15)return 0;if(t<5.8)return -58*io((t-5.15)/.65);if(t<LAND)return lerp(-58,-12,ob((t-5.8)/.5));
+  if(t<7.35)return lerp(-12,12,sm((t-LAND)/1.05));return lerp(12,0,io((t-7.35)/.5))}
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-LAND; if(im>0&&im<.42){sh=Math.sin(im*52)*6*(1-im/.42)}
+  var im2=t-7.85; if(im2>0&&im2<.25){sh+=Math.sin(im2*60)*2.5*(1-im2/.25)}
+  var pz=t>LAND&&t<LAND+.4?.045*Math.sin(cl((t-LAND)/.4)*Math.PI):0;
+  var z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  $('hatch').style.transform='translateX('+(-t*4)+'px)';
+  var b=keyed(BK,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],g:b[6],hide:t>E+.9});
+  // lifted, extruded title
+  var on=t>4.75&&t<7.86;ex.style.display=on?'block':'none';
+  if(on){var x=keyed(XK,t),ry=exRY(t),dep=x[4]*3.1;
+    ex.style.transform='translate3d(0px,'+x[0]+'px,'+x[1]+'px) rotateY('+ry+'deg) rotateX('+x[2]+'deg) scale('+x[3]+')';
+    for(var i=0;i<N;i++)LY[i].style.transform='translateZ('+(-i*dep)+'px)';
+    var gl=t>LAND?.5*(1-cl((t-LAND)/.5)):0;LY[0].style.filter='brightness('+(1.12+gl).toFixed(2)+') drop-shadow(0 0 2px rgba(255,230,160,.35))';}
+  $('shadow').style.opacity=1-.5*sm((t-4.9)/.6)+.5*sm((t-7.3)/.5);
+  // text
+  $('scrim').style.opacity=t<E?cl((c[2]-1.15)/.3):0;
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var vis=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=vis?'block':'none';});
+  // end card: six panels stack up from below like the title's layers
+  $('end').style.display=t>E?'block':'none';
+  ET.forEach(function(d,i){var t0=E+i*.08,q=io(cl((t-t0)/.42)),fin=(5-i)*0;d.style.transform='translateY('+((1-q)*980+(5-i)*-0)+'px)';
+    d.style.borderTopColor='rgba(210,172,87,'+(i==5?(1-sm((t-E-1.0)/.5)):.9)+')'});
+  var lg=oc((t-E-.8)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',1.0],['e2',1.2],['e3',1.4],['e4',1.65]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=t>E+2.1?((t-E-2.1)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+  $('flash').style.opacity=(t>LAND?.35*(1-cl((t-LAND)/.35)):0);
+};
+window.__seek(0);
+</script></body></html>

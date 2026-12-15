@@ -1,0 +1,17 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+w=whoosh(.5,300,1300,600,.4,1.0); add(w,0.05,.04,sweep(w,-.3,.2))
+add(whoosh(.55,260,1300,500,.5,1.0),2.35,.07); txt(2.55)
+# hero: the gold title lifts off the cover and gains depth, layer by layer
+add(whoosh(.6,250,1400,500,.5,1.0),4.5,.07)
+add(scrape(.45),4.75,.05)
+for k in range(18): add(tick(.7),4.78+k*.021,.05,(-.15 if k%2 else .15))
+w=whoosh(.7,220,1700,500,.55,1.0); add(w,5.15,.09,sweep(w,.3,-.3))
+w=whoosh(.45,400,2200,700,.6,1.0); add(w,5.85,.08,sweep(w,-.3,.3))
+add(thud(90,42,.4,.2,12),LAND if False else 6.3,.26); add(slap(),6.29,.12); add(shimmer(1.0,6400,.5),6.3,.08); txt(6.35)
+add(whoosh(.5,300,1500,600,.5,1.0),7.35,.07); add(clack(.9),7.85,.1)
+for b in (8.0,10.45,12.5): add(whoosh(.4,400,1600,600,.35,1.0),b-.1,.06); txt(b+.3)
+for i in range(6): add(whoosh(.3,300,1200,500,.5,1.0),15.3+i*.08,.04)
+add(thud(80,38,.5,.14),15.85,.18)
+add(click(1),16.9,.07)
+master('sfx.wav')
