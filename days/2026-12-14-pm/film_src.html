@@ -1,0 +1,159 @@
+<!--FONTS Stardos Stencil:stardos-stencil:latin:400,700:normal;Inconsolata:inconsolata:latin:500,700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Slide Into Place</title>
+<style>
+/*FONTS*/
+:root{--co:#2B46B6;--co2:#1A2A78;--ink:#0E1440;--gold:#DDB55E;--paper:#F5EFE3;--wal:#5A3A24;--hd:'Stardos Stencil',serif;--ui:'Inconsolata',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(80% 58% at 50% 60%,#3654C8 0%,var(--co) 42%,var(--co2) 82%,var(--ink) 100%)}
+#tex{position:absolute;inset:-20px;opacity:.2;mix-blend-mode:soft-light;background:url(assets/grain.png);background-size:110px 110px}
+#gridbg{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(to right,#C9D3FF 1px,transparent 1px),linear-gradient(to bottom,#C9D3FF 1px,transparent 1px);background-size:180px 240px;background-position:0 0}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#shadow{position:absolute;left:90px;top:850px;width:360px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,10,40,.65),rgba(6,10,40,0))}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#tray{position:absolute;border-radius:7px;background:linear-gradient(135deg,#7A5134 0%,#5A3A24 45%,#3B2414 100%);box-shadow:0 30px 60px rgba(5,8,35,.6),inset 0 1px 0 rgba(255,220,170,.35),inset 0 -2px 0 rgba(0,0,0,.4);opacity:0}
+#well{position:absolute;background:#120C08;box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}
+#tiles{position:absolute;left:0;top:0;width:0;height:0}
+.tile{position:absolute;background-image:url(assets/fw_front.jpg);background-repeat:no-repeat}
+.tile i{position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.75),inset 1px 1px 0 1px rgba(255,235,190,.16)}
+#scrim{position:absolute;left:0;top:0;width:540px;height:345px;background:linear-gradient(#18256C 0%,#1A2A78 88%,rgba(26,42,120,0));opacity:0}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-weight:700;font-size:48px;line-height:1.04;white-space:nowrap;color:var(--paper);letter-spacing:.3px}
+.h .b{color:var(--gold);font-weight:400}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:36px;top:236px;max-width:420px;padding-left:12px;border-left:3px solid var(--gold);color:#D5DCFA;font-size:17px;line-height:1.45;font-weight:500}
+#end{position:absolute;left:0;top:0;width:540px;height:960px}
+.et{position:absolute;width:180px;height:240px;background:var(--ink)}
+.et i{position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(221,181,94,.55)}
+#lgo{position:absolute;left:190px;top:188px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);font-family:var(--hd);font-weight:700;font-size:28px;padding:10px 34px 12px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFEFC9;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="tex"></div>
+ <div id="gridbg"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+  <div id="tray"><div id="well"></div></div>
+  <div id="tiles"></div>
+ </div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.4">
+  <div class="h"><span class="ln"><span data-r="-1">Al-Fawa'id, in</span></span><span class="ln"><span data-r="-1" class="b">Arabic hardcover.</span></span></div>
+  <div class="nt" data-n="-1">By Imam Ibn Qayyim al-Jawziyyah.<br>Dar Ata'at al-'Ilm. One volume.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.5">The title,</span></span><span class="ln"><span data-r="2.58" class="b">stamped in gold.</span></span></div>
+  <div class="nt" data-n="2.75">الفوائد, on black grained boards.</div>
+ </div>
+ <div class="sc" data-o="6.95">
+  <div class="h"><span class="ln"><span data-r="4.72">Twelve pieces,</span></span><span class="ln"><span data-r="4.8" class="b">one cover.</span></span></div>
+  <div class="nt" data-n="4.95">Slide it back together.</div>
+ </div>
+ <div class="sc" data-o="8.15">
+  <div class="h"><span class="ln"><span data-r="7.02">Every piece,</span></span><span class="ln"><span data-r="7.1" class="b">back in place.</span></span></div>
+ </div>
+ <div class="sc" data-o="10.35">
+  <div class="h"><span class="ln"><span data-r="8.3">By Ibn Qayyim</span></span><span class="ln"><span data-r="8.38" class="b">al-Jawziyyah.</span></span></div>
+  <div class="nt" data-n="8.55">Imam Ibn Qayyim al-Jawziyyah.<br>691–751 AH, printed under his name.</div>
+ </div>
+ <div class="sc" data-o="12.45">
+  <div class="h" style="font-size:44px"><span class="ln"><span data-r="10.5">Published by</span></span><span class="ln"><span data-r="10.58" class="b">Dar Ata'at al-'Ilm.</span></span></div>
+  <div class="nt" data-n="10.75">Its name, in gold at the foot of the cover.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="12.6">Maroon labels,</span></span><span class="ln"><span data-r="12.68" class="b">gold on the spine.</span></span></div>
+  <div class="nt" data-n="12.85">Arabic text. One volume. Hardcover.</div>
+ </div>
+
+ <div id="end"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:372px;font-family:var(--hd);font-weight:700;font-size:50px;line-height:1;color:var(--paper)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:444px;font-size:18px;font-weight:500;color:#C6CEF2">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:500px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:588px;font-size:18px;font-weight:700;color:var(--gold)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.45,.85],.62,.55);
+var cam=$('cam'),bk=makeBook(cam,'fw');
+// flat puzzle grid matching the 3D front face (s 1.7, front at z = D/2)
+var PS=1600/(1600-12.5*1.7), GW=203*1.7*PS, GH=300*1.7*PS, GX=270-GW/2, GY=580-GH/2, TW=GW/3, TH=GH/4, PAD=16;
+var tr=$('tray');tr.style.cssText+=';left:'+(GX-PAD)+'px;top:'+(GY-PAD)+'px;width:'+(GW+2*PAD)+'px;height:'+(GH+2*PAD)+'px';
+$('well').style.cssText+=';left:'+(PAD-2)+'px;top:'+(PAD-2)+'px;width:'+(GW+4)+'px;height:'+(GH+4)+'px';
+var TL=[];for(var i=0;i<12;i++){var r=Math.floor(i/3),c=i%3,d=el('tile','left:0;top:0;width:'+TW+'px;height:'+TH+'px;background-size:'+GW+'px '+GH+'px;background-position:'+(-c*TW)+'px '+(-r*TH)+'px',$('tiles'),'<i></i>');TL.push(d)}
+// blank path: scramble 8 moves, then the same 8 in reverse
+var P=[11,8,7,4,3,6,9,10,7,10,9,6,3,4,7,8,11],MV=[],tt=5.02;
+for(var k=0;k<16;k++){var g=k<8?.1:[.13,.12,.11,.1,.09,.08,.075,.07][k-8];if(k==8)tt=6.0;MV.push([tt,tt+Math.min(g,.1)*.92]);tt+=g}
+var H0=4.72, LAND=7.0, E=15.35;
+// end card: twelve ink tiles slide in from the right
+var ET=[];for(var i=0;i<12;i++){var d=el('et','left:'+(i%3*180)+'px;top:'+(Math.floor(i/3)*240)+'px',$('end'),'<i></i>');ET.push(d)}
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// camera: t, Px, Py, zoom, screenY
+var CK=[[0,270,580,.93,592],[2.3,270,580,1.0,592],[2.85,270,452,2.05,560],[4.3,270,452,2.12,560],[4.75,270,580,.9,604],[7.4,270,580,.9,604],
+ [7.9,270,580,1.0,592],[8.35,270,616,1.9,585],[10.25,270,616,1.96,585],[10.7,270,806,1.95,590],[12.35,270,806,2.0,590],[12.85,270,580,1.42,560],[14.3,270,580,1.48,560],[14.95,270,580,1.1,600],[15.3,270,580,1.12,600]];
+// book: t, x, y, ry, rx, rz, s
+var BK=[[0,0,40,-36,7,-3,1.7],[1.25,0,40,-9,1,0,1.7],[2.2,0,40,0,0,0,1.7],[12.4,0,40,0,0,0,1.7],[13.05,0,40,-76,0,0,1.7],[14.3,0,40,-84,0,0,1.7],[14.95,0,40,-26,3,0,1.7],[15.3,0,40,-22,3,0,1.7]];
+function cellXY(c){return [GX+(c%3)*TW, GY+Math.floor(c/3)*TH]}
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-LAND; if(im>0&&im<.42){sh=Math.sin(im*52)*6*(1-im/.42)}
+  var pz=t>LAND&&t<LAND+.4?.045*Math.sin(cl((t-LAND)/.4)*Math.PI):0;
+  var z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var puz=t>=H0&&t<7.42;
+  var b=keyed(BK,t);
+  pose(bk,{x:b[0],y:b[1],ry:b[2],rx:b[3],rz:b[4],s:b[5],hide:puz||t>E+.9});
+  // puzzle
+  $('tiles').style.display=puz?'block':'none';
+  tr.style.opacity=t<H0?0:sm((t-H0)/.2)*(1-sm((t-7.12)/.28));
+  if(puz){
+    var occ=[];for(var i=0;i<12;i++)occ[i]=i; occ[11]=-1; var mov=-1,mp=0,mf=0,mt=0;
+    for(var k=0;k<16;k++){var a=MV[k];if(t>=a[1]){var tl=occ[P[k+1]];occ[P[k]]=tl;occ[P[k+1]]=-1}
+      else if(t>a[0]){mov=occ[P[k+1]];mp=io((t-a[0])/(a[1]-a[0]));mf=P[k+1];mt=P[k];break}else break}
+    var gap=t<7.05?1:lerp(1,0,sm((t-7.05)/.3));
+    for(var i=0;i<12;i++){var d=TL[i],cell=-1;for(var q=0;q<12;q++)if(occ[q]===i)cell=q;
+      var xy,lift=0,sc=1,rot=0,op=1;
+      if(i===mov){var A=cellXY(mf),B=cellXY(mt);xy=[lerp(A[0],B[0],mp),lerp(A[1],B[1],mp)];lift=Math.sin(mp*Math.PI)}
+      else if(i===11&&cell<0){xy=cellXY(11);
+        var up=oc(cl((t-4.76)/.26)),dn=cl((t-6.8)/.2);
+        if(t<6.8){xy=[xy[0]+up*260,xy[1]-up*620];rot=up*24;sc=1+up*.25;op=t<5.05?1:0}
+        else{var q2=dn*dn;xy=[xy[0],xy[1]-(1-q2)*560];sc=lerp(1.2,1,q2);rot=(1-q2)*-8;lift=(1-q2)}}
+      else if(cell>=0)xy=cellXY(cell); else {xy=cellXY(11);op=0}
+      if(i===11&&t>=LAND){xy=cellXY(11);sc=1;rot=0;op=1;lift=0}
+      var s2=sc*(1-.035*gap)*(1+.05*lift);
+      d.style.transform='translate('+xy[0]+'px,'+xy[1]+'px) rotate('+rot+'deg) scale('+s2+')';
+      d.style.opacity=op; d.style.zIndex=(i===mov||i===11)?5:1;
+      d.style.boxShadow=lift>.05?'0 '+(10*lift)+'px '+(22*lift)+'px rgba(0,0,0,'+(.55*lift)+')':'none';}
+  }
+  $('shadow').style.opacity=puz?0:1;
+  // text
+  $('scrim').style.opacity=t<E?cl((c[2]-1.15)/.35):0;
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // end card
+  ET.forEach(function(d,i){var t0=E+i*.045,q=io(cl((t-t0)/.32));d.style.transform='translateX('+((1-q)*600)+'px)';
+    d.firstChild.style.opacity=1-sm((t-E-1.0)/.5)});
+  $('end').style.display=t>E?'block':'none';
+  var lg=oc((t-E-.75)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.95],['e2',1.15],['e3',1.35],['e4',1.6]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=t>E+2.1?((t-E-2.1)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+  $('flash').style.opacity=(t>LAND?.38*(1-cl((t-LAND)/.35)):0);
+};
+window.__seek(0);
+</script></body></html>
