@@ -1,0 +1,21 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+w=whoosh(.5,300,1200,600,.4,1.0); add(w,0.05,.03,sweep(w,-.3,.2))
+add(whoosh(.5,260,1300,500,.5,1.0),2.35,.055); txt(2.55)
+add(whoosh(.5,260,1200,500,.5,1.0),4.4,.05)
+# hero: two panels slide out like drawers
+add(scrape(.45),5.0,.05,-.4); add(scrape(.45),5.1,.05,.4)
+w=whoosh(.55,300,1600,600,.5,1.0); add(w,5.05,.06,sweep(w,-.2,.3))
+add(click(1),5.55,.06,-.3); add(click(1),5.65,.06,.3); add(tick(.8),5.75,.05)
+add(shimmer(.8,6400,.5),5.8,.04)
+# slam back
+add(whoosh(.35,500,1800,700,.6,1.0),6.5,.06)
+add(clack(1),6.88,.12); add(thud(90,42,.4,.2,12),6.9,.24); add(slap(),6.89,.1); add(shimmer(.8,6400,.5),6.92,.05)
+w=whoosh(.75,220,1800,500,.55,1.0); add(w,7.0,.08,sweep(w,.3,-.3))
+add(thud(85,40,.35,.15,13),7.8,.13); txt(7.95)
+for b in (10.0,12.3): add(whoosh(.4,400,1600,600,.35,1.0),b-.1,.05); txt(b+.3)
+add(whoosh(.5,300,1400,600,.5,1.0),13.95,.055)
+add(whoosh(.6,250,1300,500,.5,1.0),15.25,.07,-.4); add(whoosh(.6,250,1300,500,.5,1.0),15.25,.07,.4)
+add(clack(.8),15.82,.08)
+add(click(1),16.9,.05)
+master('sfx.wav')
