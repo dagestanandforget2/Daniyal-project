@@ -1,0 +1,151 @@
+<!--FONTS Castoro:castoro:latin:400:normal;Castoro:castoro:latin:400:italic;Reddit Mono:reddit-mono:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Right to Left</title>
+<style>
+/*FONTS*/
+:root{--st:#CDD6DD;--st2:#A9B6C1;--ink:#12161B;--sl:#34414D;--or:#E2611F;--bo:#B8461A;--bone:#F7F4EE;--hd:'Castoro',serif;--ui:'Reddit Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:radial-gradient(95% 65% at 50% 58%,#DCE3E8 0%,var(--st) 45%,var(--st2) 85%,#8E9DAA 100%)}
+#guides{position:absolute;left:0;top:0;width:540px;height:1000px;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 37px,#34414D 37px 38px)}
+#dots{position:absolute;left:14px;top:0;width:8px;height:1000px;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 30px,#B8461A 30px 38px);-webkit-mask:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+#tex{position:absolute;inset:-20px;opacity:.22;mix-blend-mode:soft-light;background:url(assets/grain.png);background-size:110px 110px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#shadow{position:absolute;left:96px;top:860px;width:348px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,28,36,.55),rgba(20,28,36,0))}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#scrim{position:absolute;left:0;top:0;width:540px;height:340px;background:linear-gradient(#C9D2DA 0%,#CDD6DD 82%,rgba(205,214,221,0));opacity:0}
+.h{position:absolute;left:34px;top:102px;width:440px;font-family:var(--hd);font-weight:400;font-size:42px;line-height:1.04;white-space:nowrap;color:var(--ink);letter-spacing:-.4px}
+.h .b{color:var(--bo);font-style:italic}
+.ln{overflow:hidden;display:block;padding-bottom:6px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:36px;top:220px;max-width:420px;padding-left:12px;border-left:3px solid var(--or);color:var(--sl);font-size:16px;line-height:1.5;font-weight:400}
+.nt b{font-weight:600;color:var(--ink)}
+/* hero: the ink band and the calligraphy written on right to left */
+#band{position:absolute;left:0;top:318px;width:540px;height:660px;transform-origin:50% 30%;background:var(--ink);display:none;border-top:2px solid var(--or);border-bottom:2px solid var(--or);box-sizing:border-box}
+#band:before{content:'';position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 37px,#F7F4EE 37px 38px)}
+#cal{position:absolute;left:0;top:0;width:565px;height:320px;transform-origin:0 0;display:none}
+#cal img{position:absolute;left:0;top:0;width:565px;height:320px}
+.nib{position:absolute;width:5px;margin-left:-2px;border-radius:3px;background:#FFD2A8;box-shadow:0 0 14px 4px rgba(242,114,42,.85),0 0 40px 10px rgba(242,114,42,.4);opacity:0}
+#end{position:absolute;left:0;top:0;width:540px;height:960px;display:none;background:var(--ink)}
+#end:before{content:'';position:absolute;inset:0;opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 37px,#F7F4EE 37px 38px)}
+#enib{position:absolute;top:0;width:6px;height:960px;margin-left:-3px;background:#FFD2A8;box-shadow:0 0 18px 6px rgba(242,114,42,.8),0 0 60px 16px rgba(242,114,42,.35)}
+#lgo{position:absolute;left:190px;top:178px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--or);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:23px;padding:12px 32px 13px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFE3CC;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="guides"></div>
+ <div id="dots"></div>
+ <div id="tex"></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="scrim"></div>
+ <div id="band"></div>
+ <div id="cal"><img id="c1" src="title_ar.png" alt=""><img id="c2" src="title_ar.png" alt=""><div class="nib" id="n1"></div><div class="nib" id="n2"></div></div>
+
+ <div class="sc" data-o="2.4">
+  <div class="h"><span class="ln"><span data-r="-1">Al-Najmi's commentary,</span></span><span class="ln"><span data-r="-1" class="b">in English paperback.</span></span></div>
+  <div class="nt" data-n="-1"><b>Beautiful Commentary on Five<br>Foundational Treatises of Creed.</b><br>By Imam Muhammad bin Abdul Wahhab.<br>Explained by Shaykh Ahmad bin Yahya al-Najmi.</div>
+ </div>
+ <div class="sc" data-o="4.55">
+  <div class="h"><span class="ln"><span data-r="2.65">The title in Arabic,</span></span><span class="ln"><span data-r="2.73" class="b">in orange calligraphy.</span></span></div>
+  <div class="nt" data-n="2.9">At-Ta'liqat al-Bahiyyah<br>'ala ar-Rasa'il al-'Aqadiyyah.</div>
+ </div>
+ <div class="sc" data-o="7.0">
+  <div class="h"><span class="ln"><span data-r="4.8">Right to left,</span></span><span class="ln"><span data-r="4.88" class="b">stroke by stroke.</span></span></div>
+ </div>
+ <div class="sc" data-o="9.65">
+  <div class="h"><span class="ln"><span data-r="7.45">And in English,</span></span><span class="ln"><span data-r="7.53" class="b">on the same cover.</span></span></div>
+  <div class="nt" data-n="7.75">Five Foundational<br>Treatises of Creed.</div>
+ </div>
+ <div class="sc" data-o="11.8">
+  <div class="h"><span class="ln"><span data-r="9.95">By Imam Muhammad</span></span><span class="ln"><span data-r="10.03" class="b">bin Abdul Wahhab.</span></span></div>
+ </div>
+ <div class="sc" data-o="13.45">
+  <div class="h"><span class="ln"><span data-r="12.05">Explained by</span></span><span class="ln"><span data-r="12.13" class="b">Shaykh al-Najmi.</span></span></div>
+  <div class="nt" data-n="12.3">"Al-'Allamah Ash-Shaykh Ahmad bin<br>Yahya al-Najmi", as printed.</div>
+ </div>
+ <div class="sc" data-o="15.25">
+  <div class="h" style="font-size:44px"><span class="ln"><span data-r="13.65">Both names,</span></span><span class="ln"><span data-r="13.73" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="13.9">English paperback.<br>Hikmah Publications.</div>
+ </div>
+
+ <div id="end"><div id="enib"></div></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:372px;font-family:var(--hd);font-size:52px;line-height:1;color:var(--bone)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:446px;font-size:15px;color:#AEB9C3">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:500px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:590px;font-size:15px;font-weight:600;color:var(--or)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+setLight([-.35,-.45,.85],.62,.55);
+var cam=$('cam'),bk=makeBook(cam,'ft');
+var H0=4.62, W1=[4.95,5.95], W2=[6.02,6.55], FLY=6.72, LAND=7.12, E=15.3;
+// where the Arabic title sits on the real cover (crop x 350-915, y 348-668 of 1210x1725), at zoom 1
+var S_=1.72, BW=210*S_, BH=300*S_, PF=1600/(1600-43*S_/2);
+function cx(u){return 270+(u-.5)*BW*PF} function cy(v){return 560+(40+(v-.5)*BH)*PF}
+var TL={x:cx(350/1210),y:cy(348/1725),w:(565/1210)*BW*PF};
+var BIG={x:20,y:372,w:500};
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// camera: t, Px, Py, zoom, screenY  (book centre at 270,600; front ~ x 89-451, y 342-858)
+var CK=[[0,270,600,.94,610],[2.35,270,600,1.0,600],[2.9,278,392,2.5,560],[4.5,278,392,2.58,560],[5.0,278,392,2.58,560],[6.4,270,600,1.0,600],
+ [7.5,270,600,1.0,600],[8.0,270,575,2.15,600],[9.55,270,575,2.2,600],[10.05,276,634,2.45,600],[11.7,276,634,2.5,600],
+ [12.2,284,772,2.6,610],[13.35,284,772,2.66,610],[13.85,270,600,1.12,600],[15.3,270,600,1.06,600]];
+// book: t, x, y, ry, rx, rz, s, g
+var BK=[[0,0,74,-34,7,-3,1.82,1],[1.2,0,64,-8,1,0,1.75,1],[2.2,0,60,0,0,0,1.72,1],[H0,0,60,0,0,0,1.72,1],[H0+.4,0,60,0,0,0,1.72,.3],[FLY,0,60,0,0,0,1.72,.3],[LAND,0,60,0,0,0,1.72,1],
+ [13.5,0,60,0,0,0,1.72,1],[14.1,0,60,88,0,0,1.72,1],[14.7,0,60,90,0,0,1.72,1],[15.3,0,60,335,3,0,1.72,1]];
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0;
+  var im=t-LAND; if(im>0&&im<.42){sh=Math.sin(im*52)*5*(1-im/.42)}
+  var pz=t>LAND&&t<LAND+.4?.035*Math.sin(cl((t-LAND)/.4)*Math.PI):0;
+  var z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  $('guides').style.transform='translateY('+(-(t*4%38))+'px)';
+  $('dots').style.transform='translateY('+(-(t*4%38))+'px)';
+  var b=keyed(BK,t),lift=t>LAND&&t<LAND+.35?-10*Math.sin(cl((t-LAND)/.35)*Math.PI):0;
+  pose(bk,{x:b[0],y:b[1]+lift,ry:b[2],rx:b[3],rz:b[4],s:b[5],g:b[6],hide:t>E+.7});
+  $('shadow').style.opacity=b[6];
+  // hero: the ink band slides in from the right, the calligraphy is written on right to left, then flies home onto the cover
+  var band=$('band'),bv=t>H0&&t<LAND+.1;band.style.display=bv?'block':'none';
+  if(bv){var bi=io(cl((t-H0)/.38)),bo=io(cl((t-FLY)/.32));
+    band.style.transform='translateX('+((1-bi)*560)+'px) scaleY('+(1-bo)+')';band.style.opacity=1-bo*.4;}
+  var cal=$('cal'),cv=t>W1[0]-.05&&t<LAND+.3;cal.style.display=cv?'block':'none';
+  if(cv){var f=io(cl((t-FLY)/(LAND-FLY))),x=lerp(BIG.x,TL.x,f),y=lerp(BIG.y,TL.y,f),w=lerp(BIG.w,TL.w,f),sc=w/565;
+    cal.style.transform='translate('+x+'px,'+y+'px) scale('+sc+')';cal.style.opacity=t>LAND?1-cl((t-LAND)/.25):1;
+    // line 1 is rows 0-182, line 2 rows 182-320; reveal each from its right edge
+    var p1=io(cl((t-W1[0])/(W1[1]-W1[0]))),p2=io(cl((t-W2[0])/(W2[1]-W2[0])));
+    $('c1').style.clipPath='inset(0 0 '+(138/320*100)+'% '+((1-p1)*100)+'%)';
+    $('c2').style.clipPath='inset('+(182/320*100)+'% 0 0 '+((1-p2)*100)+'%)';
+    var n1=$('n1'),n2=$('n2');
+    n1.style.left=((1-p1)*565)+'px';n1.style.top='10px';n1.style.height='170px';n1.style.opacity=t>W1[0]&&t<W1[1]+.1?1:0;
+    n2.style.left=((1-p2)*565)+'px';n2.style.top='190px';n2.style.height='120px';n2.style.opacity=t>W2[0]&&t<W2[1]+.1?1:0;
+    var gl=t>LAND?.0:(t>W2[1]&&t<FLY?.6*(1-cl((t-W2[1])/.3)):0);cal.style.filter=gl>0?'drop-shadow(0 0 12px rgba(242,114,42,'+gl+'))':'none';}
+  // text
+  $('scrim').style.opacity=t<E?cl((c[2]-1.15)/.3):0;
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var vis=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=vis?'block':'none';});
+  // end card: an ink panel is written in from right to left behind a glowing nib
+  var en=$('end');en.style.display=t>E?'block':'none';
+  var eq=io(cl((t-E)/.6));en.style.clipPath='inset(0 0 0 '+((1-eq)*100)+'%)';$('enib').style.left=((1-eq)*540)+'px';$('enib').style.opacity=1-cl((t-E-.55)/.2);
+  var lg=oc((t-E-.7)/.6);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.9],['e2',1.1],['e3',1.3],['e4',1.55]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=t>E+2.0?((t-E-2.0)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+  $('flash').style.opacity=t>LAND?.32*(1-cl((t-LAND)/.35)):0;
+};
+window.__seek(0);
+</script></body></html>
