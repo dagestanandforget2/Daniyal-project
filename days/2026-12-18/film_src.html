@@ -1,0 +1,191 @@
+<!--FONTS Syne:syne:latin:600,800:normal;B612 Mono:b612-mono:latin:400,700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sun Dial</title>
+<style>
+/*FONTS*/
+:root{--ink:#14201C;--maroon:#6E2226;--gold:#D6AE55;--basalt:#2B3632;--night:#0E1428;--paper:#F6F1E6;--note:#33423D;--hd:'Syne',sans-serif;--ui:'B612 Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--ui);background:#9CC7DD}
+#sky{position:absolute;inset:0}
+#sun{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,220,.85) 0%,rgba(255,236,200,.35) 22%,rgba(255,230,190,0) 62%)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1100px;perspective-origin:270px 600px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#floor{left:0;top:0;width:0;height:0}
+#slab{left:-1800px;top:-2600px;width:3600px;height:4400px;transform-style:flat !important;background:radial-gradient(1500px 1500px at 1800px 2600px,#46564F 0%,#33413B 35%,#222C28 70%,#1A221F 100%);
+  -webkit-mask:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 16%,#000 100%)}
+#slab *{transform-style:flat !important}
+#dial{left:800px;top:1600px;width:2000px;height:2000px}
+#shad{left:1800px;top:2600px;width:0;height:0}
+#shad i{position:absolute;display:block;background:linear-gradient(to top,rgba(6,10,8,.78) 0%,rgba(6,10,8,.5) 45%,rgba(6,10,8,0) 100%);filter:blur(5px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,236,190,.55),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scrim{position:absolute;left:0;top:0;width:540px;height:330px;opacity:0}
+.h{position:absolute;left:34px;top:104px;width:440px;font-family:var(--hd);font-weight:800;font-size:37px;line-height:1.04;white-space:nowrap;color:var(--ink);letter-spacing:-1.2px}
+.h .b{font-weight:600;color:var(--maroon)}
+.ln{overflow:hidden;display:block;padding-bottom:4px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:36px;width:420px;padding-left:12px;border-left:3px solid var(--maroon);color:var(--note);font-size:15px;line-height:1.5}
+.nt b{font-weight:700;color:var(--ink)}
+#chip{position:absolute;left:34px;top:226px;padding:7px 12px 6px;background:var(--ink);color:var(--gold);font-family:var(--ui);font-weight:700;font-size:18px;letter-spacing:1px;border-radius:3px;opacity:0}
+#chip span{color:#F6F1E6}
+/* end card */
+#ec{position:absolute;inset:0;pointer-events:none}
+#lgo{position:absolute;left:190px;top:178px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+#ring2{position:absolute;left:150px;top:138px;width:236px;height:236px;border-radius:50%;border:2px solid var(--gold);opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--gold);color:var(--night);font-family:var(--hd);font-weight:800;font-size:24px;padding:11px 32px 13px;border-radius:999px;letter-spacing:-.4px}
+#flash{position:absolute;inset:0;background:#FFF4D8;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="sky"></div>
+ <div id="sun"></div>
+ <div id="rig">
+  <div class="st3d"><div class="cam" id="cam">
+   <div id="floor"><div id="slab"><svg id="dial" viewBox="-1000 -1000 2000 2000"></svg><div id="shad"><i id="sh"></i></div></div></div>
+  </div></div>
+ </div>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">The Sealed</span></span><span class="ln"><span data-r="-1">Nectar,</span></span><span class="ln"><span data-r="-1" class="b">in English hardcover.</span></span></div>
+  <div class="nt" data-n="-1" style="top:254px"><b>By Shaykh Safiur-Rahman<br>al-Mubarakpuri.</b> Darussalam.</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.6">First Prize</span></span><span class="ln"><span data-r="2.68" class="b">Winner Book.</span></span></div>
+  <div class="nt" data-n="2.85" style="top:204px">As printed at the head of the cover,<br>above the gold Arabic title.</div>
+ </div>
+ <div class="sc" data-o="6.62">
+  <div class="h"><span class="ln"><span data-r="4.8">Gold on green,</span></span><span class="ln"><span data-r="4.88" class="b">sunrise to sunset.</span></span></div>
+ </div>
+ <div class="sc" data-o="8.1">
+  <div class="h"><span class="ln"><span data-r="6.82">Every gold line</span></span><span class="ln"><span data-r="6.9" class="b">catches the light.</span></span></div>
+  <div class="nt" data-n="7.05" style="top:204px">Tooled gold border, gold titles,<br>green grained boards.</div>
+ </div>
+ <div class="sc" data-o="10.4">
+  <div class="h"><span class="ln"><span data-r="8.5">Two scripts</span></span><span class="ln"><span data-r="8.58" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="8.75" style="top:204px">The English and Arabic titles in gold,<br>Darussalam at the foot.</div>
+ </div>
+ <div class="sc" data-o="12.65">
+  <div class="h"><span class="ln"><span data-r="10.8">Green grained</span></span><span class="ln"><span data-r="10.88" class="b">back board.</span></span></div>
+  <div class="nt" data-n="11.05" style="top:204px">One volume. English hardcover.</div>
+ </div>
+ <div class="sc" data-o="15.25">
+  <div class="h"><span class="ln"><span data-r="13.15">Safiur-Rahman</span></span><span class="ln"><span data-r="13.23" class="b">al-Mubarakpuri.</span></span></div>
+  <div class="nt" data-n="13.4" style="top:204px">"Islamic University, Al-Madinah<br>Al-Munawwarah", printed under his name.</div>
+ </div>
+ <div id="chip">SUN <span id="clk">07:00</span></div>
+
+ <div id="ec">
+  <div id="ring2"></div>
+  <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+  <div class="ctr" id="e0" style="top:396px;font-family:var(--hd);font-weight:600;font-size:19px;color:#C9D3E6">The Sealed Nectar, English hardcover</div>
+  <div class="ctr" id="e1" style="top:432px;font-family:var(--hd);font-weight:800;font-size:40px;letter-spacing:-1.2px;color:#F6F1E6">daralathari.com</div>
+  <div class="ctr" id="e2" style="top:494px;font-size:15px;color:#C9D3E6">Shipped from New Jersey.</div>
+  <div class="ctr" id="e3" style="top:560px"><span class="pill" id="btn">Shop the collection</span></div>
+  <div class="ctr" id="e4" style="top:642px;font-size:15px;font-weight:700;color:var(--gold)">Link in bio</div>
+ </div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+var cam=$('cam'),bk=makeBook(cam,'sn');
+var BS=1.62, BY=60, FY=BY+150*BS+1; // book base on the floor
+var H0=4.7, HL=6.78, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// glint on the real cover
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+// sundial on the floor: rings, 13 hour lines behind the book, dots
+var svg=$('dial'),NS='http://www.w3.org/2000/svg',LINES=[];
+function sv(tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+sv('circle',{cx:0,cy:0,r:330,fill:'none',stroke:'#D6AE55','stroke-width':7,opacity:.6});
+sv('circle',{cx:0,cy:0,r:900,fill:'none',stroke:'#D6AE55','stroke-width':10,opacity:.55});
+sv('circle',{cx:0,cy:0,r:924,fill:'none',stroke:'#D6AE55','stroke-width':4,opacity:.45});
+for(var k=0;k<=12;k++){var a=(-90+k*15)*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);
+  var ln=sv('line',{x1:dx*330,y1:dy*330,x2:dx*900,y2:dy*900,stroke:'#D6AE55','stroke-width':k%3==0?14:7,opacity:.5});
+  var dt=sv('circle',{cx:dx*960,cy:dy*960,r:k%3==0?26:15,fill:'#D6AE55',opacity:.6});LINES.push({ln:ln,dt:dt,az:-90+k*15});}
+// sun azimuth (deg, negative = sun at left / morning) over time
+function sunAz(t){
+  if(t<H0) return lerp(-42,-30,sm(t/H0));
+  if(t<H0+.3) return lerp(-30,-86,io((t-H0)/.3));                   // winds back to dawn
+  if(t<6.3) return lerp(-86,86,io((t-H0-.3)/(6.3-H0-.3)));           // the whole day
+  if(t<HL) {var q=(t-6.3)/(HL-6.3);return lerp(86,0,ob(q))}           // whips back to noon
+  if(t<10.4) return 0+ 4*Math.exp(-(t-HL)*5)*Math.sin((t-HL)*14);
+  if(t<12.6) return lerp(0,62,io((t-10.4)/.6));                       // low afternoon sun for the back
+  if(t<E) return lerp(62,-20,io((t-12.6)/.7));
+  return lerp(-20,-88,io((t-E)/.8));                                  // sunset for the end card
+}
+function sunEl(az){return 8+52*Math.cos(az*Math.PI/180)}
+function mix(a,b,p){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16),o=[16,8,0].map(function(s){return Math.round(lerp((A>>s)&255,(B>>s)&255,p))});return 'rgb('+o.join(',')+')'}
+// sky by day phase h (0 dawn, .5 noon, 1 dusk) and night n
+var SKY=[[0,'#7FA6C2','#F3C9A0'],[.25,'#93BDD6','#F4DDC2'],[.5,'#9CC7DD','#E2EEEE'],[.75,'#8DA9C9','#F3CFA6'],[1,'#4F5D8C','#F0946A']];
+function sky(h,n){var a=SKY[0],b=SKY[SKY.length-1];for(var i=0;i<SKY.length-1;i++)if(h>=SKY[i][0]&&h<=SKY[i+1][0]){a=SKY[i];b=SKY[i+1];break}
+  var p=(h-a[0])/((b[0]-a[0])||1),top=mix(a[1],b[1],p),hor=mix(a[2],b[2],p);
+  if(n>0){top=mix(rgbHex(top),'#0E1428',n);hor=mix(rgbHex(hor),'#26305A',n)}
+  return [top,hor]}
+function rgbHex(s){var m=s.match(/\d+/g);return '#'+m.map(function(x){return(+x).toString(16).padStart(2,'0')}).join('')}
+// camera: t, Px, Py, zoom, screenY (front-on cover x 104-436, y 357-843; "First Prize" ~ y 450, author block ~ y 700)
+var CK=[[0,270,610,.93,610],[2.45,270,610,1,610],[2.95,262,452,2.1,580],[4.2,262,452,2.14,580],[4.75,270,640,.86,610],
+ [6.6,270,640,.86,610],[6.95,270,610,.98,610],[8.1,270,610,1,610],[8.55,270,640,1.22,722],[10.25,270,640,1.24,722],[10.75,270,610,1,615],
+ [12.6,270,610,1,615],[13.2,270,702,1.9,585],[15.0,270,702,1.95,585],[15.35,270,610,1,610]];
+var RY=[[0,-36],[1.6,-6],[4.6,-3],[6.7,0],[8.05,0],[8.6,90],[10.4,90],[10.95,180],[12.6,180],[13.25,360],[15.3,360],[16,340]];
+function ryAt(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):os(p))}
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0,im=t-HL;
+  if(im>0&&im<.45)sh=Math.sin(im*52)*6*(1-im/.45);
+  var pz=im>0&&im<.4?.035*Math.sin(cl(im/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  var az=sunAz(t),el=sunEl(az),ar=az*Math.PI/180,er=el*Math.PI/180;
+  var night=t>E?sm((t-E-.1)/.8):0;
+  // sky + sun glow (glow slides across the horizon with the sun's azimuth)
+  var h=cl((az+90)/180),s2=sky(h,night),hy=(c[3]-c[1]*z+600*z);
+  $('sky').style.background='linear-gradient(to bottom,'+s2[0]+' 0%,'+s2[1]+' '+Math.max(0,Math.min(100,hy/960*100))+'%,'+s2[1]+' 100%)';
+  var sx=270+Math.sin(ar)*330, sy=Math.max(120,hy-el*4.2);
+  $('sun').style.transform='translate('+sx+'px,'+sy+'px) scale('+(1.1-el/150)+')';$('sun').style.opacity=(.85-.4*el/60)*(1-night);
+  // light on the book follows the sun (elevation halved so the cover reads)
+  var le=er*.45;setLight([Math.sin(ar)*Math.cos(le),-Math.sin(le),Math.cos(ar)*Math.cos(le)+.25],.42+.1*(1-night),.72);
+  var ry=ryAt(t),lift=t>E?-1300*io(cl((t-E-.15)/.6)):0;
+  var tv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var sq=im>0&&im<.35?1-.025*Math.sin(cl(im/.35)*Math.PI):1;
+  pose(bk,{y:BY+lift,ry:ry,s:BS*sq,g:1-night*.6,blur:Math.min(2.4,tv/240),hide:t>E+.8});
+  // floor + shadow (shadow points away from the sun, length from elevation)
+  $('floor').style.transform='translate3d(0,'+FY+'px,0) rotateX(90deg)';
+  var L=Math.min(1500,300*BS/Math.tan(er)),wd=(205*Math.abs(Math.cos((ry)*Math.PI/180))+36*Math.abs(Math.sin(ry*Math.PI/180)))*BS*.98;
+  var shE=$('sh');shE.style.left=(-wd/2)+'px';shE.style.top=(-L)+'px';shE.style.width=wd+'px';shE.style.height=L+'px';
+  shE.style.opacity=(t>E?1-cl((t-E)/.3):1)*(.55+.45*cl(1-el/70));
+  $('shad').style.transform='rotateZ('+(-az)+'deg)';
+  // hour lines brighten as the shadow crosses them
+  LINES.forEach(function(o){var d=Math.abs(o.az-az),on=Math.exp(-d*d/40);var base=.42+(t>E?.45*night:0);
+    o.ln.setAttribute('opacity',Math.min(1,base+.58*on));o.dt.setAttribute('opacity',Math.min(1,base+.2+.4*on))});
+  $('slab').style.opacity=1-night*.35;
+  // sun clock chip during the time-lapse
+  var hr=12+az/15,hh=Math.floor(hr),mm=Math.floor((hr-hh)*60/5)*5;
+  $('clk').textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+  var cq=win(t,H0+.05,HL+.35,.25,.3);$('chip').style.opacity=cq;$('chip').style.transform='translateY('+((1-cq)*10)+'px)';
+  // glint sweeps the cover's gold when the sun locks at noon
+  var gq=cl((t-HL+.05)/.7);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // text
+  var zoomed=cl((z-1.12)/.3);
+  $('scrim').style.background='linear-gradient('+s2[0]+' 0%,'+s2[0]+' 70%,rgba(0,0,0,0))';$('scrim').style.opacity=t<E?zoomed*.92:0;
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var vis=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=vis?'block':'none';});
+  // end card on the night sky
+  var lg=oc((t-E-.7)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.15,1,lg)+')';
+  var rq=oc((t-E-.6)/.9);$('ring2').style.opacity=rq*.7;$('ring2').style.transform='scale('+lerp(.4,1,rq)+')';
+  [['e0',.9],['e1',1.05],['e2',1.25],['e3',1.45],['e4',1.7]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=t>E+2.1?((t-E-2.1)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+  $('flash').style.opacity=(im>0?.28*(1-cl(im/.35)):0);
+};
+window.__seek(0);
+</script></body></html>
