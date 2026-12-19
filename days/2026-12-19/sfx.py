@@ -1,0 +1,25 @@
+import os; os.environ.setdefault('SFXT','18')
+import sys; sys.path.insert(0,'../../tools'); from sfxlib import *
+# opening: soft air only (the poem voice carries the first second)
+w=whoosh(.6,300,1400,600,.5,1.0); add(w,0.0,.07,sweep(w,.3,-.1))
+add(whoosh(.7,250,1400,500,.6,1.0),2.45,.11); txt(2.85)
+# hero: the cover spins edge-on into the folded stack, then the nine spines unfold in a wave
+wl=whoosh(.8,200,2000,500,.7,1.0); add(wl,4.5,.16,sweep(wl,-.3,.3))
+add(flip(.5),5.0,.08)
+for i in range(1,9): add(tick(.55+.05*i),5.2+(i-1)*.12+.5,.11,-.4+.1*i)
+add(slap(),6.68,.2); add(thud(88,42,.42,.28,12),6.7,.34); add(clack(.6),6.72,.1)
+add(shimmer(.6,7000,.4),6.75,.05)
+txt(6.75)
+add(whoosh(.6,300,1500,600,.5,1.0),7.45,.1); txt(8.65)
+add(whoosh(.5,300,1200,500,.5,1.0),9.0,.07,.2)
+# fold back
+for i in range(8): add(flip(.35),10.25+i*.07,.05,.3-.08*i)
+add(clack(.7),11.15,.12)
+add(whoosh(.6,250,1300,500,.6,1.0),11.4,.11); add(thud(96,46,.3,.2,12),11.95,.12); txt(11.6)
+add(whoosh(.6,300,1300,500,.5,1.0),12.95,.1); txt(13.35)
+# end card: the screen closes strip by strip
+add(whoosh(.8,250,1200,500,.6,1.0),15.0,.11)
+for j in range(9): add(tick(.4),15.0+j*.05+.3,.05,.4-.1*j)
+add(thud(96,42,.4,.25,12),15.55,.16)
+add(click(1),16.4,.18); add(tick(.6),17.2,.08)
+master('sfx.wav')

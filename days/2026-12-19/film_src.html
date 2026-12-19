@@ -1,0 +1,159 @@
+<!--FONTS Trirong:trirong:latin:800:normal;Trirong:trirong:latin:600:italic;Nunito Sans:nunito-sans:latin:400,700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Folding Screen</title>
+<style>
+/*FONTS*/
+:root{--dn:#34506E;--dn2:#213650;--ink:#142233;--ice:#EEF2F4;--co:#F08A6C;--gd:#D9B35E;--hd:'Trirong',serif;--sn:'Nunito Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--sn);background:radial-gradient(80% 45% at 50% 38%,#43638A 0%,var(--dn) 50%,var(--dn2) 100%)}
+#folds{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 30px,rgba(0,0,0,.10) 30px 60px)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#p3{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 360px}
+.card{position:absolute;left:100px;top:80px;width:340px;transform-style:preserve-3d;transform-origin:50% 50%}
+.card .fc{position:absolute;inset:0;background-size:100% 100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 12px 16px rgba(6,12,22,.45))}
+.card .bk{position:absolute;inset:0;background:linear-gradient(90deg,#143524,#1f4d35 50%,#173c29);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.shd{position:absolute;inset:0;background:#000;opacity:0}
+#c1{height:484px}#c1 .fc{background-image:url(cut/v1_front.webp)}
+#c9{height:491px}#c9 .fc{background-image:url(cut/v9_front.webp)}
+#acc{position:absolute;left:270px;top:155px;width:0;height:420px;transform-style:preserve-3d}
+.pn{position:absolute;top:0;height:420px;transform-style:preserve-3d;transform-origin:0 50%}
+.pn>.f,.pn>.b{position:absolute;left:0;top:0;height:420px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pn>.f{background-size:100% 100%}
+.pn>.b{background:linear-gradient(90deg,#123020,#1d4732 50%,#163a28);transform:rotateY(180deg)}
+.pn>.f>i{position:absolute;inset:0;background:#000;opacity:0}
+#flr{position:absolute;left:40px;top:548px;width:460px;height:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(6,12,22,.75),rgba(6,12,22,0))}
+#ledge{position:absolute;left:0;top:575px;width:540px;height:385px;background:linear-gradient(180deg,var(--ink),#0F1A28)}
+#ledge::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--gd)}
+#glint{position:absolute;left:0;top:575px;width:120px;height:2px;background:linear-gradient(90deg,transparent,#FFF4D8,transparent);opacity:0}
+.h{position:absolute;left:34px;top:600px;width:440px;font-family:var(--hd);font-weight:800;font-size:42px;line-height:1.06;white-space:nowrap;color:var(--ice)}
+.h .b{font-weight:600;font-style:italic;color:var(--co)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.note{position:absolute;left:36px;top:708px;width:420px;font-size:16px;line-height:1.38;color:#B9C6D4}
+.note b{font-weight:700;color:var(--ice)}
+#ec{position:absolute;inset:0;perspective:1200px;pointer-events:none}
+.st{position:absolute;top:0;width:61px;height:960px;transform-origin:100% 50%;visibility:hidden}
+#lgo{position:absolute;left:190px;top:200px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.pill{display:inline-block;background:var(--co);color:var(--ink);font-weight:700;font-size:20px;padding:15px 34px;border-radius:999px}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#flash{position:absolute;inset:0;background:#FFF1E2;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="folds"></div>
+ <div id="rig">
+  <div id="flr"></div>
+  <div id="p3">
+   <div class="card" id="c1"><div class="fc"><div class="shd" id="s1"></div></div><div class="bk"></div></div>
+   <div class="card" id="c9"><div class="fc"><div class="shd" id="s9"></div></div><div class="bk"></div></div>
+   <div id="acc"></div>
+  </div>
+ </div>
+ <div id="ledge"></div><div id="glint"></div>
+
+ <div class="sc" data-o="2.4">
+  <div class="h"><span class="ln"><span data-r="-1">Sahih al-Bukhari,</span></span><span class="ln"><span data-r="-1" class="b">all 9 volumes.</span></span></div>
+  <div class="note" data-n="-1"><b>Imam al-Bukhari</b>, translated by <b>Dr. Muhammad Muhsin Khan.</b> Arabic-English, Darussalam.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.75">Volume 1:</span></span><span class="ln"><span data-r="2.83" class="b">ahadith 1 to 875.</span></span></div>
+  <div class="note" data-n="3.0">Printed in Arabic under the volume badge.</div>
+ </div>
+ <div class="sc" data-o="8.25">
+  <div class="h"><span class="ln"><span data-r="5.2">Nine spines,</span></span><span class="ln"><span data-r="6.72" class="b">one title across.</span></span></div>
+  <div class="note" data-n="6.9">Set side by side, the spines spell out <b>Sahîh al-Bukhâri.</b></div>
+ </div>
+ <div class="sc" data-o="10.2">
+  <div class="h"><span class="ln"><span data-r="8.62">Numbered 1 to 9,</span></span><span class="ln"><span data-r="8.7" class="b">ahadith 1 to 7563.</span></span></div>
+  <div class="note" data-n="8.85">Each spine carries its own range, in gold.</div>
+ </div>
+ <div class="sc" data-o="12.95">
+  <div class="h"><span class="ln"><span data-r="11.55">Volume 9:</span></span><span class="ln"><span data-r="11.63" class="b">the English cover.</span></span></div>
+  <div class="note" data-n="11.8">Ahadith 6861 to 7563.</div>
+ </div>
+ <div class="sc" data-o="14.85">
+  <div class="h"><span class="ln"><span data-r="13.3">Arabic-English,</span></span><span class="ln"><span data-r="13.38" class="b">in hardcover.</span></span></div>
+  <div class="note" data-n="13.55">Translated by <b>Dr. Muhammad Muhsin Khan.</b> Darussalam.</div>
+ </div>
+
+ <div id="ec"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e1" style="top:390px;font-family:var(--hd);font-weight:800;font-size:46px;color:var(--ice)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:458px;font-family:var(--hd);font-style:italic;font-weight:600;font-size:22px;color:var(--gd)">Sahih al-Bukhari, 9 volumes</div>
+ <div class="ctr" id="e3" style="top:500px;font-size:16px;color:#B9C6D4">Shipped from New Jersey.</div>
+ <div class="ctr" id="e4" style="top:550px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e5" style="top:636px;font-size:14px;color:var(--gd)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// concertina: nine real spine photos, each hinged to the right edge of the one before
+var HK=420/1530, RAW=[184,194,230,206,184,200,184,178,193], W=RAW.map(function(w){return w*HK});
+var PN=[],par=$('acc');
+for(var i=0;i<9;i++){var p=el('pn','left:'+(i?W[i-1]:0)+'px;width:'+(W[i]+.6)+'px',par);
+  var f=el('f','width:'+(W[i]+.6)+'px;background-image:url(cut/v'+(i+1)+'_spine.webp)',p);var sh=el('','',f,'','i');
+  el('b','width:'+(W[i]+.6)+'px',p);PN.push({p:p,sh:sh});par=p;}
+// end-card strips (a folding screen closing over the frame)
+var ST=[];for(var j=0;j<9;j++)ST.push(el('st','left:'+(j*60)+'px;background:'+(j%2?'#1B2D44':'#22374F'),$('ec')));
+// camera: t, Px, Py, zoom, SY
+var CK=[[0,270,330,.94,330],[2.4,270,330,1,330],[2.95,212,362,2.1,320],[4.3,214,362,2.16,320],[4.85,270,330,1,330],
+ [7.45,270,330,1,330],[8.05,118,262,2.15,300],[8.95,118,262,2.2,300],[9.6,422,262,2.2,300],[9.95,422,262,2.2,300],[10.35,270,330,1,330],
+ [12.4,270,330,1.02,330],[12.95,304,318,2.2,320],[14.45,304,318,2.26,320],[14.95,270,330,1,330],[18,270,330,1.03,330]];
+var LAND=6.7;
+function fold(i,t){ // 1 = folded flat behind, 0 = open
+  if(t<10.2){var a=5.2+(i-1)*.12;return 1-os((t-a)/.62);}
+  var b=10.25+(8-i)*.07;return io((t-b)/.42);}
+window.__seek=function(t){
+  var c=keyed(CK,t),sh=0,im=t-LAND;
+  if(im>0&&im<.5)sh=Math.sin(im*60)*7*(1-im/.5);
+  var punch=im>0&&im<.6?.04*Math.sin(Math.PI*im/.6):0;
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+(c[2]*(1+punch))+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // vol. 1 card: turns in, then spins edge-on into the folded spine stack
+  var r1=lerp(32,0,oc(t/1.6))+Math.sin(t*1.3)*1.2, x1=0, y1=0, s1=1, rx1=lerp(6,0,oc(t/1.6));
+  var hp=io((t-4.5)/.5); r1-=90*hp; y1=43*hp; s1=lerp(1,.868,hp);
+  $('c1').style.visibility=t<5.0?'visible':'hidden';
+  $('c1').style.transform='translateY('+y1+'px) rotateX('+rx1+'deg) rotateY('+r1+'deg) scale('+s1+')';
+  $('s1').style.opacity=cl(Math.abs(r1)/90)*.55;
+  // concertina
+  var accOn=t>=5.0&&t<11.4, ary=0;
+  if(t<5.25)ary=lerp(90,0,oc((t-5.0)/.25)); if(t>11.12)ary=lerp(0,-90,ic((t-11.12)/.28));
+  var ab=0,xs=[0],x=0,ang=[0];
+  for(var i=1;i<9;i++){var rel=(i%2?-1:1)*172*fold(i,t);ang.push(rel);}
+  var abs=0;for(var i=0;i<9;i++){abs+=ang[i]*Math.PI/180;x+=W[i]*Math.cos(abs);xs.push(x);
+    PN[i].sh.style.opacity=cl(Math.abs(Math.sin(abs))*.55+(Math.cos(abs)<0?.3:0));}
+  var mn=Math.min.apply(0,xs),mx=Math.max.apply(0,xs),cx=(mn+mx)/2;
+  for(var i=0;i<9;i++)PN[i].p.style.transform='rotateY('+ang[i]+'deg)';
+  var hop=t>5.2&&t<LAND?Math.sin(Math.PI*cl((t-5.2)/(LAND-5.2)))*-14:0;
+  $('acc').style.visibility=accOn?'visible':'hidden';
+  $('acc').style.transform='translateX('+(-cx)+'px) translateY('+hop+'px) rotateY('+ary+'deg)';
+  // vol. 9 card spins in from the folded stack
+  var r9=lerp(90,0,oc((t-11.4)/.55))+(t>11.95?-5*Math.sin((t-11.95)*12)*Math.exp(-(t-11.95)*6):0);
+  var o9=io((t-14.9)/.6);
+  $('c9').style.visibility=t>=11.4&&o9<.98?'visible':'hidden';
+  $('c9').style.transform='translateY('+(o9*-700)+'px) rotateY('+(r9+Math.sin(t*1.1)*1.0)+'deg)';
+  $('s9').style.opacity=cl(Math.abs(r9)/90)*.55;
+  // floor shadow width follows what stands on the ledge
+  var fw=t<5?.78:t<11.4?lerp(.2,1,cl((mx-mn)/480)):.78;
+  $('flr').style.transform='scaleX('+fw+')';$('flr').style.opacity=1-o9;
+  // background folds flatten as the screen opens, then return
+  var fo=t<5.2?1:t<LAND?1-.7*io((t-5.2)/(LAND-5.2)):t<10.2?.3:lerp(.3,1,sm((t-10.2)/1));
+  $('folds').style.opacity=fo;
+  // glint along the ledge rule on landing
+  var gp=(t-LAND)/.7;$('glint').style.opacity=gp>0&&gp<1?1:0;$('glint').style.left=lerp(-120,540,gp)+'px';
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.4);r.e.style.transform='translateY('+((1-q)*110-out*70)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:sm((t-n.t)/.4);n.e.style.opacity=q*(1-out)});
+    var on=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=on?'block':'none';});
+  // end card: nine strips unfold from the right like a closing screen
+  var E=15.0;
+  ST.forEach(function(s,j){var p=(t-E-(8-j)*.05)/.45;s.style.visibility=p>0?'visible':'hidden';
+    s.style.transform='rotateY('+lerp(-90,0,os(p))+'deg)';});
+  var lg=oc((t-E-.7)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e1',.9],['e2',1.05],['e3',1.2],['e4',1.35],['e5',1.6]].forEach(function(q_){var q=oc((t-E-q_[1])/.5),e=$(q_[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pu=t>E+2?((t-E-2)%1.6)/1.6:0;$('btn').style.transform='scale('+(1+.04*sm(pu/.25)*(1-sm((pu-.25)/.25)))+')';
+  $('flash').style.opacity=t>LAND?.4*(1-cl((t-LAND)/.3)):0;
+};
+window.__seek(0);
+</script></body></html>
