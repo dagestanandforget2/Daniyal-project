@@ -1,0 +1,169 @@
+<!--FONTS Anek Latin:anek-latin:latin:400,600,800:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Combed Through</title>
+<style>
+/*FONTS*/
+:root{--green:#1F3A2C;--gold:#C9A24A;--ground:#D5D9CB;--indigo:#24324F;--bone:#EFEADF;--hd:'Anek Latin',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:var(--ground)}
+#eb{position:absolute;left:0;top:0;width:540px;height:960px;filter:blur(.6px)}
+#comb{position:absolute;left:-20px;top:0;width:580px;height:30px;opacity:0}
+#comb .bar{position:absolute;left:0;top:0;width:580px;height:12px;background:linear-gradient(#E2C27A,#9C7630);box-shadow:0 4px 10px rgba(0,0,0,.35);border-radius:3px}
+#comb i{position:absolute;top:10px;width:3px;height:16px;background:#8A6524;border-radius:0 0 2px 2px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#shadow{position:absolute;left:100px;top:780px;width:340px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,20,14,.55),rgba(10,20,14,0));}
+.st3d{position:absolute;inset:0;perspective:1200px;perspective-origin:270px 520px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f0e6 0 3.5px,#d8d1bf 3.5px 6px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,232,180,.5),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#band{position:absolute;left:0;top:0;width:540px;height:300px;background:var(--green);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+#band:before{content:'';position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--gold)}
+#band:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);opacity:.7}
+.h{position:absolute;left:34px;top:104px;width:440px;font-weight:800;font-size:38px;line-height:1.0;white-space:nowrap;color:var(--bone);letter-spacing:-.6px}
+.h .b{font-weight:600;color:var(--gold)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:35px;width:430px;color:#BFCBBF;font-weight:400;font-size:16px;line-height:1.38}
+.nt b{font-weight:600;color:var(--bone)}
+/* end card */
+#endp{position:absolute;left:0;top:0;width:540px;height:960px;background:var(--green);transform:translateY(-100%)}
+#endp:after{content:'';position:absolute;left:0;right:0;bottom:10px;height:2px;background:var(--gold)}
+#lgo{position:absolute;left:190px;top:170px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--gold);color:var(--green);font-weight:800;font-size:25px;padding:12px 32px 11px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF6DE;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <canvas id="eb" width="270" height="480"></canvas>
+ <div id="comb"><div class="bar"></div></div>
+ <div id="rig">
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="band"></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">The Three Principles,</span></span><span class="ln"><span data-r="-1" class="b">with al-'Uthaimin's</span></span><span class="ln"><span data-r="-1" class="b">commentary.</span></span></div>
+  <div class="nt" data-n="-1" style="top:226px"><b>Muhammad bin 'Abdul-Wahhâb.</b> Darussalam,<br>English hardcover.</div>
+ </div>
+ <div class="sc" data-o="4.6">
+  <div class="h"><span class="ln"><span data-r="2.6">Gold-stamped</span></span><span class="ln"><span data-r="2.68" class="b">on green boards.</span></span></div>
+  <div class="nt" data-n="2.85" style="top:192px">"Commentary on the Three Fundamental<br>Principles of Islam", as printed.</div>
+ </div>
+ <div class="sc" data-o="7.2">
+  <div class="h"><span class="ln"><span data-r="4.75">Green and gold,</span></span><span class="ln"><span data-r="4.83" class="b">combed through.</span></span></div>
+  <div class="nt" data-n="6.7" style="top:192px">Ebru, marbled in the cover's own colours.</div>
+ </div>
+ <div class="sc" data-o="9.3">
+  <div class="h"><span class="ln"><span data-r="7.4">Title in gold</span></span><span class="ln"><span data-r="7.48" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="7.65" style="top:192px">The Darussalam mark at the foot.</div>
+ </div>
+ <div class="sc" data-o="11.3">
+  <div class="h"><span class="ln"><span data-r="9.45">Plain green</span></span><span class="ln"><span data-r="9.53" class="b">back board.</span></span></div>
+  <div class="nt" data-n="9.7" style="top:192px">One volume. English hardcover.</div>
+ </div>
+ <div class="sc" data-o="13.6">
+  <div class="h"><span class="ln"><span data-r="11.45">Commentary by</span></span><span class="ln"><span data-r="11.53" class="b">Shaykh al-'Uthaimin.</span></span></div>
+  <div class="nt" data-n="11.7" style="top:192px">"Muhammad bin Sâlih Al-'Uthaimîn",<br>printed under the title.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="13.75">The text of Muhammad</span></span><span class="ln"><span data-r="13.83" class="b">bin 'Abdul-Wahhâb.</span></span></div>
+  <div class="nt" data-n="14.0" style="top:192px">With the Shaykh's commentary. Darussalam.</div>
+ </div>
+
+ <div id="endp"></div>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:380px;font-weight:600;font-size:19px;color:#BFCBBF">Commentary on the Three Principles</div>
+ <div class="ctr" id="e1" style="top:414px;font-weight:800;font-size:44px;letter-spacing:-.8px;color:var(--bone)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:478px;font-size:17px;color:#BFCBBF">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:548px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:632px;font-size:17px;font-weight:600;color:var(--gold)">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+var bk=makeBook($('cam'),'tp');
+var BS=1.62, BY=15;
+var H0=4.6, LK=6.6, E=15.35;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+// comb tines
+for(var k=0;k<15;k++){var ti=document.createElement('i');ti.style.left=(10+k*40)+'px';$('comb').appendChild(ti)}
+
+/* ---- ebru (paper marbling), a pure function of t ----
+   drops: p -> c + (p-c)*sqrt(1 + r^2/|p-c|^2); we invert every operation from the latest back. */
+function hx(s){var n=parseInt(s.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+var GROUND=hx('#D5D9CB'),COL={g:hx('#1F3A2C'),y:hx('#C9A24A'),i:hx('#24324F'),b:hx('#EFEADF'),s:hx('#8FA394')};
+var OPS=[]; _seed=11;
+// the sheet already on the bath at frame 0: a jittered field of drops, then one comb pass
+var PAL=[['g','y','b'],['i','b','y'],['y','g','s'],['s','i','b'],['b','g','y'],['g','s','i']],q=0;
+for(var j=0;j<8;j++)for(var i=0;i<5;i++){var cxx=(i+(j%2)*.5-.25)*135+(rnd()-.5)*30,cyy=j*140+20+(rnd()-.5)*30,r1=58+rnd()*26,pl=PAL[q++%PAL.length];
+  OPS.push({k:'d',c:[cxx,cyy],r:r1,col:COL[pl[0]],t0:-9});OPS.push({k:'d',c:[cxx,cyy],r:r1*.66,col:COL[pl[1]],t0:-9});OPS.push({k:'d',c:[cxx,cyy],r:r1*.34,col:COL[pl[2]],t0:-9});}
+OPS.push({k:'cx',sp:90,A:16,L:30,t0:-9,t1:-8});
+// the hero: five drops bloom, then a comb rakes down the whole sheet
+[[270,900,150,'y',4.82],[96,540,118,'g',5.0],[455,700,112,'i',5.14],[270,900,78,'b',5.28],[120,880,64,'g',5.4],[440,420,80,'y',5.5]].forEach(function(d){OPS.push({k:'d',c:[d[0],d[1]],r:d[2],col:COL[d[3]],t0:d[4]})});
+var CB0=5.72,CB1=6.55;
+OPS.push({k:'cy',sp:40,A:120,L:9,t0:CB0,t1:CB1});
+var cv=$('eb'),cx=cv.getContext('2d'),IM=cx.createImageData(270,480),PX=IM.data,SCL=540/270;
+function dTine(v,sp){var m=((v%sp)+sp)%sp;return Math.min(m,sp-m)}
+function combY(t){return lerp(-60,1040,io(cl((t-CB0)/(CB1-CB0))))}
+function ebru(t){
+  var act=[];for(var n=OPS.length-1;n>=0;n--){var o=OPS[n];if(t>o.t0)act.push(o)}
+  var yc=combY(t),drift=t*.45;
+  for(var py=0;py<480;py++)for(var px=0;px<270;px++){
+    var x=(px+.5)*SCL,y=(py+.5)*SCL,col=null;
+    x-=6*Math.sin(y/120+drift);                       // slow drift of the bath
+    for(var a=0;a<act.length;a++){var o=act[a];
+      if(o.k==='d'){var rr=o.t0<0?o.r:o.r*oc((t-o.t0)/.42);if(rr<=0)continue;
+        var dx=x-o.c[0],dy=y-o.c[1],d2=dx*dx+dy*dy;if(d2<rr*rr){col=o.col;break}
+        var f=Math.sqrt(1-rr*rr/d2);x=o.c[0]+dx*f;y=o.c[1]+dy*f;}
+      else if(o.k==='cx'){x-=o.A*o.L/(dTine(y,o.sp)+o.L);}
+      else if(o.k==='cy'){var g=o.A*o.L/(dTine(x-10,o.sp)+o.L),y0=y;
+        if(t>=o.t1){y=y0-g}else{for(var it=0;it<4;it++){y=y0-g*sm((yc-y)/80)}}}
+    }
+    if(!col)col=GROUND;var p=(py*270+px)*4;PX[p]=col[0];PX[p+1]=col[1];PX[p+2]=col[2];PX[p+3]=255;}
+  cx.putImageData(IM,0,0);
+}
+// camera: t, Px, Py, zoom, screenY  (front-on cover spans y 312-798; English title ~y502, credit block ~y650)
+var CK=[[0,270,555,.96,560],[2.45,270,555,1,555],[2.95,270,502,1.85,560],[4.35,270,502,1.9,560],[4.9,270,600,.8,660],
+ [6.5,270,600,.8,660],[7.15,270,555,1,555],[11.3,270,555,1,555],[11.85,270,650,2.0,560],[13.45,270,650,2.05,560],[14.0,270,555,.98,560],[15.3,270,555,1,555]];
+var RY=[[0,-38],[1.6,-6],[4.5,-3],[6.6,0],[7.1,0],[7.6,90],[9.3,90],[9.85,180],[11.3,180],[11.85,360],[13.6,360],[14.2,334],[15.3,338]];
+function ryAt(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):os(p))}
+window.__seek=function(t){
+  var c=keyed(CK,t),im=t-LK,sh=0;
+  if(im>0&&im<.45)sh=Math.sin(im*50)*6*(1-im/.45);
+  var pz=im>0&&im<.4?.03*Math.sin(cl(im/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  ebru(Math.min(t,E+1));
+  // the comb rakes down the sheet
+  var cq=t>CB0-.1&&t<CB1+.15;$('comb').style.opacity=cq?1:0;$('comb').style.transform='translateY('+(combY(t)-20)+'px)';
+  // the book: turn-in, hop at the lock, turns for spine and back
+  var ry=ryAt(t),tv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var hop=0;if(t>LK-.32&&t<LK){hop=-26*Math.sin(cl((t-LK+.32)/.32)*Math.PI)}
+  var sq=im>0&&im<.3?1-.03*Math.sin(cl(im/.3)*Math.PI):1;
+  var lift=t>E?-1100*io(cl((t-E)/.6)):0;
+  pose(bk,{y:BY+hop+lift,ry:ry,s:BS*sq,blur:Math.min(2.4,tv/240),hide:t>E+.7});
+  var sw=Math.abs(Math.cos(ry*Math.PI/180))*.85+.25;$('shadow').style.transform='scaleX('+sw+') scale('+(1+hop/80)+')';$('shadow').style.opacity=(1+hop/60)*(t>E?1-cl((t-E)/.3):1);
+  var gq=cl((t-LK)/.75);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var vis=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=vis?'block':'none';});
+  // end card: the green board closes down over the sheet
+  var ep=t>E?ob(cl((t-E-.1)/.6)):0;$('endp').style.transform='translateY('+(-100+100*ep)+'%)';
+  var lg=oc((t-E-.6)/.7);$('lgo').style.opacity=lg;$('lgo').style.transform='scale('+lerp(1.15,1,lg)+')';
+  [['e0',.8],['e1',.95],['e2',1.15],['e3',1.35],['e4',1.6]].forEach(function(a){var q=oc((t-E-a[1])/.5),e=$(a[0]);e.style.opacity=q;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=t>E+2.0?((t-E-2.0)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+  $('flash').style.opacity=(im>0?.3*(1-cl(im/.35)):0)+(t>E+.1&&t<E+.9?.12*(1-cl((t-E-.6)/.3))*cl((t-E-.5)/.1):0);
+};
+window.__seek(0);
+</script></body></html>
