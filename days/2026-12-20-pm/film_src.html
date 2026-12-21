@@ -1,0 +1,174 @@
+<!--FONTS Grenze:grenze:latin:800:normal;Grenze:grenze:latin:600:italic;Afacad:afacad:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Woven Label</title>
+<style>
+/*FONTS*/
+:root{--mad:#7A1C22;--deep:#3F0B10;--gold:#E2B65A;--wool:#F2E9D8;--woad:#2F5877;--ink:#141215;--hd:'Grenze',serif;--ui:'Afacad',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:var(--deep)}
+#field{position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 62%,#94303A 0%,var(--mad) 45%,var(--deep) 100%)}
+#cloth{position:absolute;left:0;top:0;width:540px;height:960px}
+.row{position:absolute;left:0;width:540px;height:36px;background-size:36px 36px;box-shadow:0 2px 3px rgba(20,4,6,.45)}
+.row::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+#warp{position:absolute;inset:0;background:repeating-linear-gradient(to right,rgba(242,233,216,.16) 0 1.2px,transparent 1.2px 12px);pointer-events:none}
+#shuttle{position:absolute;left:0;top:0;width:120px;height:24px;opacity:0}
+#shuttle .b{position:absolute;left:0;top:0;width:120px;height:24px;border-radius:50%;background:linear-gradient(to bottom,#d9a66a,#8a5527 55%,#4e2c12);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+#shuttle .t1,#shuttle .t2{position:absolute;top:8px;width:20px;height:8px;background:linear-gradient(to bottom,#fff0b8,#c99a3a 60%,#7c5a1c)}
+#shuttle .t1{left:-6px;border-radius:8px 2px 2px 8px}#shuttle .t2{right:-6px;border-radius:2px 8px 8px 2px}
+#shuttle .q{position:absolute;left:36px;top:6px;width:48px;height:12px;border-radius:6px;background:repeating-linear-gradient(to right,#f3d98e 0 2px,#c89b3c 2px 4px)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1400px;perspective-origin:270px 590px}
+.cam{position:absolute;left:270px;top:540px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+#shadow{position:absolute;left:0;top:0;width:360px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,3,5,.55),rgba(20,3,5,0))}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,232,170,.5),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+/* the woven label that carries all text, and grows into the end card */
+#label{position:absolute;left:34px;top:96px;width:432px;height:184px;background:var(--wool);box-shadow:0 10px 24px rgba(30,5,8,.45)}
+#label::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(122,28,34,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(to right,rgba(20,18,21,.035) 0 1px,transparent 1px 3px)}
+#stitch{position:absolute;left:8px;top:8px;right:8px;bottom:8px;border:1.6px dashed rgba(122,28,34,.55);border-radius:2px}
+.h{position:absolute;left:56px;top:112px;width:400px;font-weight:800;font-size:36px;line-height:1.02;white-space:nowrap;color:var(--ink);letter-spacing:-.2px}
+.h .b{font-weight:600;font-style:italic;color:var(--mad)}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:57px;top:198px;width:392px;color:#4b3b38;font-family:var(--ui);font-size:17px;line-height:1.3}
+.nt b{font-weight:600;color:var(--ink)}
+#tag{position:absolute;left:310px;top:283px;font-family:var(--ui);font-weight:600;font-size:14px;letter-spacing:.4px;color:var(--wool);background:var(--ink);padding:5px 12px 6px;border-radius:0 0 6px 6px;opacity:0}
+/* end card */
+#lgo{position:absolute;left:190px;top:170px;width:160px;height:160px;mix-blend-mode:multiply;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--mad);color:var(--wool);font-family:var(--hd);font-weight:800;font-size:27px;padding:9px 34px 12px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF1D2;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="field"></div>
+ <div id="cloth"></div>
+ <div id="warp"></div>
+ <div id="rig">
+  <div class="st3d"><div class="cam" id="cam"><div id="shadow"></div></div></div>
+ </div>
+ <div id="shuttle"><div class="b"></div><div class="t1"></div><div class="t2"></div><div class="q"></div></div>
+ <div id="label"><div id="stitch"></div></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Al-Fawzan's explanation</span></span><span class="ln"><span data-r="-1" class="b">of the Forty Hadith.</span></span></div>
+  <div class="nt" data-n="-1"><b>The Explanation of an-Nawawi's Forty Hadith.</b><br>English hardcover, Dar Makkah International.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.6">The Arabic title,</span></span><span class="ln"><span data-r="2.68" class="b">in a maroon cartouche.</span></span></div>
+  <div class="nt" data-n="2.85">Al-Minhah ar-Rabbaniyyah,<br>stamped in gold at the head of the cover.</div>
+ </div>
+ <div class="sc" data-o="6.95">
+  <div class="h"><span class="ln"><span data-r="4.62">Gold and maroon,</span></span><span class="ln"><span data-r="4.7" class="b">all the way round.</span></span></div>
+  <div class="nt" data-n="4.85">The cover's border, stamped edge to edge.</div>
+ </div>
+ <div class="sc" data-o="9.25">
+  <div class="h"><span class="ln"><span data-r="7.1">Explained by Shaykh</span></span><span class="ln"><span data-r="7.18" class="b">Dr. Saleh al-Fawzan.</span></span></div>
+  <div class="nt" data-n="7.35">As printed: Ṣaleḥ Ibn Fawzān Al-Fawzān.</div>
+ </div>
+ <div class="sc" data-o="11.3">
+  <div class="h"><span class="ln"><span data-r="9.4">Translated by Shaykh</span></span><span class="ln"><span data-r="9.48" class="b">Ibrahim Abdur-Rauf.</span></span></div>
+  <div class="nt" data-n="9.65">Published by Dar Makkah International.</div>
+ </div>
+ <div class="sc" data-o="13.35">
+  <div class="h"><span class="ln"><span data-r="11.45">Title and explainer,</span></span><span class="ln"><span data-r="11.53" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="11.7">Gold lettering on a maroon panel.</div>
+ </div>
+ <div class="sc" data-o="15.25">
+  <div class="h"><span class="ln"><span data-r="13.5">Black grained</span></span><span class="ln"><span data-r="13.58" class="b">hardcover.</span></span></div>
+  <div class="nt" data-n="13.75">One volume, in English.</div>
+ </div>
+ <div id="tag">ROW <span id="rowt">01</span> OF 19</div>
+
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:368px;font-style:italic;font-weight:600;font-size:25px;color:var(--mad)">The Forty Hadith, explained</div>
+ <div class="ctr" id="e1" style="top:404px;font-weight:800;font-size:50px;color:var(--ink)">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:474px;font-family:var(--ui);font-size:19px;color:#4b3b38">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:546px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:630px;font-family:var(--ui);font-weight:600;font-size:17px;color:#4b3b38">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18;
+// woven row patterns (36x36 tiles), pulled from the cover's gold and maroon border
+function svgUrl(s){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">'+s+'</svg>')+'")'}
+var P={
+ A:svgUrl('<rect width="36" height="36" fill="#7A1C22"/><path d="M18 5L31 18L18 31L5 18Z" fill="none" stroke="#E2B65A" stroke-width="2.4"/><path d="M18 13L23 18L18 23L13 18Z" fill="#F2E9D8"/><path d="M0 18L5 18M31 18L36 18" stroke="#E2B65A" stroke-width="1.6"/>'),
+ B:svgUrl('<rect width="36" height="36" fill="#3F0B10"/><rect y="9" width="36" height="3" fill="#E2B65A"/><rect y="24" width="36" height="3" fill="#E2B65A"/><circle cx="9" cy="18" r="2.4" fill="#F2E9D8"/><circle cx="27" cy="18" r="2.4" fill="#E2B65A"/>'),
+ C:svgUrl('<rect width="36" height="36" fill="#2F5877"/><path d="M9 10L17 18L9 26L1 18Z M27 10L35 18L27 26L19 18Z" fill="none" stroke="#F2E9D8" stroke-width="1.8"/><rect y="0" width="36" height="2" fill="#E2B65A"/><rect y="34" width="36" height="2" fill="#E2B65A"/>'),
+ D:svgUrl('<rect width="36" height="36" fill="#E2B65A"/><path d="M0 26L9 12L18 26L27 12L36 26" fill="none" stroke="#7A1C22" stroke-width="3"/>')};
+var ORDER='ABACABADABACABADABA'.split('');
+var NR=ORDER.length, RH=36, Y0=960-RH, S0=4.75, WD=1.8, LK=6.65, E=15.3;
+var rows=[];
+for(var j=0;j<NR;j++){var r=el('row','top:'+(Y0-j*RH)+'px;background-image:'+P[ORDER[j]]+';background-position:'+((j*13)%36)+'px 0',$('cloth'));rows.push(r)}
+// row j starts at tj; the gaps shrink as the shuttle speeds up
+function tj(j){return S0+WD*(1-Math.pow(1-j/NR,1.7))}
+var bk=makeBook($('cam'),'fh');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+var BS=1.6, BY=40;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+// camera: t, Px, Py, zoom, screenY  (book centre rig y 580; cartouche ~y460, explainer ~y618, translator ~y676, publisher ~y724)
+var CK=[[0,270,600,1.02,640],[2.45,270,592,1.1,630],[2.95,270,462,2.05,575],[4.3,270,462,2.12,575],[4.85,270,590,.8,640],
+ [6.95,270,590,.84,640],[7.45,270,612,2.05,585],[9.1,270,612,2.12,585],[9.6,270,700,1.9,585],[11.15,270,700,1.96,585],
+ [11.7,270,580,1.22,622],[13.2,270,580,1.26,622],[13.75,270,585,1.0,632],[15.25,270,585,1.04,632]];
+// book yaw: turn-in, a full spin while the shuttle runs, then spine (-270), back (-180), and a 3/4
+var RY=[[0,-38],[1.9,-7],[4.7,-3],[LK,-360],[11.45,-360],[11.95,-270],[13.45,-270],[14.0,-180],[14.75,-180],[15.25,-205]];
+function ryAt(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):(a[0]==4.7?io(p):os(p)))}
+window.__seek=function(t){
+  var c=keyed(CK,t),im=t-LK,sh=0;
+  if(im>0&&im<.45)sh=Math.sin(im*52)*6*(1-im/.45);
+  var pz=im>0&&im<.4?.045*Math.sin(cl(im/.4)*Math.PI):0,z=c[2]*(1+pz);
+  // push-in at the very start so the first second moves
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // book: hops during the spin, squashes on the lock, drops away at the end
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var hop=t>4.8&&t<LK?-70*Math.sin(Math.PI*cl((t-4.8)/(LK-4.8))):0;
+  var sq=im>0&&im<.3?1-.03*Math.sin(cl(im/.3)*Math.PI):1;
+  var drop=t>E?1150*io(cl((t-E)/.6)):0;
+  pose(bk,{x:0,y:BY+hop+drop,ry:ry,s:BS*sq,blur:Math.min(2.6,rv/300),hide:t>E+.7});
+  $('shadow').style.transform='translate3d(-180px,'+(BY+232)+'px,-60px) rotateX(90deg) scale('+(1+hop/300)+')';
+  $('shadow').style.opacity=t>E?0:(.8+hop/250);
+  // the loom: shuttle passes, each laying one woven row
+  var cur=-1;
+  rows.forEach(function(r,j){var a=tj(j),b=j<NR-1?tj(j+1):LK-.1,d=Math.max(.06,b-a),p=oc(cl((t-a)/d)),ltr=j%2==0;
+    if(t>=a)cur=j;
+    r.style.clipPath=ltr?'inset(0 '+((1-p)*100).toFixed(2)+'% 0 0)':'inset(0 0 0 '+((1-p)*100).toFixed(2)+'%)';
+    r.style.visibility=t<a?'hidden':'visible';
+    // beat-up: each finished row settles down a touch, all of them jolt on the lock
+    var beat=t>a+d?2*Math.exp(-(t-a-d)*14):0, lk=im>0&&im<.4?8*Math.sin(cl(im/.4)*Math.PI):0;
+    r.style.transform='translateY('+(beat+lk).toFixed(2)+'px)';});
+  var sv=t>=S0-.05&&t<LK-.05,shu=$('shuttle');
+  if(sv&&cur>=0){var a=tj(cur),b=cur<NR-1?tj(cur+1):LK-.1,d=Math.max(.06,b-a),p=oc(cl((t-a)/d)),ltr=cur%2==0;
+    var x=ltr?lerp(-130,550,p):lerp(550,-130,p);
+    shu.style.opacity=1;shu.style.transform='translate('+x.toFixed(1)+'px,'+(Y0-cur*RH+6)+'px) scaleX('+(ltr?1:-1)+')';
+    shu.style.filter=d<.15?'blur('+(1.5*(.15-d)/.09).toFixed(2)+'px)':'none';}
+  else shu.style.opacity=0;
+  // row counter tag under the label during the hero
+  var tv=t>S0-.1&&t<LK+.7;$('tag').style.opacity=tv?(t>LK+.35?1-cl((t-LK-.35)/.3):cl((t-S0+.1)/.2)):0;
+  $('rowt').textContent=('0'+Math.max(1,Math.min(NR,cur+1))).slice(-2);
+  // glint across the cover on the lock
+  var gq=cl((t-LK)/.75);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // text
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var vis=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=vis?'block':'none';});
+  $('flash').style.opacity=im>0?.36*(1-cl(im/.35)):0;
+  // end card: the label grows to fill the frame
+  var ew=t-E-.15,g=io(cl(ew/.65)),L=$('label');
+  L.style.left=lerp(34,0,g)+'px';L.style.top=lerp(96,0,g)+'px';L.style.width=lerp(432,540,g)+'px';L.style.height=lerp(184,960,g)+'px';
+  $('stitch').style.inset=lerp(8,22,g)+'px';
+  var lg=oc((ew-.45)/.8);$('lgo').style.opacity=ew>.45?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e0',.7],['e1',.85],['e2',1.05],['e3',1.25],['e4',1.5]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>a[1]?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>1.9?((ew-1.9)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
