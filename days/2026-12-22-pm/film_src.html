@@ -1,0 +1,193 @@
+<!--FONTS Labrada:labrada:latin:800:normal;Labrada:labrada:latin:500:italic;Courier Prime:courier-prime:latin:400,700:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Postmarked</title>
+<style>
+/*FONTS*/
+:root{--sl:#2B3848;--sl2:#1A2330;--kr:#C69C6D;--kr2:#9E7448;--tw:#EFE6D3;--red:#C8372D;--bone:#F2EBDD;--kl:#E2BC8C;--note:#B7C2CE;--hd:'Labrada',serif;--ui:'Courier Prime',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:var(--sl)}
+#field{position:absolute;inset:0;background:radial-gradient(85% 55% at 50% 50%,#3A4B5F 0%,var(--sl) 55%,var(--sl2) 100%)}
+#floor{position:absolute;left:-400px;top:776px;width:1340px;height:900px;background:linear-gradient(to bottom,#1E2834,#141B24 60%)}
+#floor:before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:rgba(226,188,140,.35)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 520px}
+.cam{position:absolute;left:270px;top:520px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+.kraft{background-color:#D2A877;background-image:repeating-linear-gradient(97deg,rgba(110,70,30,.08) 0 1.5px,transparent 1.5px 7px),repeating-linear-gradient(7deg,rgba(255,240,210,.07) 0 1px,transparent 1px 11px),linear-gradient(160deg,rgba(255,238,205,.22),rgba(90,55,20,.14));transform-style:flat !important}
+.twine{background:repeating-linear-gradient(45deg,#EFE6D3 0 3px,#CDBF9F 3px 5px);border-radius:3px;box-shadow:0 1px 2px rgba(40,25,10,.35)}
+#shadow{position:absolute;width:330px;height:46px;border-radius:50%;background:rgba(5,8,12,.6);filter:blur(16px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,232,180,.5),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#pm{position:absolute;left:0;top:0;opacity:0;transform-origin:150px 100px}
+#scrim{position:absolute;left:0;top:0;width:540px;height:340px;background:linear-gradient(to bottom,rgba(26,35,48,.96) 0%,rgba(26,35,48,.86) 58%,rgba(26,35,48,0) 100%)}
+.h{position:absolute;left:44px;top:100px;width:430px;font-size:35px;font-weight:800;line-height:1.08;white-space:nowrap;color:var(--bone);letter-spacing:-.3px}
+.h .b{color:var(--kl);font-weight:500;font-style:italic}
+.ln{overflow:hidden;display:block;padding-bottom:5px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:46px;width:410px;color:var(--note);font-family:var(--ui);font-size:15px;line-height:1.4}
+.nt b{font-weight:700;color:var(--bone)}
+#rule{position:absolute;left:44px;top:90px;width:56px;height:3px;background:var(--red)}
+#endbg{position:absolute;left:0;top:0;width:540px;height:960px}
+#endsvg{position:absolute;left:0;top:0}
+#lgo{position:absolute;left:190px;top:150px;width:160px;height:160px;mix-blend-mode:multiply;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--red);color:var(--bone);font-family:var(--ui);font-weight:700;font-size:23px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF3E2;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="field"></div>
+ <div id="rig">
+  <div id="floor"></div>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+  <svg id="pm" width="300" height="200" viewBox="-150 -100 300 200">
+   <defs><path id="arc" d="M -58,0 A 58,58 0 0 1 58,0"/><path id="arc2" d="M -62,0 A 62,62 0 0 0 62,0"/>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+   <g filter="url(#ink)" fill="none" stroke="#C8372D">
+    <circle r="84" stroke-width="5"/><circle r="72" stroke-width="2"/>
+    <text font-family="Courier Prime" font-weight="700" font-size="15" fill="#C8372D" stroke="none" letter-spacing="2" text-anchor="middle"><textPath href="#arc" startOffset="50%">HILLSBOROUGH, NJ</textPath></text>
+    <text font-family="Courier Prime" font-weight="700" font-size="14" fill="#C8372D" stroke="none" letter-spacing="2" text-anchor="middle" dy="0"><textPath href="#arc2" startOffset="50%">SHIPPED WORLDWIDE</textPath></text>
+    <line x1="-46" y1="0" x2="46" y2="0" stroke-width="3"/>
+    <text y="-8" font-family="Labrada" font-weight="800" font-size="17" fill="#C8372D" stroke="none" text-anchor="middle">DAR AL</text>
+    <text y="22" font-family="Labrada" font-weight="800" font-size="17" fill="#C8372D" stroke="none" text-anchor="middle">ATHARI</text>
+    <path d="M 92,-30 q 9,-7 18,0 t 18,0 t 18,0 M 92,-10 q 9,-7 18,0 t 18,0 t 18,0 M 92,10 q 9,-7 18,0 t 18,0 t 18,0 M 92,30 q 9,-7 18,0 t 18,0 t 18,0" stroke-width="4"/>
+   </g>
+  </svg>
+ </div>
+ <div id="scrim"></div><div id="rule"></div>
+
+ <div class="sc" data-o="2.4">
+  <div class="h"><span class="ln"><span data-r="-1">Kitab al-'Ilm,</span></span><span class="ln"><span data-r="-1" class="b">one Arabic hardcover.</span></span></div>
+  <div class="nt" data-n="-1" style="top:194px">By <b>Shaykh Muhammad ibn Salih<br>al-Uthaymeen.</b> One volume.</div>
+ </div>
+ <div class="sc" data-o="4.4">
+  <div class="h"><span class="ln"><span data-r="2.55">Gold calligraphy</span></span><span class="ln"><span data-r="2.63" class="b">on a black panel.</span></span></div>
+  <div class="nt" data-n="2.8" style="top:194px">The title, Kitab al-'Ilm, in gold.</div>
+ </div>
+ <div class="sc" data-o="7.95">
+  <div class="h"><span class="ln"><span data-r="5.6">Shipped worldwide</span></span><span class="ln"><span data-r="5.68" class="b">from New Jersey.</span></span></div>
+ </div>
+ <div class="sc" data-o="10.2">
+  <div class="h"><span class="ln"><span data-r="8.6">No. 24 in the</span></span><span class="ln"><span data-r="8.68" class="b">Shaykh's series.</span></span></div>
+  <div class="nt" data-n="8.85" style="top:194px">Numbered in gold at the top<br>of the cover.</div>
+ </div>
+ <div class="sc" data-o="12.1">
+  <div class="h"><span class="ln"><span data-r="10.65">From his</span></span><span class="ln"><span data-r="10.73" class="b">Charitable Foundation.</span></span></div>
+  <div class="nt" data-n="10.9" style="top:194px">The Shaykh Muhammad ibn Salih<br>al-Uthaymeen Charitable Foundation.</div>
+ </div>
+ <div class="sc" data-o="13.9">
+  <div class="h"><span class="ln"><span data-r="12.45">Gold on black,</span></span><span class="ln"><span data-r="12.53" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="12.7" style="top:194px">Banded in cognac at head and foot.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="14.3">Plain cognac</span></span><span class="ln"><span data-r="14.38" class="b">back board.</span></span></div>
+  <div class="nt" data-n="14.55" style="top:194px">Order at daralathari.com.</div>
+ </div>
+
+ <div id="endbg" class="kraft"></div>
+ <svg id="endsvg" width="540" height="960" viewBox="0 0 540 960"><g id="eg" fill="none" stroke="#C8372D" opacity="0">
+  <circle id="er1" cx="270" cy="230" r="118" stroke-width="5"/><circle id="er2" cx="270" cy="230" r="104" stroke-width="2"/>
+  <path d="M 400,196 q 11,-8 22,0 t 22,0 t 22,0 t 22,0 M 400,222 q 11,-8 22,0 t 22,0 t 22,0 t 22,0 M 400,248 q 11,-8 22,0 t 22,0 t 22,0 t 22,0 M 400,274 q 11,-8 22,0 t 22,0 t 22,0 t 22,0" stroke-width="4"/>
+ </g></svg>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:388px;font-size:22px;font-style:italic;font-weight:500;color:#4A3420">Kitab al-'Ilm, Arabic hardcover</div>
+ <div class="ctr" id="e1" style="top:422px;font-size:46px;font-weight:800;letter-spacing:-.5px;color:#1E2530">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:494px;font-family:var(--ui);font-size:17px;color:#3A2A1A">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:552px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:638px;font-family:var(--ui);font-weight:700;font-size:15px;color:#3A2A1A">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18, D2R=Math.PI/180;
+var CX=270, CY=520, BS=1.62, BW=210*BS, BH=300*BS, BD=34*BS;
+var bk=makeBook($('cam'),'kar');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+setLight([-.35,-.5,.8],.36,.82);
+// the parcel: a kraft sheet behind the book with two flaps that fold over the front, then twine
+var M=22, FW=BW/2+M, PH=BH+2*M;
+var paper=el('','left:0;top:0;width:0;height:0',$('cam'));
+var back=el('kraft','left:'+(-FW)+'px;top:'+(-PH/2)+'px;width:'+(2*FW)+'px;height:'+PH+'px',paper);
+var fl=el('kraft','left:'+(-FW)+'px;top:'+(-PH/2)+'px;width:'+FW+'px;height:'+PH+'px;transform-origin:0 50%',paper);
+var fr=el('kraft','left:0px;top:'+(-PH/2)+'px;width:'+FW+'px;height:'+PH+'px;transform-origin:100% 50%',paper);
+var tv=el('twine','left:-3px;top:'+(-PH/2-6)+'px;width:6px;height:'+(PH+12)+'px;transform-origin:50% 50%',paper);
+var th=el('twine','left:'+(-FW-6)+'px;top:-3px;width:'+(2*FW+12)+'px;height:6px;transform-origin:50% 50%',paper);
+var knot=el('','left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FBF4E4,#CDBF9F 70%);box-shadow:0 2px 3px rgba(40,25,10,.4)',paper);
+var FOLDL=[4.95,5.32], FOLDR=[5.12,5.5], TIE=[5.58,5.85], STAMP=6.02, UNTIE=6.95, OPEN=[7.02,7.32], AWAY=[7.22,7.62], SP0=7.42, LK=8.12, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+function cv(fx,fy){return [CX-BW/2+fx*BW, CY-BH/2+fy*BH]}
+var PT=cv(.5,.39), PS=cv(.5,.16), PP=cv(.5,.86);
+var CK=[[0,CX,CY,1.0,530],[2.4,CX,CY,1.05,530],[2.9,PT[0],PT[1],1.9,585],[4.3,PT[0],PT[1],1.96,585],
+ [4.8,CX,CY,.8,515],[8.25,CX,CY,.83,515],[8.7,PS[0],PS[1],2.3,470],[10.1,PS[0],PS[1],2.36,470],
+ [10.55,PP[0],PP[1],1.95,555],[11.95,PP[0],PP[1],2.0,555],[12.4,CX,CY,1.12,540],[13.8,CX,CY,1.15,540],
+ [14.25,CX,CY,1.0,530],[15.3,CX,CY,1.03,530]];
+var RY=[[0,-32],[1.9,-9],[4.4,-3],[4.85,0],[12.0,0],[12.45,-82],[13.8,-78],[14.3,-176],[15.3,-184]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function ryAt(t){var r=ryKey(t);if(t>SP0)r+=-360*ob(cl((t-SP0)/(LK-SP0)));return r}
+function pr(a,b,t){return cl((t-a)/(b-a))}
+window.__seek=function(t){
+  var c=keyed(CK,t),im=t-STAMP,lk=t-LK,sh=0;
+  if(im>0&&im<.4)sh=Math.sin(im*52)*6*(1-im/.4);
+  if(lk>0&&lk<.35)sh+=Math.sin(lk*48)*3.5*(1-lk/.35);
+  var pz=im>0&&im<.4?.04*Math.sin(cl(im/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // parcel paper: rises from below behind the book, flaps fold, twine ties, then it all opens and falls away
+  var rise=oc(pr(4.45,4.95,t)), away=io(pr(AWAY[0],AWAY[1],t));
+  var vis=t>4.42&&t<AWAY[1]+.05;
+  paper.style.display=vis?'block':'none';
+  var py=(1-rise)*900+away*1100, pzz=-BD/2-4-away*320;
+  back.style.transform='translate3d(0,0,'+pzz.toFixed(1)+'px)';
+  paper.style.transform='translate3d(0,'+py.toFixed(1)+'px,0)';
+  var open=io(pr(OPEN[0],OPEN[1],t));
+  var aL=-178*(1-ob(pr(FOLDL[0],FOLDL[1],t)))-178*open, aR=178*(1-ob(pr(FOLDR[0],FOLDR[1],t)))+178*open;
+  var zf=BD/2+14-away*320;
+  fl.style.transform='translate3d(0,0,'+zf.toFixed(1)+'px) rotateY('+aL.toFixed(2)+'deg)';
+  fr.style.transform='translate3d(0,0,'+(zf+1.5).toFixed(1)+'px) rotateY('+aR.toFixed(2)+'deg)';
+  fl.style.filter='brightness('+(.62+.38*Math.abs(Math.cos(aL*D2R))).toFixed(3)+')';
+  fr.style.filter='brightness('+(.7+.36*Math.abs(Math.cos(aR*D2R))).toFixed(3)+')';
+  var tie=oc(pr(TIE[0],TIE[1],t))*(1-io(pr(UNTIE,UNTIE+.16,t)));
+  tv.style.transform='translate3d(0,0,'+(BD/2+20)+'px) scaleY('+tie.toFixed(3)+')';
+  th.style.transform='translate3d(0,0,'+(BD/2+21)+'px) scaleX('+tie.toFixed(3)+')';
+  knot.style.transform='translate3d(0,0,'+(BD/2+23)+'px) scale('+ob(pr(TIE[1]-.05,TIE[1]+.2,t))*(1-pr(UNTIE,UNTIE+.12,t))+')';
+  tv.style.display=th.style.display=knot.style.display=tie>.001?'block':'none';
+  // postmark
+  var ps=ob(pr(STAMP-.12,STAMP+.12,t)),pmv=t>STAMP-.12&&t<UNTIE+.25;
+  $('pm').style.opacity=pmv?(cl((t-STAMP+.12)/.06)*1*(1-pr(UNTIE,UNTIE+.25,t))).toFixed(3):0;
+  $('pm').style.transform='translate('+(CX+18-150)+'px,'+(CY+58-100)+'px) rotate(-13deg) scale('+lerp(2.4,1.3,ps).toFixed(3)+')';
+  // the book
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var lift=t>SP0&&t<LK?Math.sin(pr(SP0,LK,t)*Math.PI)*-38:0, dip=lk>0&&lk<.3?Math.sin(lk/.3*Math.PI)*8:0;
+  var calm=1-sm(pr(4.4,4.8,t))*(1-sm(pr(7.4,7.8,t)));var fy=Math.sin(t*1.5)*3*calm, rx=3*Math.sin(t*1.1+.6)*calm;
+  pose(bk,{x:0,y:fy+lift+dip,ry:ry,rx:rx,s:BS,blur:Math.min(3,rv/320),hide:t>E+.8});
+  var sd=$('shadow');sd.style.left=(CX-165)+'px';sd.style.top=(CY+BH/2-14)+'px';
+  sd.style.transform='scaleX('+((1-.55*Math.abs(Math.sin(ry*D2R)))*(1+lift/200)).toFixed(3)+')';sd.style.opacity=t>E?1-cl((t-E)/.4):1;
+  var gq=cl((lk)/.8);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // text
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var v=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=v?'block':'none';});
+  $('rule').style.width=(56*(1-io(cl((t-E)/.4))))+'px';
+  $('scrim').style.opacity=1-io(cl((t-E)/.5));
+  $('flash').style.opacity=im>0?.35*(1-cl(im/.3)):(0);
+  if(lk>0&&lk<.3)$('flash').style.opacity=.22*(1-lk/.3);
+  // end card: a kraft sheet slides up over everything, a postmark ring stamps round the logo
+  var ew=t-E;
+  $('endbg').style.display=ew>0?'block':'none';
+  $('endbg').style.transform='translateY('+((1-oc(cl(ew/.55)))*980).toFixed(1)+'px)';
+  var st=ob(pr(.62,.82,ew));
+  $('eg').setAttribute('opacity',ew>.6?(cl((ew-.62)/.05)*.85).toFixed(3):0);
+  $('eg').setAttribute('transform','translate(270 230) rotate('+(-8+0*st)+') scale('+lerp(1.6,1,st).toFixed(3)+') translate(-270 -230)');
+  var lg=oc((ew-.45)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.1,1,lg)+')';
+  [['e0',.7],['e1',.85],['e2',1.05],['e3',1.25],['e4',1.5]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>2.0?((ew-2.0)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
