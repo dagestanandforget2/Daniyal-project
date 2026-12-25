@@ -1,0 +1,204 @@
+<!--FONTS Gupter:gupter:latin:500,700:normal;Mona Sans:mona-sans:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Under the Vault</title>
+<style>
+/*FONTS*/
+:root{--pc:#EDEFE9;--tq:#1E96A0;--co:#233F8E;--gr:#F7F8F4;--ink:#0E1A2C;--sf:#E3A62B;--note:#4C5A6B;--hd:'Gupter',serif;--ui:'Mona Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:var(--pc)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#wall{position:absolute;left:-500px;top:-600px;width:1540px;height:2200px;
+ background:radial-gradient(38% 30% at 50% 44%,#F6F7F3,#E6E9E2 60%,#D9DED6)}
+#vault{position:absolute;left:0;top:0;overflow:visible}
+#floor{position:absolute;left:-500px;top:640px;width:1540px;height:900px;background:linear-gradient(to bottom,#D3D9D0,#C3CAC0 40%,#B7BFB4)}
+#floor:before{content:'';position:absolute;left:0;top:0;width:100%;height:4px;background:var(--co)}
+.st3d{position:absolute;inset:0;perspective:1500px;perspective-origin:270px 360px}
+.cam{position:absolute;left:270px;top:360px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f1ecdf 0 3.5px,#d6cfbc 3.5px 6px)}
+#shadow{position:absolute;width:320px;height:36px;border-radius:50%;background:rgba(10,30,40,.55);filter:blur(13px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,236,190,.45),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scrim{position:absolute;left:0;top:598px;width:540px;height:362px;background:linear-gradient(to bottom,rgba(237,239,233,0) 0%,rgba(237,239,233,.93) 9%,rgba(237,239,233,.97) 100%)}
+#bar{position:absolute;left:42px;top:612px;height:5px;width:96px;display:flex;gap:4px}
+#bar i{flex:1;display:block;border-radius:0 0 3px 3px}
+.h{position:absolute;left:40px;top:626px;width:435px;font-size:41px;font-weight:700;line-height:1.0;white-space:nowrap;color:var(--ink);letter-spacing:-.3px}
+.h .b{color:var(--tq);font-weight:500}
+.ln{overflow:hidden;display:block;padding-bottom:6px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:42px;top:722px;width:430px;color:var(--note);font-family:var(--ui);font-size:14px;line-height:1.4}
+.nt b{font-weight:600;color:var(--ink)}
+#endp{position:absolute;left:0;top:0;width:540px;height:960px;overflow:visible}
+#lgo{position:absolute;left:195px;top:196px;width:150px;height:150px;mix-blend-mode:screen;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--sf);color:#14181F;font-family:var(--ui);font-weight:600;font-size:22px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFFFFF;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rig">
+  <div id="wall"></div>
+  <div id="floor"></div>
+  <svg id="vault" width="540" height="960" viewBox="0 0 540 960" style="overflow:visible">
+   <path id="archline" fill="none" stroke="#233F8E" stroke-width="3"/>
+   <g id="cells"></g>
+  </svg>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="scrim"></div>
+ <div id="bar"><i style="background:#1E96A0"></i><i style="background:#233F8E"></i><i style="background:#E3A62B"></i></div>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">Ad-Da' wa ad-Dawa',</span></span><span class="ln"><span data-r="-1" class="b">in Arabic hardcover.</span></span></div>
+  <div class="nt" data-n="-1">By <b>Imam Ibn Qayyim al-Jawziyyah</b> (691–751 AH).<br>One volume, from Dar Ata'at al-'Ilm.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.6">Gold calligraphy</span></span><span class="ln"><span data-r="2.68" class="b">across the cover.</span></span></div>
+  <div class="nt" data-n="2.85">الداء والدواء, set large on the black board.</div>
+ </div>
+ <div class="sc" data-o="8.2">
+  <div class="h"><span class="ln"><span data-r="5.0">Gold on black,</span></span><span class="ln"><span data-r="5.08" class="b">under a tiled vault.</span></span></div>
+ </div>
+ <div class="sc" data-o="10.2">
+  <div class="h"><span class="ln"><span data-r="8.6">By Imam Ibn Qayyim</span></span><span class="ln"><span data-r="8.68" class="b">al-Jawziyyah.</span></span></div>
+  <div class="nt" data-n="8.85">His dates, 691–751 AH, printed under his name.</div>
+ </div>
+ <div class="sc" data-o="12.0">
+  <div class="h"><span class="ln"><span data-r="10.65">Edited by Muhammad</span></span><span class="ln"><span data-r="10.73" class="b">Ajmal al-Islahi.</span></span></div>
+  <div class="nt" data-n="10.9">Hadith references by Za'id ibn Ahmad an-Nushayri,<br>as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="13.9">
+  <div class="h"><span class="ln"><span data-r="12.45">Maroon panels</span></span><span class="ln"><span data-r="12.53" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="12.7">The publisher&#39;s mark at the head, the Imam&#39;s name below the title.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="14.3">Plain grained boards,</span></span><span class="ln"><span data-r="14.38" class="b">front to back.</span></span></div>
+  <div class="nt" data-n="14.55">Order at daralathari.com.</div>
+ </div>
+
+ <svg id="endp" width="540" height="960" viewBox="0 0 540 960"><g id="eg"></g></svg>
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:384px;font-size:27px;font-weight:500;color:#8FD3D6">Ad-Da' wa ad-Dawa', Arabic hardcover</div>
+ <div class="ctr" id="e1" style="top:424px;font-size:52px;font-weight:700;color:#F7F8F4">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:494px;font-family:var(--ui);font-size:17px;color:#C5D0E6">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:548px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:632px;font-family:var(--ui);font-weight:600;font-size:15px;color:#C5D0E6">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18, D2R=Math.PI/180, NS='http://www.w3.org/2000/svg';
+var CX=270, CY=360, BS=1.58, BW=216*BS, BH=310*BS, BD=50*BS;
+var bk=makeBook($('cam'),'aar');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+setLight([-.3,-.5,.82],.42,.78);
+
+// ---- the muqarnas: tiers of small pointed niches filling everything outside a big pointed-arch opening
+var AX0=62, AX1=478, AYS=470, AYT=58;            // arch opening: jambs, springing line, apex
+function archHalf(y){ // half-width of the opening at height y (pointed arch from two circle arcs)
+  if(y>=AYS) return (AX1-AX0)/2;
+  var w=(AX1-AX0)/2, h=AYS-AYT, R=(w*w+h*h)/(2*w)/1; // circle centred on springing line, radius R, centre offset R-w... solve generic
+  // centres at (CX + w - R, AYS) for the left arc and (CX - w + R, AYS) for the right arc
+  var dy=AYS-y; if(dy>h) return 0; var dx=Math.sqrt(Math.max(0,R*R-dy*dy)); return Math.max(0,dx-(R-w));
+}
+(function(){var w=(AX1-AX0)/2,h=AYS-AYT;var R=(w*w+h*h)/(2*w);
+  var d='M'+AX0+',700 L'+AX0+','+AYS+' A'+R+','+R+' 0 0 1 '+CX+','+AYT+' A'+R+','+R+' 0 0 1 '+AX1+','+AYS+' L'+AX1+',700';
+  $('archline').setAttribute('d',d);
+  // fix archHalf radius
+  archHalf=function(y){if(y>=AYS)return w;var dy=AYS-y;if(dy>h)return 0;var dx=Math.sqrt(Math.max(0,R*R-dy*dy));return Math.max(0,dx-(R-w))};
+})();
+var COL={tq:[30,150,160],co:[35,63,142],wh:[226,232,226]};
+function rgb(c,k){return 'rgb('+Math.min(255,c[0]*k|0)+','+Math.min(255,c[1]*k|0)+','+Math.min(255,c[2]*k|0)+')'}
+function niche(x,y,w,h){ // pointed niche: vertical sides, two-arc pointed head
+  var r=w*.62, ym=y+h*.42;
+  return 'M'+x+','+(y+h)+' L'+x+','+ym+' Q'+x+','+(y+h*.08)+' '+(x+w/2)+','+y+' Q'+(x+w)+','+(y+h*.08)+' '+(x+w)+','+ym+' L'+(x+w)+','+(y+h)+' Z'}
+var CW=60, CH=74, CELLS=[];
+var cg=$('cells');
+function half(x,y,w,h,left){var ym=y+h*.42,m=x+w/2;
+  return left?'M'+x+','+(y+h)+' L'+x+','+ym+' Q'+x+','+(y+h*.08)+' '+m+','+y+' L'+m+','+(y+h)+' Z'
+             :'M'+m+','+(y+h)+' L'+m+','+y+' Q'+(x+w)+','+(y+h*.08)+' '+(x+w)+','+ym+' L'+(x+w)+','+(y+h)+' Z'}
+function P(d,f,st,sw){var e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('fill',f||'none');if(st){e.setAttribute('stroke',st);e.setAttribute('stroke-width',sw);e.setAttribute('stroke-linejoin','round')}return e}
+for(var j=0;j<12;j++){
+  var y=-60+j*CH*.78, off=(j%2)*CW/2, yb=y+CH;
+  if(y>600) break;
+  for(var i=-6;i<=16;i++){var x=-150+i*CW+off, cx=x+CW/2;
+    var hw=archHalf(Math.min(yb,AYS+1)), ok=(yb<AYT-4)||(x+CW<CX-hw-6)||(x>CX+hw+6);
+    if(!ok) continue;
+    var kind=((i*2+j)%3+3)%3, base=kind==0?COL.tq:kind==1?COL.co:COL.wh;
+    var g=document.createElementNS(NS,'g');
+    g.appendChild(P(niche(x,y,CW,CH),rgb(base,1),'#F7F8F4',3));
+    g.appendChild(P(half(x+6,y+8,CW-12,CH-10,true),rgb(base,kind==2?1.03:1.12)));
+    g.appendChild(P(half(x+6,y+8,CW-12,CH-10,false),rgb(base,kind==2?.82:.66)));
+    var dot=document.createElementNS(NS,'circle');dot.setAttribute('cx',cx);dot.setAttribute('cy',y+CH*.5);dot.setAttribute('r',3.5);dot.setAttribute('fill',kind==2?'#1E96A0':'#E3A62B');g.appendChild(dot);
+    cg.appendChild(g);
+    CELLS.push({e:g,j:j,dist:Math.abs(cx-CX)})}
+}
+// a cobalt band traces the opening, over the cells
+var band=P($('archline').getAttribute('d'),'none','#233F8E',7);band.id='band';$('vault').appendChild(band);
+var band2=P($('archline').getAttribute('d'),'none','#E3A62B',2);band2.id='band2';$('vault').appendChild(band2);
+// ---- end panel: cobalt with a row of niches along its lower edge
+var EG=$('eg');
+(function(){var p=document.createElementNS(NS,'rect');p.setAttribute('x',-20);p.setAttribute('y',-1200);p.setAttribute('width',580);p.setAttribute('height',2100);p.setAttribute('fill','#233F8E');EG.appendChild(p);
+  for(var i=0;i<10;i++){var x=-30+i*CW;
+    var a=document.createElementNS(NS,'path');a.setAttribute('d',niche(x,880,CW,CH));a.setAttribute('fill',i%2?'#1E96A0':'#2F55B0');a.setAttribute('stroke','#F7F8F4');a.setAttribute('stroke-width','3');EG.appendChild(a);
+    var b=document.createElementNS(NS,'path');b.setAttribute('d',niche(x+8,891,CW-16,CH-15));b.setAttribute('fill',i%2?'#166F78':'#1F3C80');EG.appendChild(b)}
+  var r1=document.createElementNS(NS,'rect');r1.setAttribute('x',70);r1.setAttribute('y',360);r1.setAttribute('width',400);r1.setAttribute('height',2);r1.setAttribute('fill','#E3A62B');EG.appendChild(r1);
+})();
+
+var H0=4.75, HR=.27, SP0=6.95, LK=7.8, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+function cv(fx,fy){return [CX-BW/2+fx*BW, CY-BH/2+fy*BH]}
+var PT=cv(.5,.34), PA=cv(.5,.53), PE=cv(.5,.67);
+// [t, focus x, focus y, zoom, screen y of focus]
+var CK=[[0,CX,CY,1.0,360],[2.45,CX,CY,1.04,360],[2.95,PT[0],PT[1],1.85,330],[4.35,PT[0],PT[1],1.92,330],
+ [4.95,CX,CY-40,.74,345],[8.2,CX,CY-40,.77,345],[8.7,PA[0],PA[1],2.3,340],[10.1,PA[0],PA[1],2.38,340],
+ [10.6,PE[0],PE[1],2.15,345],[11.95,PE[0],PE[1],2.22,345],[12.45,CX,CY,1.12,360],[13.8,CX,CY,1.15,360],
+ [14.3,CX,CY,1.02,360],[15.3,CX,CY,1.05,360]];
+var RY=[[0,-30],[1.9,-6],[4.4,-2],[4.9,0],[12.0,0],[12.45,-82],[13.8,-78],[14.3,-180],[15.3,-174]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function ryAt(t){var r=ryKey(t);if(t>SP0)r+=360*ob(cl((t-SP0)/(LK-SP0)));return r}
+function pr(a,b,t){return cl((t-a)/(b-a))}
+function ease5(x){x=cl(x);return x===1?1:1-Math.pow(2,-10*x)}
+window.__seek=function(t){
+  var c=keyed(CK,t),lk=t-LK,sh=0;
+  if(lk>0&&lk<.4)sh=Math.sin(lk*46)*5*(1-lk/.4);
+  var pz=lk>0&&lk<.4?.035*Math.sin(cl(lk/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // the vault: tiers drop in from the top, outer cells of each tier first, each settling with an overshoot
+  for(var i=0;i<CELLS.length;i++){var C=CELLS[i],t0=H0+C.j*HR+(1-Math.min(1,C.dist/420))*.12,q=pr(t0,t0+.42,t);
+    var bump=lk>0&&lk<.35?Math.sin(lk/.35*Math.PI)*3:0;
+    if(q<=0){C.e.setAttribute('opacity',0);continue}
+    C.e.setAttribute('opacity',Math.min(1,q*3).toFixed(3));C.e.setAttribute('transform','translate(0,'+((1-ob(q))*-150+bump).toFixed(1)+')')}
+  var bq=sm(pr(H0+5*HR,H0+8*HR,t));$('band').setAttribute('opacity',bq);$('band2').setAttribute('opacity',bq);$('band2').style.strokeDasharray='1400';$('band2').style.strokeDashoffset=(1400*(1-bq)).toFixed(0);$('archline').setAttribute('opacity',(1-bq).toFixed(3));
+  // the book
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var lift=t>SP0&&t<LK?Math.sin(pr(SP0,LK,t)*Math.PI)*-46:0, dip=lk>0&&lk<.3?Math.sin(lk/.3*Math.PI)*8:0;
+  var calm=1-sm(pr(4.4,4.8,t))*(1-sm(pr(7.85,8.2,t)));var fy=Math.sin(t*1.5)*3*calm, rx=3*Math.sin(t*1.1+.6)*calm;
+  var in0=t<.7?(1-oc(t/.7))*26:0;
+  pose(bk,{x:0,y:fy+lift+dip+in0,ry:ry,rx:rx,s:BS*(1+(t<.7?(1-oc(t/.7))*.06:0)),blur:Math.min(3,rv/320),hide:t>E+.9});
+  var sd=$('shadow');sd.style.left=(CX-160)+'px';sd.style.top=(CY+BH/2-12)+'px';
+  sd.style.transform='scaleX('+((1-.55*Math.abs(Math.sin(ry*D2R)))*(1+lift/200)).toFixed(3)+')';sd.style.opacity=t>E?1-cl((t-E)/.4):1;
+  var gq=cl(lk/.8);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // text
+  SC.forEach(function(s){var out=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-out*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-out);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var v=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=v?'block':'none';});
+  $('bar').style.width=(96*(1-io(cl((t-E)/.4))))+'px';
+  var fl=0;if(lk>0&&lk<.35)fl=.32*(1-lk/.35);$('flash').style.opacity=fl;
+  // end card: a cobalt panel with a niche-tier edge drops over everything
+  var ew=t-E, eo=ease5(pr(0,.75,ew));
+  $('endp').style.display=ew>0?'block':'none';
+  $('eg').setAttribute('transform','translate(0,'+lerp(-960,0,eo).toFixed(1)+')');
+  var lg=oc((ew-.6)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e0',.75],['e1',.9],['e2',1.1],['e3',1.3],['e4',1.55]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>2.0?((ew-2.0)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
