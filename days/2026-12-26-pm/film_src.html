@@ -1,0 +1,192 @@
+<!--FONTS Linden Hill:linden-hill:latin:400:normal;Linden Hill:linden-hill:latin:400:italic;Red Hat Text:red-hat-text:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Engraved</title>
+<style>
+/*FONTS*/
+:root{--pap:#E6ECE5;--ink:#12302D;--cu:#A9582B;--pl:#6B3A5E;--gl:#93B2A6;--note:#3F5A55;--hd:'Linden Hill',serif;--ui:'Red Hat Text',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:var(--pap)}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#field{position:absolute;left:-900px;top:-900px;width:2340px;height:2760px;
+ background:repeating-linear-gradient(32deg,rgba(18,48,45,.028) 0 1px,rgba(0,0,0,0) 1px 7px),radial-gradient(30% 26% at 50% 50%,#F1F4EE,#E3EAE2 50%,#CFDBD1 80%,#BCCBC0)}
+#gsv{position:absolute;left:0;top:0;overflow:visible}
+#gsv path{fill:none;vector-effect:non-scaling-stroke}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:560px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#shadow{position:absolute;width:340px;height:40px;border-radius:50%;background:rgba(14,40,37,.42);filter:blur(14px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,230,180,0),rgba(255,225,170,.5),rgba(255,230,180,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scrim{position:absolute;left:0;top:0;width:540px;height:340px;background:linear-gradient(to bottom,rgba(234,239,233,.97) 0%,rgba(232,238,231,.93) 68%,rgba(232,238,231,0) 100%)}
+#wave{position:absolute;left:44px;top:282px;overflow:visible}
+.h{position:absolute;left:44px;top:102px;width:430px;font-size:39px;line-height:1.05;white-space:nowrap;color:var(--ink)}
+.h .b{color:var(--cu);font-style:italic}
+.ln{overflow:hidden;display:block;padding-bottom:5px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:45px;top:206px;width:425px;color:var(--note);font-family:var(--ui);font-size:14.5px;line-height:1.45}
+.nt b{font-weight:600;color:var(--ink)}
+#endbg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,#F2F5EF,#E4EBE3 55%,#CAD7CD);opacity:0}
+#esv{position:absolute;left:0;top:0;opacity:0}
+#esv path{fill:none}
+#lgo{position:absolute;left:195px;top:180px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+#endrule{position:absolute;left:150px;width:240px;top:362px;height:2px;background:linear-gradient(90deg,rgba(169,88,43,0),#A9582B,rgba(169,88,43,0));opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--ink);color:#EEF2EC;font-family:var(--ui);font-weight:600;font-size:22px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF6E6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rig">
+  <div id="field"></div>
+  <svg id="gsv" width="540" height="960" viewBox="0 0 540 960"></svg>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="scrim"></div>
+ <svg id="wave" width="390" height="14" viewBox="0 0 390 14"><path id="wp" fill="none" stroke="#A9582B" stroke-width="1.1"/><path id="wp2" fill="none" stroke="#12302D" stroke-width=".8"/></svg>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">The Disease and the Cure,</span></span><span class="ln"><span data-r="-1" class="b">revised second edition.</span></span></div>
+  <div class="nt" data-n="-1">By <b>Imam Ibn al-Qayyim (d. 751H)</b>.<br>Hikmah Publications, in English.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.6">The Arabic title,</span></span><span class="ln"><span data-r="2.68" class="b">in gold on the cover.</span></span></div>
+  <div class="nt" data-n="2.85">Al-Dā' wa al-Dawā', as given on the back cover.</div>
+ </div>
+ <div class="sc" data-o="8.2">
+  <div class="h"><span class="ln"><span data-r="5.75">Deep teal boards,</span></span><span class="ln"><span data-r="5.83" class="b">gold lettering.</span></span></div>
+  <div class="nt" data-n="6.0">One volume, from Hikmah Publications.</div>
+ </div>
+ <div class="sc" data-o="10.1">
+  <div class="h"><span class="ln"><span data-r="8.6">Also known as</span></span><span class="ln"><span data-r="8.68" class="b">The Sufficient Answer.</span></span></div>
+  <div class="nt" data-n="8.85">"The Sufficient Answer for the One Who Asked<br>About the Remedial Cure," as printed on the cover.</div>
+ </div>
+ <div class="sc" data-o="12.0">
+  <div class="h"><span class="ln"><span data-r="10.5">Title and author,</span></span><span class="ln"><span data-r="10.58" class="b">down the spine.</span></span></div>
+  <div class="nt" data-n="10.75">With the edition printed at the head.</div>
+ </div>
+ <div class="sc" data-o="13.9">
+  <div class="h"><span class="ln"><span data-r="12.45">Every hadith,</span></span><span class="ln"><span data-r="12.53" class="b">carefully graded.</span></span></div>
+  <div class="nt" data-n="12.7">"...with all Hadith carefully graded,"<br>as printed on the back.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="14.3">Shipped worldwide</span></span><span class="ln"><span data-r="14.38" class="b">from New Jersey.</span></span></div>
+  <div class="nt" data-n="14.55">Order at daralathari.com.</div>
+ </div>
+
+ <div id="endbg"></div>
+ <svg id="esv" width="540" height="960" viewBox="0 0 540 960"></svg>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div id="endrule"></div>
+ <div class="ctr" id="e0" style="top:380px;font-size:30px;font-style:italic;color:#A9582B">The Disease and the Cure</div>
+ <div class="ctr" id="e1" style="top:424px;font-size:52px;color:#12302D">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:494px;font-family:var(--ui);font-size:17px;color:#3F5A55">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:548px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:632px;font-family:var(--ui);font-weight:600;font-size:15px;color:#3F5A55">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18, D2R=Math.PI/180, NS='http://www.w3.org/2000/svg';
+var CX=270, CY=560, BS=1.65, BW=200*BS, BH=300*BS;
+var bk=makeBook($('cam'),'een');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+setLight([-.3,-.45,.84],.55,.62);
+
+function gcd(a,b){return b?gcd(b,a%b):a}
+// hypotrochoid (the spirograph curve a rose-engine lathe cuts), scaled to radius S
+function spiro(a,b,dr,S,N){var g=gcd(a,b),turns=b/g,k=(a-b)/b,m=(a-b)+dr*b,p=[];
+  for(var i=0;i<=N;i++){var th=i/N*2*Math.PI*turns,x=(a-b)*Math.cos(th)+dr*b*Math.cos(k*th),y=(a-b)*Math.sin(th)-dr*b*Math.sin(k*th);
+    p.push((x/m*S).toFixed(1)+','+(y/m*S).toFixed(1))}
+  return 'M'+p.join('L')+'Z'}
+// a wavy oval band (the border of an engraved vignette)
+function band(rx,ry,amp,n,ph,N){var p=[];for(var i=0;i<=N;i++){var th=i/N*2*Math.PI,r=1+amp*Math.sin(n*th+ph);p.push((Math.cos(th)*rx*r).toFixed(1)+','+(Math.sin(th)*ry*r).toFixed(1))}return 'M'+p.join('L')+'Z'}
+function mk(svg,d,col,w,op){var g=document.createElementNS(NS,'g'),p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke',col);p.setAttribute('stroke-width',w);p.setAttribute('pathLength','1');if(op!=null)p.setAttribute('opacity',op);g.appendChild(p);svg.appendChild(g);return {g:g,p:p}}
+var G=$('gsv');
+var BG=mk(G,spiro(30,11,.82,470,2600),'#93B2A6',1);                 // the faint rosette already on the paper
+var C1=mk(G,spiro(25,9,.62,420,2000),'#A9582B',1.9);               // copper
+var C2=mk(G,spiro(24,7,1.05,350,1700),'#6B3A5E',1.5);               // plum
+var O1=mk(G,band(262,348,.018,64,0,1400),'#12302D',1.5);            // the vignette's interlaced wave border
+var O2=mk(G,band(262,348,.018,64,Math.PI,1400),'#A9582B',1.5);
+var O3=mk(G,band(284,370,0,1,0,300),'#12302D',.8);
+var O4=mk(G,band(244,328,0,1,0,300),'#12302D',.8);
+var E1=mk($('esv'),spiro(25,9,.62,330,2000),'#A9582B',1.1,.55);
+var E2=mk($('esv'),spiro(30,11,.82,430,2600),'#93B2A6',1,.9);
+// the little engraved wave rule under the text
+(function(){var a='',b='';for(var i=0;i<=390;i+=2){a+=(i?'L':'M')+i+','+(7+4.5*Math.sin(i/7)).toFixed(2);b+=(i?'L':'M')+i+','+(7-4.5*Math.sin(i/7)).toFixed(2)}$('wp').setAttribute('d',a);$('wp2').setAttribute('d',b);
+ $('wp').setAttribute('pathLength','1');$('wp2').setAttribute('pathLength','1')})();
+function draw(o,p){o.p.setAttribute('stroke-dasharray','1 1');o.p.setAttribute('stroke-dashoffset',(1-cl(p)).toFixed(4));o.p.style.display=p<=0?'none':'block'}
+function place(o,rot,s){o.g.setAttribute('transform','translate('+CX+','+CY+') rotate('+rot.toFixed(2)+') scale('+s.toFixed(4)+')')}
+
+// timings
+var D1=4.6, D2=5.0, OB=5.6, OC=6.4, SP0=6.85, LK=7.7, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+function cv(fx,fy){return [CX-BW/2+fx*BW, CY-BH/2+fy*BH]}
+var PA=cv(.5,.34), PK=cv(.5,.79), PB=cv(.5,.79);
+// [t, focus x, focus y, zoom, screen y of focus]
+var CK=[[0,CX,CY,1.0,585],[2.45,CX,CY,1.06,585],[2.95,PA[0],PA[1],1.9,590],[4.35,PA[0],PA[1],1.97,590],
+ [4.95,CX,CY,.72,585],[8.15,CX,CY,.77,585],[8.65,PK[0],PK[1],2.0,590],[10.0,PK[0],PK[1],2.06,590],
+ [10.5,CX-6,CY,1.4,630],[11.9,CX-6,CY,1.45,630],[12.45,PB[0],PB[1],1.95,600],[13.8,PB[0],PB[1],2.0,600],
+ [14.3,CX,CY,1.0,590],[15.3,CX,CY,1.03,590]];
+var RY=[[0,-30],[1.9,-6],[4.4,-2],[4.9,0],[10.0,0],[10.5,86],[11.95,82],[12.45,180],[13.85,178],[14.3,338],[15.3,334]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function ryAt(t){var r=ryKey(t);if(t>SP0)r+=360*ob(cl((t-SP0)/(LK-SP0)));return r}
+function pr(a,b,t){return cl((t-a)/(b-a))}
+window.__seek=function(t){
+  var c=keyed(CK,t),lk=t-LK,sh=0,oc_=t-OC;
+  if(lk>0&&lk<.4)sh=Math.sin(lk*46)*4.5*(1-lk/.4);
+  if(oc_>0&&oc_<.25)sh+=Math.sin(oc_*60)*2*(1-oc_/.25);
+  var pz=lk>0&&lk<.4?.03*Math.sin(cl(lk/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // ---- the engraving: copper and plum curves cut themselves round the book, the vignette border closes
+  var rip=lk>0?Math.exp(-lk*4)*Math.sin(lk*18)*.035:0, fade=1-sm(pr(E,E+.5,t));
+  place(BG,t*1.6,1+rip*.5);BG.p.setAttribute('opacity',(.55*fade).toFixed(3));draw(BG,1);
+  var p1=io(pr(D1,D1+1.4,t)), p2=io(pr(D2,D2+1.3,t));
+  place(C1,-40+t*-4+ (1-p1)*-60,(.8+.2*oc(pr(D1,D1+1.6,t)))*(1+rip));draw(C1,p1);
+  place(C2,t*5+(1-p2)*70,(.75+.25*oc(pr(D2,D2+1.5,t)))*(1-rip*.8));draw(C2,p2);
+  var settle=lerp(1,.62,sm(pr(LK+.3,LK+1.2,t)));
+  C1.p.setAttribute('opacity',(.95*settle*fade).toFixed(3));C2.p.setAttribute('opacity',(.85*settle*fade).toFixed(3));
+  var pb=io(pr(OB,OC,t)), pc=oc(pr(OC-.1,OC+.4,t)), os=1+(1-pc)*.06+rip*.6;
+  [O1,O2].forEach(function(o,i){place(o,i?.0:0,os);draw(o,pb);o.p.setAttribute('opacity',(.9*fade).toFixed(3))});
+  [O3,O4].forEach(function(o){place(o,0,os);draw(o,pc);o.p.setAttribute('opacity',(.7*fade).toFixed(3))});
+  // ---- the book
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var lift=t>SP0&&t<LK?Math.sin(pr(SP0,LK,t)*Math.PI)*-40:0, dip=lk>0&&lk<.3?Math.sin(lk/.3*Math.PI)*7:0;
+  var calm=1-sm(pr(4.4,4.8,t))*(1-sm(pr(7.75,8.1,t)));var fy=Math.sin(t*1.4)*3*calm, rx=3*Math.sin(t*1.1+.6)*calm;
+  var in0=t<.7?(1-oc(t/.7))*24:0, out=io(pr(E,E+.55,t))*-980;
+  pose(bk,{x:0,y:fy+lift+dip+in0+out,ry:ry,rx:rx,s:BS*(1+(t<.7?(1-oc(t/.7))*.05:0)),g:1.12,blur:Math.min(3,rv/320),hide:t>E+.7});
+  var sd=$('shadow');sd.style.left=(CX-170)+'px';sd.style.top=(CY+BH/2-14)+'px';
+  sd.style.transform='scaleX('+((1-.55*Math.abs(Math.sin(ry*D2R)))*(1+lift/200)).toFixed(3)+')';sd.style.opacity=t>E?1-cl((t-E)/.3):1;
+  var gq=cl(lk/.8);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // ---- text
+  SC.forEach(function(s){var o2=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-o2*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-o2);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var v=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=v?'block':'none';});
+  // the engraved wave rule redraws with every new scene
+  var rs=1,starts=[2.6,5.75,8.6,10.5,12.45,14.3];starts.forEach(function(s0){if(t>s0-.3&&t<s0+.5)rs=Math.min(rs,t<s0?1-sm((t-s0+.3)/.25):oc((t-s0)/.5))});
+  $('wp').setAttribute('stroke-dasharray','1 1');$('wp').setAttribute('stroke-dashoffset',(1-rs).toFixed(3));
+  $('wp2').setAttribute('stroke-dasharray','1 1');$('wp2').setAttribute('stroke-dashoffset',(1-rs).toFixed(3));
+  $('wave').style.opacity=(1-sm(pr(E,E+.3,t)))*(1-win(t,4.55,5.65,.2,.2));
+  $('scrim').style.opacity=1-sm(pr(E+.2,E+.7,t));
+  var fl=0;if(lk>0&&lk<.35)fl=.35*(1-lk/.35);$('flash').style.opacity=fl;
+  // ---- end card: clean paper, the copper rosette cut again faintly behind
+  var ew=t-E;
+  $('endbg').style.opacity=sm(pr(E+.5,E+.9,t));
+  $('esv').style.opacity=sm(pr(E+.5,E+.9,t));
+  var ep=io(pr(E+.6,E+2.2,t));
+  E1.g.setAttribute('transform','translate(270,430) rotate('+(t*-3).toFixed(2)+')');draw(E1,ep);
+  E2.g.setAttribute('transform','translate(270,430) rotate('+(t*2).toFixed(2)+')');draw(E2,io(pr(E+.5,E+1.6,t)));
+  var lg=oc((ew-1.0)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  var rq=oc((ew-1.15)/.6);$('endrule').style.opacity=ew>0?rq:0;$('endrule').style.transform='scaleX('+rq+')';
+  [['e0',1.15],['e1',1.3],['e2',1.5],['e3',1.7],['e4',1.95]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>2.4?((ew-2.4)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
