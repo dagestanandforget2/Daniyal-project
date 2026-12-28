@@ -1,0 +1,198 @@
+<!--FONTS Hedvig Letters Serif:hedvig-letters-serif:latin:400:normal;Parkinsans:parkinsans:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Capped</title>
+<style>
+/*FONTS*/
+:root{--ink:#2E1210;--gr:#1D4A3B;--wall:#9A5B12;--cap:#F7E2A0;--note:#5A3412;--hd:'Hedvig Letters Serif',serif;--ui:'Parkinsans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:#E8B23A}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#field{position:absolute;left:-1100px;top:-1100px;width:2740px;height:3160px;background:radial-gradient(22% 20% at 50% 46%,#F6D46E,#EDBE48 45%,#DDA233 75%,#C98A1F)}
+#comb{position:absolute;left:0;top:0;overflow:visible}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 360px}
+.cam{position:absolute;left:270px;top:360px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#shadow{position:absolute;width:340px;height:40px;border-radius:50%;background:rgba(90,45,5,.45);filter:blur(14px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,236,170,.55),rgba(255,240,190,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scrim{position:absolute;left:0;top:598px;width:540px;height:362px;background:linear-gradient(to bottom,rgba(240,197,84,0) 0%,rgba(240,197,84,.93) 9%,rgba(238,192,78,.97) 100%)}
+#hexb{position:absolute;left:18px;top:634px;overflow:visible}
+.h{position:absolute;left:46px;top:620px;width:430px;font-size:39px;line-height:1.05;white-space:nowrap;color:var(--ink);letter-spacing:-.3px}
+.h .b{color:var(--gr)}
+.ln{overflow:hidden;display:block;padding-bottom:5px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:47px;top:718px;width:425px;color:var(--note);font-family:var(--ui);font-size:14.5px;line-height:1.45}
+.nt b{font-weight:600;color:var(--ink)}
+#endbg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 40%,#F8DC86,#F0C658 55%,#DDA233);opacity:0}
+#ecomb{position:absolute;left:0;top:0;opacity:0;overflow:visible}
+#lgo{position:absolute;left:195px;top:172px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+#endrule{position:absolute;left:170px;width:200px;top:352px;height:2px;background:linear-gradient(90deg,rgba(46,18,16,0),#2E1210,rgba(46,18,16,0));opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:#5E1A1C;color:#F9E7B0;font-family:var(--ui);font-weight:600;font-size:22px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF4D0;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rig">
+  <div id="field"></div>
+  <svg id="comb" width="540" height="960" viewBox="0 0 540 960"><defs>
+   <radialGradient id="gF" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#F3A93A"/><stop offset="1" stop-color="#B96A12"/></radialGradient>
+   <radialGradient id="gC" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF4CC"/><stop offset=".6" stop-color="#F7E2A0"/><stop offset="1" stop-color="#E3BF6A"/></radialGradient>
+  </defs><g id="cg"></g></svg>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="scrim"></div>
+ <svg id="hexb" width="20" height="22" viewBox="-10 -11 20 22"><polygon id="hb" points="" fill="#5E1A1C"/></svg>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">The Sealed Nectar,</span></span><span class="ln"><span data-r="-1" class="b">in English hardcover.</span></span></div>
+  <div class="nt" data-n="-1">By <b>Shaykh Safiur-Rahman al-Mubarakpuri</b>.<br>Darussalam. One volume.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.6">"First Prize</span></span><span class="ln"><span data-r="2.68" class="b">Winner Book."</span></span></div>
+  <div class="nt" data-n="2.85">As printed at the top of the front cover.</div>
+ </div>
+ <div class="sc" data-o="9.6">
+  <div class="h"><span class="ln"><span data-r="7.7">Gold on green,</span></span><span class="ln"><span data-r="7.78" class="b">a maroon title panel.</span></span></div>
+  <div class="nt" data-n="7.95">Gold borders frame the whole front cover.</div>
+ </div>
+ <div class="sc" data-o="11.2">
+  <div class="h"><span class="ln"><span data-r="9.75">Ar-Raheequl Makhtum,</span></span><span class="ln"><span data-r="9.83" class="b">under the title.</span></span></div>
+  <div class="nt" data-n="10.0">The Arabic title sits in gold above it.</div>
+ </div>
+ <div class="sc" data-o="12.8">
+  <div class="h"><span class="ln"><span data-r="11.35">Safiur-Rahman</span></span><span class="ln"><span data-r="11.43" class="b">Al-Mubarakpuri.</span></span></div>
+  <div class="nt" data-n="11.6">"Islamic University, Al-Madinah<br>Al-Munawwarah," as printed below the name.</div>
+ </div>
+ <div class="sc" data-o="14.1">
+  <div class="h"><span class="ln"><span data-r="12.95">Gold title,</span></span><span class="ln"><span data-r="13.03" class="b">maroon spine.</span></span></div>
+  <div class="nt" data-n="13.2">With the Darussalam mark at the foot.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="14.25">Shipped worldwide</span></span><span class="ln"><span data-r="14.33" class="b">from New Jersey.</span></span></div>
+  <div class="nt" data-n="14.5">Order at daralathari.com.</div>
+ </div>
+
+ <div id="endbg"></div>
+ <svg id="ecomb" width="540" height="960" viewBox="0 0 540 960"><g id="eg"></g></svg>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div id="endrule"></div>
+ <div class="ctr" id="e0" style="top:372px;font-size:31px;color:#1D4A3B">The Sealed Nectar</div>
+ <div class="ctr" id="e1" style="top:418px;font-size:52px;color:#2E1210">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:490px;font-family:var(--ui);font-size:17px;color:#5A3412">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:544px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:628px;font-family:var(--ui);font-weight:600;font-size:15px;color:#5A3412">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18, D2R=Math.PI/180, NS='http://www.w3.org/2000/svg', S3=Math.sqrt(3);
+var CX=270, CY=360, BS=1.65, BW=205*BS, BH=300*BS;
+var bk=makeBook($('cam'),'sn');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+setLight([-.3,-.45,.84],.55,.62);
+
+// ---- the honeycomb (pointy-top hexagons, axial coordinates, centred behind the book)
+var R=34;
+function hexPts(r){var p=[];for(var i=0;i<6;i++){var a=(60*i-90)*D2R;p.push((r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function poly(g,pts,attrs){var e=document.createElementNS(NS,'polygon');e.setAttribute('points',pts);for(var k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e}
+var CELLS=[], cg=$('cg');
+cg.setAttribute('transform','translate('+CX+','+CY+')');
+var PW=hexPts(R-1.5), PF=hexPts(R-5), PC=hexPts(R-6.5);
+for(var q=-16;q<=16;q++)for(var r=-22;r<=22;r++){
+  var x=R*S3*(q+r/2), y=R*1.5*r;
+  if(Math.abs(x)>640||Math.abs(y)>900)continue;
+  var d=(Math.abs(q)+Math.abs(r)+Math.abs(q+r))/2, ang=Math.atan2(y,x);
+  var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')');cg.appendChild(g);
+  var hs=((q*73856093)^(r*19349663))>>>0, j=(hs%1000)/1000;
+  var c={g:g,x:x,y:y,d:d,dist:Math.hypot(x,y),ang:ang,j:j,
+    f:poly(g,PF,{fill:'url(#gF)',opacity:0}),
+    c:poly(g,PC,{fill:'url(#gC)',opacity:0,stroke:'#D9A94E','stroke-width':1}),
+    w:poly(g,PW,{fill:'none',stroke:'#9A5B12','stroke-width':4,'stroke-linejoin':'round',opacity:.16})};
+  CELLS.push(c);
+}
+// end card comb (smaller, a soft band at the foot and crown)
+var EC=[], eg=$('eg'), R2=26, PE=hexPts(R2-1.5), PEC=hexPts(R2-5.5);
+for(var q2=-14;q2<=14;q2++)for(var r2=-24;r2<=24;r2++){
+  var x2=270+R2*S3*(q2+r2/2), y2=480+R2*1.5*r2;
+  if(x2<-30||x2>570||y2<-30||y2>990)continue;
+  if(y2>130&&y2<700)continue;
+  var g2=document.createElementNS(NS,'g');g2.setAttribute('transform','translate('+x2.toFixed(1)+','+y2.toFixed(1)+')');eg.appendChild(g2);
+  EC.push({g:g2,x:x2,y:y2,w:poly(g2,PE,{fill:'none',stroke:'#9A5B12','stroke-width':3,opacity:0}),c:poly(g2,PEC,{fill:'url(#gC)',opacity:0})});
+}
+$('hb').setAttribute('points',hexPts(9));
+
+// timings
+var BLD=4.6, FIL=5.2, CAP=5.85, SP0=6.75, LK=7.6, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+function cv(fx,fy){return [CX-BW/2+fx*BW, CY-BH/2+fy*BH]}
+var PA=cv(.5,.2), PT=cv(.5,.52), PU=cv(.5,.73);
+// [t, focus x, focus y, zoom, screen y of focus]
+var CK=[[0,CX,CY,1.0,358],[2.45,CX,CY,1.05,358],[2.95,PA[0],PA[1],1.95,330],[4.3,PA[0],PA[1],2.02,330],
+ [5.05,CX,CY,.64,395],[7.5,CX,CY,.69,395],[8.05,CX,CY,.9,385],[9.5,CX,CY,.94,385],
+ [10.0,PT[0],PT[1],1.75,330],[11.05,PT[0],PT[1],1.8,330],[11.55,PU[0],PU[1],2.05,320],[12.6,PU[0],PU[1],2.1,320],
+ [13.1,CX,CY,1.3,370],[14.0,CX,CY,1.33,370],[14.5,CX,CY,1.0,358],[15.3,CX,CY,1.03,358]];
+var RY=[[0,-28],[1.9,-5],[4.4,-2],[4.9,0],[12.6,0],[13.1,86],[13.95,82],[14.45,180],[14.7,178],[15.3,334]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function ryAt(t){var r=ryKey(t);if(t>SP0)r+=360*ob(cl((t-SP0)/(LK-SP0)));return r}
+function pr(a,b,t){return cl((t-a)/(b-a))}
+window.__seek=function(t){
+  var c=keyed(CK,t),lk=t-LK,sh=0;
+  if(lk>0&&lk<.4)sh=Math.sin(lk*46)*4.5*(1-lk/.4);
+  var pz=lk>0&&lk<.4?.03*Math.sin(cl(lk/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // ---- the comb builds ring by ring, fills with amber, then every cell is capped in a sweep
+  var rip=lk>0?Math.exp(-lk*4)*Math.sin(lk*18):0, fade=1-sm(pr(E,E+.5,t)), settle=lerp(1,.55,sm(pr(LK+.4,LK+1.4,t)));
+  for(var i=0;i<CELLS.length;i++){var o=CELLS[i];
+    var tb=BLD+o.d*.075+o.j*.06, b=cl((t-tb)/.32), bs=t<tb?1:lerp(.55,1,ob(b));
+    var wv=rip*Math.exp(-o.dist/260)*.06;
+    o.g.setAttribute('transform','translate('+o.x.toFixed(1)+','+o.y.toFixed(1)+') scale('+(bs*(1+wv)).toFixed(3)+')');
+    o.w.setAttribute('opacity',((.16+.74*sm(b))*(t>LK?settle:1)*fade).toFixed(3));
+    var tf=FIL+o.dist/620*.9+o.j*.08, fq=sm((t-tf)/.35);
+    o.f.setAttribute('opacity',(fq*.92*(t>LK?lerp(1,.75,settle<1?1-settle:0):1)*fade).toFixed(3));
+    // caps sweep round the book like a clock hand, inner cells first
+    var a01=((o.ang+Math.PI/2)/(2*Math.PI)+1)%1, tc=CAP+a01*.75+o.dist/900*.25, cq=oc((t-tc)/.22);
+    o.c.setAttribute('opacity',(cq*(t>LK?lerp(1,.62,sm(pr(LK+.4,LK+1.4,t))):1)*fade).toFixed(3));
+    o.c.setAttribute('transform','scale('+lerp(1.25,1,cq).toFixed(3)+')');
+  }
+  // ---- the book
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var lift=t>SP0&&t<LK?Math.sin(pr(SP0,LK,t)*Math.PI)*-40:0, dip=lk>0&&lk<.3?Math.sin(lk/.3*Math.PI)*7:0;
+  var calm=1-sm(pr(4.4,4.8,t))*(1-sm(pr(7.75,8.1,t)));var fy=Math.sin(t*1.4)*3*calm, rx=3*Math.sin(t*1.1+.6)*calm;
+  var in0=t<.7?(1-oc(t/.7))*20:0, out=io(pr(E,E+.55,t))*-900;
+  pose(bk,{x:0,y:fy+lift+dip+in0+out,ry:ry,rx:rx,s:BS*(1+(t<.7?(1-oc(t/.7))*.05:0)),g:1.12,blur:Math.min(3,rv/320),hide:t>E+.7});
+  var sd=$('shadow');sd.style.left=(CX-170)+'px';sd.style.top=(CY+BH/2-14)+'px';
+  sd.style.transform='scaleX('+((1-.55*Math.abs(Math.sin(ry*D2R)))*(1+lift/200)).toFixed(3)+')';sd.style.opacity=t>E?1-cl((t-E)/.3):1;
+  var gq=cl(lk/.8);$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // ---- text
+  SC.forEach(function(s){var o2=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-o2*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-o2);n.e.style.transform='translateX('+((1-q)*-14)+'px)'});
+    var v=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=v?'block':'none';});
+  // the hexagon bullet turns a sixth with each new scene
+  var starts=[2.6,7.7,9.75,11.35,12.95,14.25],rot=0;starts.forEach(function(s0){rot+=60*ob(cl((t-s0)/.45))});
+  var hbv=(1-sm(pr(E,E+.3,t)))*(1-win(t,4.5,7.65,.2,.2));
+  $('hexb').style.transform='rotate('+rot.toFixed(1)+'deg)';$('hexb').style.opacity=hbv;
+  $('scrim').style.opacity=(1-sm(pr(E+.2,E+.7,t)))*(1-.55*win(t,4.6,7.6,.3,.3));
+  var fl=0;if(lk>0&&lk<.35)fl=.4*(1-lk/.35);$('flash').style.opacity=fl;
+  // ---- end card: honey field, a band of comb at foot and crown capped in a wave
+  var ew=t-E;
+  $('endbg').style.opacity=sm(pr(E+.45,E+.85,t));
+  $('ecomb').style.opacity=sm(pr(E+.45,E+.85,t));
+  for(var k=0;k<EC.length;k++){var e=EC[k],dy=Math.min(Math.abs(e.y-130),Math.abs(e.y-700));
+    var wq=oc(pr(E+.55+dy/600,E+.95+dy/600,t)), cq2=oc(pr(E+1.1+(e.x/540)*.9,E+1.35+(e.x/540)*.9,t));
+    e.w.setAttribute('opacity',(wq*.55).toFixed(3));e.c.setAttribute('opacity',(cq2*.85).toFixed(3));}
+  var lg=oc((ew-1.0)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  var rq=oc((ew-1.15)/.6);$('endrule').style.opacity=ew>0?rq:0;$('endrule').style.transform='scaleX('+rq+')';
+  [['e0',1.15],['e1',1.3],['e2',1.5],['e3',1.7],['e4',1.95]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>2.4?((ew-2.4)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
