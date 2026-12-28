@@ -1,0 +1,196 @@
+<!--FONTS Antonio:antonio:latin:600,700:normal;Sometype Mono:sometype-mono:latin:400,500:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Contours</title>
+<style>
+/*FONTS*/
+:root{--ink:#0F2331;--ox:#6B2026;--gold:#D2A64A;--bone:#F2EFE6;--paper:#EEF0EA;--note:#2C4250;--hd:'Antonio',sans-serif;--ui:'Sometype Mono',monospace}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:#8B9EA6}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#field{position:absolute;left:-1200px;top:-1200px;width:2940px;height:3360px;background:radial-gradient(24% 22% at 50% 52%,#BCCACF,#A4B6BC 40%,#8C9FA7 72%,#6E828C)}
+#map{position:absolute;left:0;top:0;overflow:visible}
+.st3d{position:absolute;inset:0;perspective:1700px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:560px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#shadow{position:absolute;width:330px;height:38px;border-radius:50%;background:rgba(15,35,49,.5);filter:blur(14px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,200,0),rgba(255,236,180,.5),rgba(255,240,200,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+/* survey cartouche (all text lives here, centred, inside the safe zone) */
+#cart{position:absolute;left:66px;top:102px;width:408px;height:196px;background:rgba(238,240,234,.97);box-shadow:0 18px 40px -22px rgba(15,35,49,.6)}
+#cartf{position:absolute;left:66px;top:102px;overflow:visible}
+.h{position:absolute;left:66px;top:120px;width:408px;text-align:center;font-size:36px;font-weight:700;line-height:1.08;white-space:nowrap;color:var(--ink);letter-spacing:.2px}
+.h .b{color:var(--ox);font-weight:600}
+.ln{overflow:hidden;display:block;padding-bottom:3px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:66px;top:222px;width:408px;text-align:center;color:var(--note);font-family:var(--ui);font-size:13px;line-height:1.5}
+.nt b{font-weight:500;color:var(--ink)}
+#endbg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 34%,#E9EDEA,#D3DCDC 55%,#AFC0C5);opacity:0}
+#emap{position:absolute;left:0;top:0;opacity:0;overflow:visible}
+#lgo{position:absolute;left:195px;top:150px;width:150px;height:150px;mix-blend-mode:multiply;opacity:0}
+#endrule{position:absolute;left:180px;width:180px;top:330px;height:2px;background:linear-gradient(90deg,rgba(210,166,74,0),#B8892E,rgba(210,166,74,0));opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:#0F2331;color:#F2EFE6;font-family:var(--ui);font-weight:500;font-size:20px;padding:13px 32px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF8E6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="rig">
+  <div id="field"></div>
+  <svg id="map" width="540" height="960" viewBox="0 0 540 960"><g id="mg"></g></svg>
+  <div id="shadow"></div>
+  <div class="st3d"><div class="cam" id="cam"></div></div>
+ </div>
+ <div id="cart"></div>
+ <svg id="cartf" width="408" height="196" viewBox="0 0 408 196">
+  <rect x="5.5" y="5.5" width="397" height="185" fill="none" stroke="#0F2331" stroke-width="1"/>
+  <rect id="cin" x="10.5" y="10.5" width="387" height="175" fill="none" stroke="#B8892E" stroke-width="1.6" pathLength="100" stroke-dasharray="100 100"/>
+ </svg>
+
+ <div class="sc" data-o="2.45">
+  <div class="h"><span class="ln"><span data-r="-1">The Three Principles,</span></span><span class="ln"><span data-r="-1" class="b">explained by al-'Uthaimin.</span></span></div>
+  <div class="nt" data-n="-1"><b>Commentary on the Three Fundamental<br>Principles of Islam.</b> Text by Muhammad<br>bin 'Abdul-Wahhab. Darussalam, hardcover.</div>
+ </div>
+ <div class="sc" data-o="4.45">
+  <div class="h"><span class="ln"><span data-r="2.6">The Arabic title,</span></span><span class="ln"><span data-r="2.68" class="b">gold at the head.</span></span></div>
+  <div class="nt" data-n="2.85">Sharh Thalathat al-Usul, printed<br>in Arabic above the English title.</div>
+ </div>
+ <div class="sc" data-o="9.6">
+  <div class="h"><span class="ln"><span data-r="7.7">Gold and maroon,</span></span><span class="ln"><span data-r="7.78" class="b">on deep green.</span></span></div>
+  <div class="nt" data-n="7.95">A tooled border frames<br>the whole front board.</div>
+ </div>
+ <div class="sc" data-o="11.2">
+  <div class="h"><span class="ln"><span data-r="9.75">The text of Muhammad</span></span><span class="ln"><span data-r="9.83" class="b">bin 'Abdul-Wahhab.</span></span></div>
+  <div class="nt" data-n="10.0">"Muhammad bin 'Abdul-Wahhâb,"<br>as printed under the title.</div>
+ </div>
+ <div class="sc" data-o="12.8">
+  <div class="h"><span class="ln"><span data-r="11.35">Commentary by</span></span><span class="ln"><span data-r="11.43" class="b">al-'Uthaimin.</span></span></div>
+  <div class="nt" data-n="11.6">"The Virtuous Shaikh Al-'Allâmah<br>Muhammad bin Sâlih Al-'Uthaimîn."</div>
+ </div>
+ <div class="sc" data-o="14.1">
+  <div class="h"><span class="ln"><span data-r="12.95">A gold-lettered spine,</span></span><span class="ln"><span data-r="13.03" class="b">banded in maroon.</span></span></div>
+  <div class="nt" data-n="13.2">The Darussalam mark sits at the foot.</div>
+ </div>
+ <div class="sc" data-o="15.3">
+  <div class="h"><span class="ln"><span data-r="14.25">One volume, shipped</span></span><span class="ln"><span data-r="14.33" class="b">from New Jersey.</span></span></div>
+  <div class="nt" data-n="14.5">English hardcover. Order at<br>daralathari.com.</div>
+ </div>
+
+ <div id="endbg"></div>
+ <svg id="emap" width="540" height="960" viewBox="0 0 540 960"><g id="eg"></g></svg>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div id="endrule"></div>
+ <div class="ctr" id="e0" style="top:352px;font-size:27px;font-weight:600;color:#6B2026">Commentary on the Three Principles</div>
+ <div class="ctr" id="e1" style="top:396px;font-size:58px;font-weight:700;color:#0F2331">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:482px;font-family:var(--ui);font-size:15px;color:#2C4250">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:530px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:612px;font-family:var(--ui);font-weight:500;font-size:14px;color:#2C4250">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18, D2R=Math.PI/180, NS='http://www.w3.org/2000/svg';
+var CX=270, CY=560, BS=1.6, BW=197*BS, BH=300*BS;
+var bk=makeBook($('cam'),'tp');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+setLight([-.3,-.45,.84],.55,.62);
+
+// ---- the survey map: closed contour lines around a summit behind the book (a seeded, smooth radial field)
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function ring(cx,cy,r,k,sx,sy){var d='';for(var i=0;i<=180;i++){var a=i*2*D2R;
+  var f=1+.11*Math.sin(2*a+.7+k*.05)+.07*Math.sin(3*a+2.1-k*.09)+.045*Math.sin(5*a+.4+k*.13)+.02*Math.sin(7*a+1.3);
+  var x=cx+Math.cos(a)*r*f*sx, y=cy+Math.sin(a)*r*f*sy;d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}return d+'Z'}
+var N=24, RINGS=[], mg=$('mg');
+// lowest (outer) first so higher terraces stack on top
+for(var k=N-1;k>=0;k--){
+  var r=46+k*33, cx=CX+Math.sin(k*.35)*k*2.2, cy=CY-40+Math.cos(k*.28)*k*1.6;
+  var d=ring(cx,cy,r,k,1,1.22), idx=k%5===0;
+  var lev=(N-1-k)/(N-1); // 0 at the foot, 1 at the summit
+  var tint='rgb('+[Math.round(lerp(143,236,lev)),Math.round(lerp(162,226,lev)),Math.round(lerp(170,198,lev))].join(',')+')';
+  var g=mk('g',{},mg);
+  var side=mk('path',{d:d,fill:'#4E6470',opacity:0},g);
+  var tpf=mk('path',{d:d,fill:tint,opacity:0},g);
+  var ln=mk('path',{d:d,fill:'none',stroke:'#F2EFE6','stroke-width':idx?1.6:1,opacity:.34},g);
+  var gd=idx?mk('path',{d:d,fill:'none',stroke:'#D2A64A','stroke-width':2.6,'stroke-linecap':'round',pathLength:100,'stroke-dasharray':'100 100','stroke-dashoffset':100},g):null;
+  RINGS.push({k:k,lev:lev,g:g,side:side,top:tpf,ln:ln,gd:gd});
+}
+// faint survey crosses on the plain
+for(var i=0;i<26;i++){var hx=((i*73856093)>>>0)%1000/1000, hy=((i*19349663+7)>>>0)%1000/1000;
+  var x=-420+hx*1380, y=-320+hy*1760; if(Math.hypot(x-CX,(y-CY)/1.2)<300)continue;
+  mk('path',{d:'M'+(x-7)+','+y+'H'+(x+7)+'M'+x+','+(y-7)+'V'+(y+7),stroke:'#0F2331','stroke-width':1.2,opacity:.28},mg);}
+// end card: a small map round the logo
+var ER=[], eg=$('eg');
+for(var k2=0;k2<13;k2++){var d2=ring(270+Math.sin(k2*.5)*k2*1.5,226+Math.cos(k2*.4)*k2,40+k2*30,k2+3,1.05,1.0);
+  ER.push(mk('path',{d:d2,fill:'none',stroke:k2%4===0?'#B8892E':'#6E828C','stroke-width':k2%4===0?1.6:1,pathLength:100,'stroke-dasharray':'100 100','stroke-dashoffset':100},eg));}
+
+// timings
+var RISE=4.55, TRACE=5.55, SP0=6.6, LK=7.6, E=15.3;
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+function cv(fx,fy){return [CX-BW/2+fx*BW, CY-BH/2+fy*BH]}
+var PA=cv(.5,.17), PB=cv(.5,.615), PU=cv(.5,.73);
+// [t, focus x, focus y, zoom, screen y of focus]
+var CK=[[0,CX,CY,1.0,560],[2.45,CX,CY,1.06,556],[2.95,PA[0],PA[1],2.15,470],[4.3,PA[0],PA[1],2.22,470],
+ [5.05,CX,CY-60,.6,600],[7.5,CX,CY-60,.64,600],[8.05,CX,CY,.92,575],[9.5,CX,CY,.96,575],
+ [10.0,PB[0],PB[1],2.0,470],[11.05,PB[0],PB[1],2.06,470],[11.55,PU[0],PU[1],2.05,470],[12.6,PU[0],PU[1],2.1,470],
+ [13.1,CX,CY,1.25,575],[14.0,CX,CY,1.28,575],[14.5,CX,CY,1.0,565],[15.3,CX,CY,1.03,565]];
+var RY=[[0,-30],[1.8,-5],[4.4,-2],[4.9,0],[12.6,0],[13.1,86],[13.95,82],[14.4,180],[14.75,178],[15.3,334]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function ryAt(t){var r=ryKey(t);if(t>SP0)r+=360*ob(cl((t-SP0)/(LK-SP0)));return r}
+function pr(a,b,t){return cl((t-a)/(b-a))}
+window.__seek=function(t){
+  var c=keyed(CK,t),lk=t-LK,sh=0;
+  if(lk>0&&lk<.4)sh=Math.sin(lk*46)*4.5*(1-lk/.4);
+  var pz=lk>0&&lk<.4?.03*Math.sin(cl(lk/.4)*Math.PI):0,z=c[2]*(1+pz);
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(c[3]+sh*.4)+'px) scale('+z+') translate('+(-c[0])+'px,'+(-c[1])+'px)';
+  // ---- the relief: terraces rise ring by ring from the foot to the summit, a gold index line traces round, then it settles
+  var rip=lk>0?Math.exp(-lk*4)*Math.sin(lk*18):0, fade=1-sm(pr(E,E+.5,t)), settle=lerp(1,.42,sm(pr(LK+.5,LK+1.6,t)));
+  var drift=Math.sin(t*.45)*.015;
+  for(var i=0;i<RINGS.length;i++){var o=RINGS[i];
+    var tr=RISE+(1-o.lev)*0+o.lev*1.0, q=t<tr?0:ob(cl((t-tr)/.42));
+    var h=q*o.lev*190*settle+rip*o.lev*14;
+    var th=q*(5+o.lev*4)*settle;
+    o.side.setAttribute('transform','translate(0,'+(-h+th).toFixed(1)+')');
+    o.top.setAttribute('transform','translate(0,'+(-h).toFixed(1)+')');
+    o.ln.setAttribute('transform','translate(0,'+(-h).toFixed(1)+') rotate('+(drift*(o.k-12)*4).toFixed(2)+' '+CX+' '+CY+')');
+    var fo=sm(cl((t-tr)/.3));
+    o.side.setAttribute('opacity',(fo*.9*fade).toFixed(3));o.top.setAttribute('opacity',(fo*.96*fade).toFixed(3));
+    o.ln.setAttribute('opacity',(lerp(.34,.75,fo)*fade).toFixed(3));
+    if(o.gd){o.gd.setAttribute('transform','translate(0,'+(-h).toFixed(1)+')');
+      var gq=io(pr(TRACE+o.lev*.35,TRACE+o.lev*.35+.8,t));o.gd.setAttribute('stroke-dashoffset',(100-100*gq).toFixed(2));o.gd.setAttribute('opacity',fade.toFixed(3));}
+  }
+  // ---- the book
+  var ry=ryAt(t),rv=Math.abs(ryAt(t+.02)-ryAt(t-.02))/.04;
+  var lift=t>SP0&&t<LK?Math.sin(pr(SP0,LK,t)*Math.PI)*-46:0, dip=lk>0&&lk<.3?Math.sin(lk/.3*Math.PI)*7:0;
+  var calm=1-sm(pr(4.4,4.8,t))*(1-sm(pr(7.75,8.1,t)));var fy=Math.sin(t*1.3)*3*calm, rx=2.5*Math.sin(t*1.1+.6)*calm;
+  var in0=t<.7?(1-oc(t/.7))*24:0, out=io(pr(E,E+.55,t))*-1000;
+  pose(bk,{x:0,y:fy+lift+dip+in0+out,ry:ry,rx:rx,s:BS*(1+(t<.7?(1-oc(t/.7))*.06:0)),g:1.1,blur:Math.min(3,rv/320),hide:t>E+.7});
+  var sd=$('shadow');sd.style.left=(CX-165)+'px';sd.style.top=(CY+BH/2-14)+'px';
+  sd.style.transform='scaleX('+((1-.55*Math.abs(Math.sin(ry*D2R)))*(1+lift/200)).toFixed(3)+')';sd.style.opacity=t>E?1-cl((t-E)/.3):1;
+  var gq2=cl(lk/.8);$('glint').style.opacity=gq2>0&&gq2<1?Math.sin(gq2*Math.PI):0;$('glint').style.left=(-60+170*gq2)+'%';
+  // ---- text
+  SC.forEach(function(s){var o2=sm((t-s.o)/.3);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*110-o2*110)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-o2);n.e.style.transform='translateY('+((1-q)*8)+'px)'});
+    var v=s.r[0].t<0?t<s.o+.35:(t>s.r[0].t-.05&&t<s.o+.35);s.el.style.display=v?'block':'none';});
+  // the gold inner frame of the cartouche redraws with each new scene
+  var starts=[2.6,7.7,9.75,11.35,12.95,14.25],last=-1;starts.forEach(function(s0){if(t>=s0-.05)last=s0});
+  var fq=last<0?1:io(cl((t-last)/.7));$('cin').setAttribute('stroke-dashoffset',(100-100*fq).toFixed(2));
+  var cv2=(1-sm(pr(E,E+.3,t)))*(1-win(t,4.45,7.62,.3,.3));$('cart').style.opacity=cv2;$('cartf').style.opacity=cv2;
+  var fl=0;if(lk>0&&lk<.35)fl=.38*(1-lk/.35);$('flash').style.opacity=fl;
+  // ---- end card: pale map, contours draw round the logo
+  var ew=t-E;
+  $('endbg').style.opacity=sm(pr(E+.45,E+.85,t));
+  $('emap').style.opacity=sm(pr(E+.45,E+.85,t))*.85;
+  for(var k=0;k<ER.length;k++){var eq=io(pr(E+.55+k*.07,E+1.35+k*.07,t));ER[k].setAttribute('stroke-dashoffset',(100-100*eq).toFixed(2));}
+  var lg=oc((ew-1.0)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  var rq=oc((ew-1.15)/.6);$('endrule').style.opacity=ew>0?rq:0;$('endrule').style.transform='scaleX('+rq+')';
+  [['e0',1.15],['e1',1.3],['e2',1.5],['e3',1.7],['e4',1.95]].forEach(function(a){var q=oc((ew-a[1])/.6),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)';e.style.filter='blur('+((1-q)*4)+'px)'});
+  var pp=ew>2.4?((ew-2.4)%1.4)/1.4:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
