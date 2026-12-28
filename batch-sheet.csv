@@ -242,8 +242,8 @@ reel_id,date_et,time_et,account,type,hook,body,cta,template,book,file,status,met
 1227-03,2026-12-27,15:00,main,TRIAL_REEL,O2,v3 body,v3 end card,v3,ft,batch-2026-12-27/1227-03_O2_ft.mp4,published (auto-share off),488148808,,rijal-02
 1227-04,2026-12-27,18:00,main,TRIAL_REEL,O2,v3 body,v3 end card,v3,sb,batch-2026-12-27/1227-04_O2_sb.mp4,published (auto-share off),488148831,,nooniyyah-12
 1227-05,2026-12-27,21:00,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,pi,batch-2026-12-27/1227-05_O4_pi.mp4,published (auto-share off),488148860,,laamiyyah-02
-1228-01,2026-12-28,09:00,main,TRIAL_REEL,O2,v3 body,v3 end card,v3,sb9,batch-2026-12-28/1228-01_O2_sb9.mp4,awaiting yes,,,nooniyyah-13
-1228-02,2026-12-28,12:00,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,mt,batch-2026-12-28/1228-02_O3_mt.mp4,awaiting yes,,,rijal-03
-1228-03,2026-12-28,15:00,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,sn,batch-2026-12-28/1228-03_O3_sn.mp4,awaiting yes,,,nooniyyah-14
-1228-04,2026-12-28,18:00,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,tp,batch-2026-12-28/1228-04_O4_tp.mp4,awaiting yes,,,haiyyah-03
-1228-05,2026-12-28,21:00,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,sth,batch-2026-12-28/1228-05_O6_sth.mp4,awaiting yes,,,nooniyyah-01
+1228-01,2026-12-28,09:00,main,TRIAL_REEL,O2,v3 body,v3 end card,v3,sb9,batch-2026-12-28/1228-01_O2_sb9.mp4,scheduled (auto-share off),489872440,,nooniyyah-13
+1228-02,2026-12-28,12:00,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,mt,batch-2026-12-28/1228-02_O3_mt.mp4,scheduled (auto-share off),489872473,,rijal-03
+1228-03,2026-12-28,15:00,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,sn,batch-2026-12-28/1228-03_O3_sn.mp4,scheduled (auto-share off),489872507,,nooniyyah-14
+1228-04,2026-12-28,18:00,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,tp,batch-2026-12-28/1228-04_O4_tp.mp4,scheduled (auto-share off),489872545,,haiyyah-03
+1228-05,2026-12-28,21:00,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,sth,batch-2026-12-28/1228-05_O6_sth.mp4,scheduled (auto-share off),489872576,,nooniyyah-01
