@@ -1,0 +1,124 @@
+<!--FONTS Philosopher:philosopher:latin:700:normal;Karla:karla:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>In Step</title>
+<style>
+/*FONTS*/
+:root{--ink:#12352B;--mar:#6A1822;--note:#5C2F2B;--hd:'Philosopher',serif;--ui:'Karla',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:#DFA99C}
+#field{position:absolute;inset:0;background:radial-gradient(75% 48% at 50% 58%,#F2CFC3,#E4B0A2 55%,#C98474 100%)}
+#floor{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(to bottom,rgba(150,74,62,0),rgba(150,74,62,.35))}
+#st{position:absolute;inset:0;perspective:1500px}
+#cam{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.vol,.sw{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%;overflow:hidden}
+.f i{position:absolute;inset:0;background:#160505;opacity:0}
+.cord{position:absolute;background:linear-gradient(to right,#4A0F18,#94404A 45%,#4A0F18)}
+.sh{position:absolute;background:radial-gradient(closest-side,rgba(96,32,26,.5),rgba(96,32,26,.22) 55%,rgba(96,32,26,0))}
+#gl{position:absolute;top:0;bottom:0;width:150px;background:linear-gradient(100deg,rgba(255,232,190,0),rgba(255,232,190,.6),rgba(255,232,190,0));mix-blend-mode:screen;opacity:0}
+#rowclip{position:absolute;overflow:hidden;opacity:1}
+/* the header: a pale panel whose foot is the beam the volumes hang from; every headline stands on it */
+#head{position:absolute;left:0;top:-700px;width:540px;height:1000px;background:linear-gradient(to bottom,#F6E0D7 0,#F6E0D7 70%,#F1D3C8 100%);box-shadow:0 14px 26px rgba(96,32,26,.28)}
+#beam{position:absolute;left:0;bottom:0;width:540px;height:20px;background:linear-gradient(to bottom,#8A2A35,#6A1822 40%,#4A0F18)}
+#beam:before,#beam:after{content:'';position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(to right,#B98740,#F0CF8C 30%,#C9964A 60%,#F0CF8C 85%,#B98740)}
+#beam:before{top:4px}#beam:after{bottom:5px}
+.sc{position:absolute;left:0;top:96px;width:540px;height:184px;overflow:hidden}
+.w{position:absolute;left:44px;right:60px;bottom:0;padding-bottom:16px}
+.h{font-size:51px;line-height:1.0;color:var(--ink);letter-spacing:-.6px;white-space:nowrap;font-weight:700}
+.n{font-family:var(--ui);font-size:16.5px;line-height:1.35;color:var(--note);margin-top:11px;white-space:nowrap}
+.n b{font-weight:600;color:var(--mar)}
+#lgo{position:absolute;left:200px;top:104px;width:140px;height:140px;mix-blend-mode:multiply;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:#12352B;color:#F8E6DC;font-family:var(--ui);font-weight:600;font-size:22px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF0DC;opacity:0}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div id="field"></div><div id="floor"></div>
+ <div id="st"><div id="cam"></div></div>
+ <div id="head"><div id="beam"></div></div>
+ <div class="sc" data-a="-1" data-o="2.5"><div class="w"><div class="h">Sahih al-Bukhari,<br>in nine volumes.</div>
+  <div class="n">Compiled by <b>Imam Muhammad ibn Isma'il al-Bukhari</b>.<br>Darussalam, hardcover.</div></div></div>
+ <div class="sc" data-a="2.72" data-o="4.55"><div class="w"><div class="h">Arabic and English<br>in one set.</div>
+  <div class="n">Translated by <b>Dr. Muhammad Muhsin Khan</b>.</div></div></div>
+ <div class="sc" data-a="4.85" data-o="6.85"><div class="w"><div class="h">Behind volume nine,<br>eight more.</div></div></div>
+ <div class="sc" data-a="7.15" data-o="8.95"><div class="w"><div class="h">Volumes one to nine,<br>in hardcover.</div></div></div>
+ <div class="sc" data-a="9.3" data-o="11.4"><div class="w"><div class="h">In step, one title<br>across nine spines.</div>
+  <div class="n">Each spine carries its own hadith range, 1 to 7563.</div></div></div>
+ <div class="sc" data-a="11.75" data-o="13.95"><div class="w"><div class="h">At the other end,<br>the Arabic cover.</div>
+  <div class="n">Volume one, ahadith 1 to 875.</div></div></div>
+ <div class="sc" data-a="14.2" data-o="15.25"><div class="w"><div class="h">Shipped worldwide<br>from New Jersey.</div></div></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:262px;font-size:29px;color:#6A1822;font-weight:700">Sahih al-Bukhari, nine volumes</div>
+ <div class="ctr" id="e1" style="top:305px;font-size:56px;font-weight:700;letter-spacing:-.8px;color:#12352B">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:380px;font-family:var(--ui);font-size:18px;color:#5C2F2B">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:424px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:494px;font-family:var(--ui);font-weight:600;font-size:16px;color:#5C2F2B">Link in bio</div>
+ <div id="flash"></div><div id="grain"></div>
+</div>
+<script>/*LIB*/
+var T=18,D2R=Math.PI/180,Q=3; // Q: faces laid out 3x for sharp push-ins
+var WS=[48.6,47.6,53.4,50.2,46.4,47.4,44.2,45.3,46.4],GAP=1.4,H=417,D=278,PL=330;
+var tot=WS.reduce(function(a,b){return a+b},0)+GAP*8,cam=$('cam'),V=[],x=-tot/2;
+function face(p,w,h,tf,bg){var e=el('f','left:'+(-w*Q/2)+'px;top:'+(-h*Q/2)+'px;width:'+w*Q+'px;height:'+h*Q+'px;'+bg+';transform:'+tf,p);e.o=el('','',e,null,'i');return e}
+var PAP='background:repeating-linear-gradient(to right,#efe6d6 0 3px,#d3c6b0 3px 5px)';
+WS.forEach(function(w,i){var cx=x+w/2;x+=w+GAP;
+  var v=el('vol','',cam),s=el('sw','',v),b=el('vol','transform:scale3d('+1/Q+','+1/Q+','+1/Q+')',s),o={v:v,s:s,b:b,x:cx,w:w,i:i};
+  o.fs=face(b,w,H,'translateZ('+D*Q/2+'px)','background-image:url(tex/s'+(i+1)+'.jpg)');
+  o.fr=face(b,D,H,'rotateY(90deg) translateZ('+w*Q/2+'px)','background-image:url(tex/'+(i==8?'en':'mid')+'.jpg)');
+  o.fl=face(b,D,H,'rotateY(-90deg) translateZ('+w*Q/2+'px)',i==0?'background-image:url(tex/ar.jpg)':'background:#1b4236');
+  o.ft=face(b,w,D,'rotateX(90deg) translateZ('+(H*Q/2-6)+'px)',PAP);
+  o.fb=face(b,w,D,'rotateX(-90deg) translateZ('+(H*Q/2-6)+'px)',PAP);
+  o.c=[-88,88].map(function(z){return el('cord','left:-1.6px;top:'+(-H/2-900)+'px;width:3.2px;height:900px',el('vol','',s))});
+  o.c.forEach(function(c,k){c.z=k?88:-88});
+  o.sh=el('sh','left:'+(-w*.95)+'px;top:'+(-D*.62)+'px;width:'+w*1.9+'px;height:'+D*1.24+'px',v);
+  V.push(o)});
+// foil glint across the locked row (a flat plane just in front of the spines)
+var rc=el('','left:'+(-tot/2)+'px;top:'+(-H/2)+'px;width:'+tot+'px;height:'+H+'px;transform:translateZ('+(D/2+1)+'px)',cam);rc.id='rowclip';var gl=el('','',rc);gl.id='gl';
+
+var OR=4.75, W0=5.65, LK=9.25, E=15.3;
+var N=[1.5,2,2.5,3,3.5,4,4.5,5,5.5]; // half-integer swings per wave: every volume passes plumb at the same instant
+var x9=V[8].x+WS[8]/2, x1=V[0].x-WS[0]/2;
+// t, focus xyz, zoom, yaw, pitch, screen y
+var CK=[[0,x9,0,0,1.2,-58,0,562],[2.3,x9,0,0,1.24,-86,0,562],[2.45,x9,0,0,1.24,-87,0,562],[3.05,x9,-62,-38,1.95,-90,0,560],[4.3,x9,-52,-38,2.02,-90,0,560],
+ [4.75,x9,0,0,1.18,-90,0,562],[5.95,0,0,0,.78,-46,-7,560],[7.7,0,0,0,.8,-38,-7,560],[9.25,0,0,0,.97,0,0,560],[11.2,0,0,0,1.005,0,0,560],
+ [12.3,x1,0,0,1.18,86,0,562],[12.5,x1,0,0,1.18,88,0,562],[13.0,x1,-70,-46,1.9,90,0,560],[13.85,x1,-64,-46,1.95,90,0,560],[14.55,0,0,0,.86,38,-5,565],[15.3,0,0,0,.86,30,-5,565],
+ [16.2,0,0,0,.56,-34,-4,772],[18,0,0,0,.56,-20,-4,772]];
+function pr(a,b,t){return cl((t-a)/(b-a))}
+function swing(i,t){
+  if(t>W0&&t<LK){var p=(t-W0)/(LK-W0);return 13.5*sm(p/.16)*(1-.35*sm((p-.75)/.25))*Math.sin(2*Math.PI*N[i]*p)}
+  if(t>=LK&&t<LK+.45)return -1.6*Math.sin((t-LK)*28)*Math.exp(-(t-LK)*9)*(i%2?1:-1)*.5;
+  if(t>14.1){var u=t-14.1;return 6.5*sm(u/.8)*Math.sin(2*Math.PI*(.55*u-i*.085))}
+  if(i==8&&t<4.75)return 2.2*Math.sin(t*2.7+.5)*(1-sm(pr(3.8,4.7,t)));
+  return 0}
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,w:s.firstElementChild,a:+s.dataset.a,o:+s.dataset.o}});
+window.__seek=function(t){
+  var c=t<2.3?null:keyed(CK,t);
+  if(!c){var q=oc(t/2.3);c=CK[0].slice(1).map(function(v,k){return lerp(v,CK[1][k+1],q)})}
+  var lk=t-LK,sh=lk>0&&lk<.4?Math.sin(lk*46)*4*(1-lk/.4):0,z=c[3]*(1+(lk>0&&lk<.4?.025*Math.sin(cl(lk/.4)*Math.PI):0));
+  $('st').style.perspectiveOrigin='270px '+c[6]+'px';
+  cam.style.transform='translate3d('+(270+sh)+'px,'+(c[6]+sh*.4)+'px,0) scale3d('+z+','+z+','+z+') rotateX('+c[5]+'deg) rotateY('+c[4]+'deg) translate3d('+(-c[0])+'px,'+(-c[1])+'px,'+(-c[2])+'px)';
+  // keep the nearest plane at a steady size whichever way the row is turned
+  var cy=Math.cos(c[4]*D2R),sy=Math.sin(c[4]*D2R);
+  V.forEach(function(o){var i=o.i,vis=!(t<4.72&&i<8)&&!(t>12.42&&t<13.9&&i>0);o.v.style.display=vis?'block':'none';
+    var a=swing(i,t),dz=Math.sin(a*D2R)*(PL+H/2);
+    o.v.style.transform='translate3d('+o.x+'px,0,0)';
+    o.s.style.transformOrigin='0 '+(-H/2-PL)+'px';o.s.style.transform='rotateX('+a.toFixed(3)+'deg)';
+    o.fs.o.style.opacity=(cl(.5*(1-Math.max(0,cy))+.018*Math.max(0,a))).toFixed(3);
+    o.fr.o.style.opacity=(cl((i==8?.5:.8)*(1-Math.max(0,-sy))+(i==8?0:.22))).toFixed(3);
+    o.fl.o.style.opacity=(cl(.5*(1-Math.max(0,sy)))).toFixed(3);
+    o.ft.o.style.opacity=.15;o.fb.o.style.opacity=.55;
+    o.c.forEach(function(k){k.parentNode.style.transform='translate3d(0,0,'+k.z+'px) rotateY('+(-c[4])+'deg)'});
+    o.sh.style.transform='translate3d(0,'+(H/2+52)+'px,'+(-dz*.9)+'px) rotateX(90deg)';
+  });
+  var g=pr(LK+.08,LK+1.0,t);gl.style.opacity=g>0&&g<1?Math.sin(g*Math.PI)*.9:0;gl.style.left=(-160+g*(tot+170))+'px';rc.style.display=g>0&&g<1?'block':'none';
+  $('flash').style.opacity=lk>0&&lk<.35?.32*(1-lk/.35):0;
+  // header panel: headlines rise from behind the beam and sink back into it
+  SC.forEach(function(s){var q=s.a<0?1:oc((t-s.a)/.42),o=ic((t-s.o)/.26);s.w.style.transform='translateY('+((1-q)*190+o*190)+'px)';s.el.style.display=(t>s.a-.02&&t<s.o+.28)?'block':'none'});
+  var e=t-E,dn=e>0?os(e/.85):0;
+  $('head').style.transform='translateY('+(dn*258+(lk>0&&lk<.4?Math.sin(lk*46)*2*(1-lk/.4):0))+'px)';
+  var lg=oc((e-.55)/.6);$('lgo').style.opacity=e>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e0',.7],['e1',.82],['e2',.98],['e3',1.12],['e4',1.3]].forEach(function(a){var q=oc((e-a[1])/.55),n=$(a[0]);n.style.opacity=e>0?q:0;n.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=e>1.8?((e-1.8)%1.3)/1.3:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
