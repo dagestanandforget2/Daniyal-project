@@ -1,0 +1,180 @@
+<!--FONTS Oranienbaum:oranienbaum:latin:400:normal;Livvic:livvic:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sand Figures</title>
+<style>
+/*FONTS*/
+:root{--foam:#F4FAF7;--sand:#FFE3A6;--ink:#06202B;--note:#CFE6EA;--hd:'Oranienbaum',serif;--ui:'Livvic',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;font-family:var(--hd);background:linear-gradient(to bottom,#0B5C79 0%,#11708F 42%,#2A93AE 66%,#0A4A63 100%)}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 560px}
+.cam{position:absolute;left:270px;top:560px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#plate{left:-720px;top:-720px;width:1440px;height:1440px;border-radius:50%;box-sizing:border-box;border:9px solid #C99B4A;transform:rotateX(90deg);
+ background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.03) 1px 5px),
+ conic-gradient(from 20deg,rgba(150,225,240,.20),rgba(0,20,35,.16) 40deg,rgba(150,225,240,.05) 85deg,rgba(0,20,35,.2) 130deg,rgba(150,225,240,.20) 180deg,rgba(0,20,35,.16) 220deg,rgba(150,225,240,.05) 265deg,rgba(0,20,35,.2) 310deg,rgba(150,225,240,.20)),#0B5571}
+#shw{background:rgba(2,18,27,.62)}
+canvas{position:absolute;left:0;top:0;width:540px;height:960px}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,230,180,0),rgba(255,235,190,.42),rgba(255,230,180,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scrim{position:absolute;left:0;top:0;width:540px;height:410px;background:linear-gradient(to bottom,#0B5C79 0%,rgb(11,92,121) 69%,rgba(11,92,121,0) 100%)}
+.h{position:absolute;left:42px;top:98px;font-size:51px;line-height:1.02;white-space:nowrap;color:var(--foam);letter-spacing:-.2px}
+.ln{overflow:hidden;display:block;padding-bottom:6px;margin-bottom:-3px}
+.ln>span{display:inline-block}
+.nt{position:absolute;left:44px;top:212px;width:425px;color:var(--note);font-family:var(--ui);font-size:17.5px;line-height:1.4}
+.nt b{font-weight:600;color:var(--sand)}
+#lgo{position:absolute;left:190px;top:186px;width:160px;height:160px;mix-blend-mode:screen;opacity:0}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+.pill{display:inline-block;background:var(--sand);color:var(--ink);font-family:var(--ui);font-weight:600;font-size:22px;padding:12px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF3D6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <div class="st3d"><div class="cam" id="camA"><div id="plate"></div><div id="shw"></div></div></div>
+ <canvas id="cb" width="1080" height="1920"></canvas>
+ <div class="st3d"><div class="cam" id="camB"></div></div>
+ <canvas id="cf" width="1080" height="1920"></canvas>
+ <div id="scrim"></div>
+
+ <div class="sc" data-o="2.4">
+  <div class="h"><span class="ln"><span data-r="-1">160 manuscripts,</span></span><span class="ln"><span data-r="-1">one Arabic volume.</span></span></div>
+  <div class="nt" data-n="-1"><b>Mutoon Talib al-'Ilm</b>, compiled and verified<br>by Dr. Abdul Muhsin ibn Muhammad al-Qasim.</div>
+ </div>
+ <div class="sc" data-o="4.35">
+  <div class="h"><span class="ln"><span data-r="2.6">The count is printed</span></span><span class="ln"><span data-r="2.68">on the cover.</span></span></div>
+  <div class="nt" data-n="2.85">"Verified against (160) manuscripts,"<br>in Arabic, under the title.</div>
+ </div>
+ <div class="sc" data-o="8.3">
+  <div class="h"><span class="ln"><span data-r="6.15">Black boards,</span></span><span class="ln"><span data-r="6.23">gold scrollwork.</span></span></div>
+  <div class="nt" data-n="6.4">The border runs right round the cover.</div>
+ </div>
+ <div class="sc" data-o="9.9">
+  <div class="h"><span class="ln"><span data-r="8.7">Compiled and verified</span></span><span class="ln"><span data-r="8.78">by Dr. al-Qasim.</span></span></div>
+  <div class="nt" data-n="8.95">Imam and Khatib of al-Masjid an-Nabawi,<br>as printed under his name.</div>
+ </div>
+ <div class="sc" data-o="12.1">
+  <div class="h"><span class="ln"><span data-r="10.8">The title again,</span></span><span class="ln"><span data-r="10.88">down the spine.</span></span></div>
+  <div class="nt" data-n="11.05">Hardcover, with gold bands head and foot.</div>
+ </div>
+ <div class="sc" data-o="13.9">
+  <div class="h"><span class="ln"><span data-r="12.55">Fully vocalised,</span></span><span class="ln"><span data-r="12.63">cover included.</span></span></div>
+  <div class="nt" data-n="12.8">The Arabic title carries its vowel marks in gold.</div>
+ </div>
+ <div class="sc" data-o="15.4">
+  <div class="h"><span class="ln"><span data-r="14.3">Shipped worldwide</span></span><span class="ln"><span data-r="14.38">from New Jersey.</span></span></div>
+  <div class="nt" data-n="14.55">Order at daralathari.com.</div>
+ </div>
+
+ <img id="lgo" src="assets/logo.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:366px;font-size:30px;color:#FFE3A6">Mutoon Talib al-'Ilm</div>
+ <div class="ctr" id="e1" style="top:408px;font-size:56px;color:#F4FAF7">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:482px;font-family:var(--ui);font-size:17.5px;color:#CFE6EA">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:530px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:604px;font-family:var(--ui);font-weight:600;font-size:16px;color:#CFE6EA">Link in bio</div>
+ <div id="flash"></div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var D2R=Math.PI/180, PD=1600, BS=1.65, BW=209*BS, BH=300*BS, BD=43*BS;
+SPEC.mt.spine='mt_spine_clean.jpg';
+var bk=makeBook($('camB'),'mt');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+function pr(a,b,t){return cl((t-a)/(b-a))}
+function gz(){return (rnd()+rnd()+rnd()-1.5)*1.15}
+
+/* ---- sand: every grain has a resting place in each figure (nodal lines of a vibrating plate) ---- */
+var N=17000, R=700, home=[], rr=[], sz=[], tone=[], hp=[];
+for(var i=0;i<N;i++){var a=rnd()*2*Math.PI,q=Math.sqrt(rnd())*R;home.push([Math.cos(a)*q,Math.sin(a)*q]);rr.push(rnd());sz.push(.75+rnd()*.75);tone.push(rnd()<.18?1:rnd()<.16?2:0);hp.push(.25+.75*rnd()*rnd()+.1)}
+function fold8(k,c){return function(x,y){var s=0;for(var j=0;j<4;j++){var th=j*Math.PI/4+Math.PI/8;s+=Math.cos(k*(x*Math.cos(th)+y*Math.sin(th)))}return s-c}}
+function chl(n,m,L){return function(x,y){var u=x/L*Math.PI,v=y/L*Math.PI;return Math.cos(n*u)*Math.cos(m*v)-Math.cos(m*u)*Math.cos(n*v)}}
+function rose(k,am){return function(x,y){var r=Math.hypot(x,y),th=Math.atan2(y,x);return Math.sin(k*(r+am*Math.cos(8*th)*Math.min(1,r/200)))}}
+function settle(f,jit,stray){var o=[];for(var i=0;i<N;i++){var x=home[i][0],y=home[i][1];
+  if(rr[(i*7+3)%N]>stray){for(var s=0;s<14;s++){var v=f(x,y),gx=(f(x+.5,y)-f(x-.5,y)),gy=(f(x,y+.5)-f(x,y-.5)),g2=gx*gx+gy*gy+1e-5,st=v/g2,dx=gx*st,dy=gy*st,l=Math.hypot(dx,dy);if(l>12){dx*=12/l;dy*=12/l}x-=dx;y-=dy}}
+  o.push([x+gz()*jit,y+gz()*jit])}return o}
+var F0=settle(chl(2,5,420),3.4,.08), F1=settle(fold8(.021,.35),3.2,.07), F2=settle(rose(.0315,46),3.2,.05), F3=settle(fold8(.034,.55),2.6,.05);
+/* end figure: an eight-point star line and rings around the card, centre kept clean. Screen centre 270,390 */
+var FE=(function(){var o=[];for(var i=0;i<N;i++){var x=home[i][0],y=home[i][1],th=Math.atan2(y,x),u=rr[(i*13+5)%N],S;
+  function star(r){var w=((th%(Math.PI/2))+Math.PI/2)%(Math.PI/2)-Math.PI/4,w2=((th+Math.PI/4)%(Math.PI/2)+Math.PI/2)%(Math.PI/2)-Math.PI/4;return r*Math.max(1/Math.cos(w)*.0+Math.min(1/Math.cos(w),9),0)*0+r*Math.max(1/Math.cos(w),1/Math.cos(w2))}
+  var c=[252,276,330,384,438,492,546,600,654],id=u<.16?0:u<.26?1:2+Math.floor((u-.26)/.74*7);S=star(c[Math.min(8,id)]);
+  o.push([Math.cos(th)*S+gz()*3,Math.sin(th)*S+gz()*3])}return o})();
+var E=15.4, SL=5.5, HU=6.95;
+// events: t0, duration, target, hop height, bounces, outward delay (s per px)
+var EV=[{t:.32,d:.75,f:F1,h:46,b:1,w:.0004},{t:SL,d:1.0,f:F3,h:430,b:1,w:.00035},{t:HU,d:.9,f:F2,h:30,b:4,w:.0005},{t:10.85,d:.7,f:F1,h:44,b:1,w:.0004},{t:14.0,d:.7,f:F2,h:30,b:3,w:.0004},{t:E+.55,d:1.0,f:FE,h:90,b:2,w:.0003}];
+var P=[0,0,0];
+function grainAt(i,t){var A=F0[i],B=A,p=1,e=null;for(var k=0;k<EV.length;k++){var ev=EV[k],dl=ev.t+Math.hypot(home[i][0],home[i][1])*ev.w;if(t<dl)break;A=k?EV[k-1].f[i]:F0[i];B=ev.f[i];e=ev;p=(t-dl)/(ev.d*(.62+.38*hp[i]))}
+  if(!e){P[0]=A[0];P[1]=0;P[2]=A[1];return}
+  if(p>=1){P[0]=B[0];P[2]=B[1];var q=(p-1)/.32;P[1]=q<1&&e.b==1?e.h*hp[i]*.09*4*q*(1-q):0;return}
+  var s=sm(p),sp=e.h>200?Math.sin(p*Math.PI)*26*(rr[i]-.3):0,rad=Math.hypot(B[0],B[1])||1;
+  P[0]=lerp(A[0],B[0],s)+B[0]/rad*sp;P[2]=lerp(A[1],B[1],s)+B[1]/rad*sp;
+  P[1]=e.b==1?e.h*hp[i]*4*p*(1-p):Math.abs(Math.sin(p*Math.PI*e.b))*e.h*hp[i]*(1-p*.75)}
+
+/* ---- camera [t, focus x,y,z, pitch, zoom, screen offset] ; the world floor is y=0, y points down ---- */
+function sv(v){return -BH+v*BH} function lz(v){return (v-.5)*BH}
+var CK=[[0,0,-BH/2,0,-20,1.0,30],[2.4,0,-BH/2,0,-20,1.05,30],[2.95,0,sv(.46),0,-8,1.95,20],[4.35,0,sv(.46),0,-8,2.02,20],
+ [5.3,0,-40,0,-90,.80,10],[6.2,0,-40,0,-90,.80,10],[8.3,0,-40,0,-90,.86,10],[8.85,0,-60,lz(.685),-90,2.0,20],[10.15,0,-60,lz(.685),-90,2.06,20],
+ [10.75,0,-BH/2,0,-24,1.0,30],[12.1,0,-BH/2,0,-20,1.1,34],[12.65,0,sv(.29),0,-6,1.62,40],[13.85,0,sv(.29),0,-6,1.68,40],
+ [14.4,0,-BH/2,0,-22,1.0,30],[15.4,0,-BH/2,0,-20,1.03,30],[16.1,0,0,0,-90,1.0,-170],[18,0,0,0,-90,1.05,-170]];
+// book: [t, ry]
+var RY=[[0,-34],[2.0,-9],[2.95,0],[10.55,0],[11.15,-80],[12.1,-86],[12.65,0],[13.85,0],[14.4,-30],[15.4,-24]];
+function kf(K_,t){var a=K_[0],b=K_[K_.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];for(var i=0;i<K_.length-1;i++)if(t>=K_[i][0]&&t<=K_[i+1][0]){a=K_[i];b=K_[i+1];break}var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+var SC=[].slice.call(document.querySelectorAll('.sc')).map(function(s){return{el:s,o:+s.dataset.o,
+  r:[].slice.call(s.querySelectorAll('[data-r]')).map(function(e){return{e:e,t:+e.dataset.r}}),
+  n:[].slice.call(s.querySelectorAll('[data-n]')).map(function(e){return{e:e,t:+e.dataset.n}})}});
+var cb=$('cb').getContext('2d'), cf=$('cf').getContext('2d'), COL=['#FFE3A6','#FFF6DE','#E2A94F'];
+window.__seek=function(t){
+  var c=keyed(CK,t),lk=t-SL,sh=0;
+  if(lk>0&&lk<.45)sh=Math.sin(lk*46)*6*(1-lk/.45);
+  if(t>.32&&t<.6)sh+=Math.sin((t-.32)*60)*2.5*(1-(t-.32)/.28);
+  if(t>HU&&t<HU+.7)sh+=Math.sin((t-HU)*95)*1.2*(1-(t-HU)/.7);
+  var pt=c[3]*D2R,cp=Math.cos(pt),spn=Math.sin(pt),Z=c[4]*(1+(lk>0&&lk<.45?.035*Math.sin(lk/.45*Math.PI):0)),off=c[5];
+  var tr='translate3d('+sh+'px,'+(off+sh*.5)+'px,0) scale3d('+Z+','+Z+','+Z+') rotateX('+c[3]+'deg) translate3d('+(-c[0])+'px,'+(-c[1])+'px,'+(-c[2])+'px)';
+  $('camA').style.transform=tr;$('camB').style.transform=tr;
+  // light fixed to the camera
+  var lx=-.28,ly=-.42,lzv=.86;setLight([lx,ly*cp+lzv*spn,-ly*spn+lzv*cp],.62,.6);
+  // ---- book: stands, lies back as the camera swings over it, drops flat, stands again
+  var lay=io(pr(4.45,5.2,t))*(1-io(pr(10.2,10.8,t))), y, rx=90*lay;
+  var stand=-BH/2, flat=-BD/2;
+  y=lerp(stand,flat,lay);
+  y-=t<.32?(1-ic(t/.32))*30:0;                                   // set down at 0.32 s
+  if(t>4.45&&t<SL)y-=t<5.22?150*io(pr(4.45,5.1,t)):150*(1-ic(pr(5.22,SL,t)));
+  if(t>10.2&&t<10.85)y-=70*Math.sin(pr(10.2,10.85,t)*Math.PI);
+  if(lk>0&&lk<.3)y-=Math.sin(lk/.3*Math.PI)*9;
+  var out=ic(pr(E,E+.55,t));y-=out*1300;
+  var ry=kf(RY,t);
+  pose(bk,{x:0,y:y,ry:ry,rx:rx,s:BS,g:1.1,hide:t>E+.6});
+  var gq=t<6?cl(lk/.9):0;$('glint').style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;$('glint').style.left=(-60+170*gq)+'%';
+  // contact shadow lying on the plate
+  var alt=Math.max(0,lerp(stand,flat,lay)-y),sd=$('shw'),w=lerp(BW*Math.abs(Math.cos(ry*D2R))+BD*Math.abs(Math.sin(ry*D2R)),BW,lay)+16,d2=lerp(BD*Math.abs(Math.cos(ry*D2R))+BW*Math.abs(Math.sin(ry*D2R)),BH,lay)+22;
+  sd.style.width=w+'px';sd.style.height=d2+'px';sd.style.left=(-w/2)+'px';sd.style.top=(-d2/2)+'px';
+  sd.style.transform='translate3d('+(8*lay+alt*.12)+'px,-1px,'+(10+alt*.15)+'px) rotateX(90deg) scale('+(1+alt/900)+')';
+  sd.style.filter='blur('+(12+alt*.12).toFixed(1)+'px)';sd.style.opacity=Math.max(0,1-alt/420);
+  // ---- sand
+  var clr=t<5.35?1:Math.max(sm(pr(5.95,6.2,t)),0); if(t>E)clr=1-sm(pr(E,E+.3,t));
+  var g2=[cb,cf];g2.forEach(function(g){g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,540,960)});
+  var B=[[],[]],fz=(BD*Math.abs(Math.cos(ry*D2R))+BW*Math.abs(Math.sin(ry*D2R)))/2+3;
+  for(var i=0;i<N;i++){grainAt(i,t);
+    var X=(P[0]-c[0])*Z,Y0=(-P[1]-c[1]),Z0=P[2]-c[2],Y=(Y0*cp-Z0*spn)*Z,ZZ=(Y0*spn+Z0*cp)*Z;
+    if(ZZ>PD*.8)continue;
+    if(t>SL&&t<7&&Math.abs(P[0])<BW/2+4&&Math.abs(P[2])<BH/2+4)continue; /* the book holds down the grains beneath it */
+    var k=PD/(PD-ZZ),x=270+(X+sh)*k,yy=560+(Y+off+sh*.5)*k;
+    if(x<-4||x>544||yy<-4||yy>964)continue;
+    if(clr>0){var ey=(yy-262)/46;if(ey<rr[(i*11+1)%N]&&rr[i]<clr)continue;}
+    if(t>E+.3){var ex=Math.max(Math.abs(x-270)/200,Math.abs(yy-400)/250);if(ex<1&&P[1]<2&&t>E+1.5)continue}
+    var s=sz[i]*k*Math.pow(Z,.55)*(1+P[1]/900),front=lay>.06?P[1]>BD+4:P[2]>fz;
+    B[front?1:0].push(x,yy,s,tone[i]);}
+  [0,1].forEach(function(j){var a=B[j],g=g2[j];for(var tn=0;tn<3;tn++){g.fillStyle=COL[tn];g.beginPath();for(var i=0;i<a.length;i+=4)if(a[i+3]===tn){var s=a[i+2];if(s>1.9){g.moveTo(a[i]+s,a[i+1]);g.arc(a[i],a[i+1],s,0,6.283)}else g.rect(a[i]-s,a[i+1]-s,s*2,s*2)}g.fill()}});
+  // ---- text
+  SC.forEach(function(s){var o2=sm((t-s.o)/.28);
+    s.r.forEach(function(r){var q=r.t<0?1:oc((t-r.t)/.36);r.e.style.transform='translateY('+((1-q)*112-o2*112)+'%)';});
+    s.n.forEach(function(n){var q=n.t<0?1:oc((t-n.t)/.45);n.e.style.opacity=cl(q*1.6)*(1-o2);n.e.style.transform='translateY('+((1-q)*10)+'px)'});
+    s.el.style.display=(s.r[0].t<0||t>s.r[0].t-.05)&&t<s.o+.33?'block':'none';});
+  $('scrim').style.opacity=Math.max(win(t,2.5,4.45,.35,.35),win(t,8.35,10.15,.35,.25),win(t,12.2,14.0,.35,.35));
+  $('flash').style.opacity=lk>0&&lk<.3?.3*(1-lk/.3):0;
+  // ---- end card, on the plate itself
+  var ew=t-E,lg=oc((ew-.95)/.7);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e0',1.05],['e1',1.15],['e2',1.3],['e3',1.4],['e4',1.6]].forEach(function(a){var q=oc((ew-a[1])/.55),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*14)+'px)'});
+  var pp=ew>2.1?(ew-2.1)/.5:0;$('btn').style.transform='scale('+(1+.045*Math.sin(cl(pp)*Math.PI))+')';
+};
+window.__seek(0);
+</script></body></html>
