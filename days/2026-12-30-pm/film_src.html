@@ -1,0 +1,151 @@
+<!--FONTS Gabarito:gabarito:latin:600,700:normal;Aleo:aleo:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Two Grids</title>
+<style>
+/*FONTS*/
+:root{--ink:#24103A;--note:#46305C;--hd:'Gabarito',sans-serif;--ui:'Aleo',serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;background:#CFC6EA}
+canvas{position:absolute;left:0;top:0;width:540px;height:960px}
+#clip{position:absolute;inset:0}
+#sh{position:absolute;left:0;top:0;background:rgba(36,10,48,.5);filter:blur(20px);transform-origin:0 0}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 460px}
+.cam{position:absolute;left:270px;top:460px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,232,170,.6),rgba(255,240,190,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#rim{position:absolute;border-radius:50%;box-sizing:border-box;border:7px solid #1C6B52;box-shadow:inset 0 0 0 2px #E0AC45,0 14px 34px rgba(36,10,48,.35);opacity:0}
+.ln{position:absolute;left:36px;height:52px;width:480px;overflow:hidden;display:none}
+.ln b{display:block;font-family:var(--hd);font-weight:700;font-size:44px;line-height:50px;letter-spacing:-.7px;white-space:nowrap;color:var(--ink)}
+.l1{top:98px}.l2{top:144px}
+.nt{position:absolute;left:36px;width:440px;bottom:194px;color:var(--note);font-family:var(--ui);font-weight:600;font-size:16px;line-height:1.3;white-space:nowrap;display:none}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#lgo{position:absolute;left:198px;top:232px;width:144px;height:144px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:#1C5A46;color:#FBF4E2;font-family:var(--hd);font-weight:600;font-size:22px;padding:13px 34px 14px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFF1CC;opacity:0}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <canvas id="cv" width="1080" height="1920"></canvas>
+ <div id="clip"><div id="sh"></div><div id="rig"><div class="st3d"><div class="cam" id="cam"></div></div></div></div>
+ <div id="rim"></div>
+ <div id="tx"></div>
+ <canvas id="ce" width="1080" height="1920"></canvas>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:388px;font-family:var(--ui);font-weight:600;font-size:21px;color:#7E2233">Summarized Sahih al-Bukhari</div>
+ <div class="ctr" id="e1" style="top:416px;font-family:var(--hd);font-weight:700;font-size:54px;letter-spacing:-1px;color:#24103A">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:486px;font-family:var(--ui);font-size:17px;color:#46305C">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:530px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:603px;font-family:var(--ui);font-weight:600;font-size:15px;color:#46305C">Link in bio</div>
+ <div id="flash"></div><div id="grain"></div>
+</div>
+<script>/*LIB*/
+var D2R=Math.PI/180,CX=270,CY=460,BS=1.54,BW=198*BS,BH=300*BS,LK=7.7,E=15.1;
+setLight([-.3,-.3,.9],.52,.6);
+var bk=makeBook($('cam'),'sb');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+function pr(a,b,t){return cl((t-a)/(b-a))}
+
+// ---- words: [class, start, out, text, size]
+var W=[['l1',-1,2.4,'Summarized Sahih'],['l2',-1,2.4,'al-Bukhari, in hardcover.',40],
+ ['l1',2.6,5.05,'Arabic above,'],['l2',3.85,5.05,'English below.'],
+ ['l1',5.6,8.55,'Two languages.'],['l2',LK,8.55,'One volume.'],
+ ['l1',8.75,10.2,'Gold tooling'],['l2',8.83,10.2,'on green and maroon.',42],
+ ['l1',10.45,11.8,'Translated by'],['l2',10.53,11.8,'Dr. Muhsin Khan.'],
+ ['l1',12.05,13.4,'The same title,'],['l2',12.13,13.4,'down the spine.'],
+ ['l1',13.6,E,'Shipped worldwide'],['l2',13.68,E,'from New Jersey.']].map(function(a){
+  var m=el('ln '+a[0],'',$('tx'),'<b'+(a[4]?' style="font-size:'+a[4]+'px"':'')+'>'+a[3]+'</b>');return{m:m,b:m.firstChild,s:a[1],o:a[2]}});
+var NT=[[-1,2.4,"By Imam Muhammad ibn Isma'il al-Bukhari.<br>Arabic and English, published by Darussalam."],
+ [2.75,5.05,'Both titles are stamped in gold on the cover.'],
+ [LK+.1,8.55,'Arabic and English, bound together.'],
+ [8.95,10.2,'Grained hardcover from Darussalam.'],
+ [10.65,11.8,'Dr. Muhammad Muhsin Khan, credited on the cover.'],
+ [12.25,13.4,'Arabic at the head, English in the maroon panel.'],
+ [13.8,E,'Order at daralathari.com']].map(function(a){return{e:el('nt','',$('tx'),a[2]),s:a[0],o:a[1]}});
+
+var RY=[[0,-34],[1.9,-9],[2.45,-6],[3.0,0],[5.05,0],[6.0,50],[6.5,46],[LK,0],[11.8,0],[12.35,62],[13.35,55],[13.95,-24],[E,-15]];
+function ryKey(t){var a=RY[0],b=RY[RY.length-1];if(t<=a[0])return a[1];if(t>=b[0])return b[1];
+  for(var i=0;i<RY.length-1;i++)if(t>=RY[i][0]&&t<=RY[i+1][0]){a=RY[i];b=RY[i+1];break}
+  var p=(t-a[0])/(b[0]-a[0]);return lerp(a[1],b[1],a[0]==0?oc(p):io(p))}
+function cv(fx,fy){return [CX-BW/2+fx*BW,CY-BH/2+fy*BH]}
+var A=cv(.53,.285),B=cv(.54,.505),U=cv(.54,.755);
+// camera: t, look x, look y, zoom, lens radius
+var CK=[[0,CX,CY,1,720],[2.45,CX,CY,1.03,720],[3.0,A[0],A[1],1.78,232],[3.65,A[0],A[1],1.8,232],[4.1,B[0],B[1],1.62,232],[4.95,B[0],B[1],1.66,232],
+ [5.6,CX,CY,.86,720],[7.2,CX,CY,.84,720],[LK,CX,CY,.98,720],[10.15,CX,CY,1.03,720],[10.75,U[0],U[1],1.95,232],[11.75,U[0],U[1],2.0,232],
+ [12.35,CX,CY,1.0,720],[E,CX,CY,1.03,720]];
+
+// ---- two discs: squares in green, diamonds in maroon. In register they make eight-point stars.
+// t, gap between centres, angle green, angle maroon, period of maroon / period of green
+var DK=[[0,56,-7,6,1.0],[2.45,48,-3,4,1.0],[5.0,60,3,-5,1.0],[5.75,250,38,-40,1.05],[6.15,250,45,-45,1.05]];
+var P=46,c=$('cv').getContext('2d'),ce=$('ce').getContext('2d');c.scale(2,2);ce.scale(2,2);
+function disc(x,y,R,a,p,kind,tint,col){
+  c.save();c.globalCompositeOperation='multiply';
+  c.beginPath();c.arc(x,y,R,0,7);c.fillStyle=tint;c.fill();c.clip();
+  c.translate(x,y);c.rotate(a*D2R);c.fillStyle=col;c.beginPath();
+  var n=Math.ceil(R/p)+1,q=p/2,h=p/2/Math.SQRT2;
+  for(var i=-n;i<=n;i++)for(var j=-n;j<=n;j++){var X=i*p,Y=j*p;if(X*X+Y*Y>(R+p)*(R+p))continue;
+    if(kind){c.moveTo(X,Y-q);c.lineTo(X+q,Y);c.lineTo(X,Y+q);c.lineTo(X-q,Y);c.closePath()}
+    else c.rect(X-h,Y-h,2*h,2*h)}
+  c.fill();c.restore();
+  c.beginPath();c.arc(x,y,R,0,7);c.lineWidth=2;c.strokeStyle='#E0AC45';c.stroke()}
+function hearts(x,y,R,a,f){ // gold octagons in the middle of each star, blooming outward
+  c.save();c.beginPath();c.arc(x,y,R,0,7);c.clip();c.translate(x,y);c.rotate(a*D2R);
+  var n=Math.ceil(R/P)+1,h=P/2/Math.SQRT2,O=P/2,In=h/Math.cos(22.5*D2R)*1.0;c.lineJoin='miter';
+  for(var i=-n;i<=n;i++)for(var j=-n;j<=n;j++){var X=i*P,Y=j*P,d=Math.hypot(X,Y),k=ob(f(d));if(k<=0.01||d>R+P)continue;
+    // the full star, green and maroon points, gold edge, gold heart
+    function sq(m,col){c.beginPath();for(var v=0;v<4;v++){var g=(v*90+m)*D2R;c[v?'lineTo':'moveTo'](X+O*k*Math.cos(g),Y+O*k*Math.sin(g))}c.closePath();if(col){c.fillStyle=col;c.fill()}else c.stroke()}
+    sq(45,'#8E2A3D');sq(0,'#A23246');
+    c.beginPath();for(var m=0;m<8;m++){var g=(m*45+22.5)*D2R,r=h/Math.cos(22.5*D2R)*k;c[m?'lineTo':'moveTo'](X+r*Math.cos(g),Y+r*Math.sin(g))}c.closePath();c.fillStyle='#1C5A46';c.fill();
+    c.lineWidth=1.2;c.strokeStyle='#E6B653';sq(45);sq(0);
+    c.beginPath();c.arc(X,Y,P*.14*k,0,7);c.fillStyle='#D9A23C';c.fill()}
+  c.restore()}
+
+window.__seek=function(t){
+  var k=keyed(CK,t),z=k[2],lk=t-LK,sh=lk>0&&lk<.4?Math.sin(lk*46)*4*(1-lk/.4):0,ed=io(pr(E,E+.8,t));
+  // discs
+  var gap,ag,am,ra=1;
+  if(t<6.15){var d=keyed(DK,t);gap=d[0];ag=d[1]+t*1.1;am=d[2]-t*1.1;ra=d[3]}
+  else{var p=pr(6.15,LK,t),q=1-Math.pow(1-p,2.6);gap=250*(1-io(pr(6.15,LK-.25,t)));
+    ag=lerp(45+6.15*1.1,45,q);am=lerp(-45-6.15*1.1,-45,q);ag=lerp(51.8,90,q);am=lerp(-51.8,-90,q);ra=lerp(1.05,1,q);
+    if(lk>0){var w=3.2*Math.exp(-lk*7)*Math.sin(lk*22);ag+=w;am-=w}}
+  var turn=lk>0?lk*2.2:0;ag+=turn;am+=turn; // once locked, both turn as one
+  var R=lerp(256,760,ed),dy=CY-ed*28;
+  if(t<.6)R*=.93+.07*oc(t/.6);
+  if(lk>0&&lk<.5)R*=1+.05*Math.sin(lk/.5*Math.PI);
+  c.globalCompositeOperation='source-over';
+  var g=c.createLinearGradient(0,0,0,960);g.addColorStop(0,'#D8D0F0');g.addColorStop(1,'#C2B7E2');c.fillStyle=g;c.fillRect(0,0,540,960);
+  disc(CX-gap/2+sh,dy,R,ag,P,0,'#E2F0EA','#86C6AE');
+  disc(CX+gap/2+sh,dy,R,am,P*ra,1,'#F8E4EA','#DE8FA2');
+  if(lk>-.05)hearts(CX+sh,dy,R,ag,function(d){return pr(0,.32,lk+.05-d/900)});
+  // camera and lens
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(CY+sh*.4+ed*820)+'px) scale('+z+') translate('+(-k[0])+'px,'+(-k[1])+'px)';
+  var r=k[3],open=pr(420,700,r);
+  $('clip').style.clipPath=r>700?'none':'circle('+r.toFixed(1)+'px at 270px '+CY+'px)';
+  var rm=$('rim');rm.style.cssText+=';left:'+(270-r-6)+'px;top:'+(CY-r-6)+'px;width:'+(2*r+12)+'px;height:'+(2*r+12)+'px';rm.style.opacity=1-sm(open);
+  var mx=sm(pr(3.6,4.1,t));rm.style.borderColor=t>4.1||mx>.5?'#8E2636':'#1C6B52';
+  // book
+  var ry=ryKey(t),y=t<.5?(1-oc(t/.5))*-18:Math.sin(t*1.4)*1.5*(z<1.2?1:0),tz=t>5.05&&t<LK?Math.sin(pr(5.05,LK,t)*Math.PI)*-10:0;
+  if(lk>0&&lk<.45)y+=Math.sin(lk/.45*Math.PI)*-7*(1-lk/.45);
+  pose(bk,{x:0,y:y+tz,ry:ry,rx:-2,s:BS,g:1,hide:t>E+.9});
+  var an=(ry+16)*D2R,w2=(Math.abs(Math.cos(an))*BW+Math.abs(Math.sin(an))*96)*z,hh=BH*z*.98;
+  var s=$('sh').style;s.width=w2+'px';s.height=hh+'px';s.transform='translate('+(270+(CX-k[0])*z+20*z-w2/2)+'px,'+(CY+(CY-k[1])*z+26*z-hh/2+ed*820)+'px)';s.opacity=1-ed;
+  var gq=cl((lk-.55)/.9);gl.style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;gl.style.left=(-60+170*gq)+'%';
+  $('flash').style.opacity=lk>0&&lk<.35?.4*(1-lk/.35):0;
+  // words
+  W.forEach(function(o){var v=t>=o.s&&t<o.o+.3;o.m.style.display=v?'block':'none';if(!v)return;
+    var a=o.s<0?0:1-oc((t-o.s)/.45),b=ic((t-o.o)/.28);o.b.style.transform='translateY('+(a*54-b*54).toFixed(1)+'px)'});
+  NT.forEach(function(o){var v=t>=o.s&&t<o.o+.25;o.e.style.display=v?'block':'none';if(!v)return;
+    var a=o.s<0?1:oc((t-o.s)/.45);o.e.style.opacity=a*(1-sm((t-o.o)/.22));o.e.style.transform='translateX('+((1-a)*-14)+'px)'});
+  // end card: a calm round panel opens in the middle of the stars
+  var ew=t-E;ce.clearRect(0,0,540,960);
+  if(ew>.25){var er=252*os(pr(.25,1.0,ew));ce.save();ce.shadowColor='rgba(36,10,48,.45)';ce.shadowBlur=50;ce.shadowOffsetY=20;ce.beginPath();ce.arc(270,432,er,0,7);ce.fillStyle='#EDE8F8';ce.fill();ce.restore();
+    ce.lineWidth=7;ce.strokeStyle='#1C6B52';ce.stroke();ce.beginPath();ce.arc(270,432,Math.max(0,er-9),0,7);ce.lineWidth=2;ce.strokeStyle='#D09A34';ce.stroke()}
+  var lg=oc((ew-.5)/.6);$('lgo').style.opacity=ew>0?lg:0;$('lgo').style.transform='scale('+lerp(1.12,1,lg)+')';
+  [['e0',.62],['e1',.68],['e2',.82],['e3',.95],['e4',1.1]].forEach(function(a){var q=oc((ew-a[1])/.5),e=$(a[0]);e.style.opacity=ew>0?q:0;e.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=ew>1.9?((ew-1.9)%1.3)/1.3:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
