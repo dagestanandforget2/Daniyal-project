@@ -1,0 +1,169 @@
+<!--FONTS Rokkitt:rokkitt:latin:600,700:normal;Reddit Sans:reddit-sans:latin:400,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>One Spot</title>
+<style>
+/*FONTS*/
+:root{--ink:#141A33;--note:#3A4326;--hd:'Rokkitt',serif;--ui:'Reddit Sans',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;background:#AAB65C}
+canvas{position:absolute;left:0;top:0;width:540px;height:960px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 514px}
+.cam{position:absolute;left:270px;top:514px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,232,170,.6),rgba(255,240,190,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+#scr{position:absolute;left:0;top:0;width:540px;height:330px;background:linear-gradient(to bottom,#D6DD9B 0,#D6DD9B 74%,rgba(214,221,155,0) 100%);opacity:0}
+.ln{position:absolute;height:54px;overflow:hidden;display:none;white-space:nowrap;font-family:var(--hd);font-weight:700;font-size:49px;line-height:54px;letter-spacing:-.9px;color:var(--ink)}
+.ln i{font-style:normal;display:inline-block;white-space:pre}
+.l1{top:97px;left:36px}.l2{top:143px;right:66px}
+.nt{position:absolute;right:66px;top:202px;color:var(--note);font-family:var(--ui);font-weight:600;font-size:16px;line-height:1.3;text-align:right;white-space:nowrap;display:none}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0}
+#lgo{position:absolute;left:200px;top:262px;width:140px;height:140px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:#7C1F30;color:#FBF7E4;font-family:var(--hd);font-weight:600;font-size:24px;padding:11px 32px 12px;border-radius:999px}
+#flash{position:absolute;inset:0;background:#FFFBE6;opacity:0}
+#grain{position:absolute;inset:0;opacity:.06;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+</style></head><body>
+<div id="stage">
+ <canvas id="cv" width="1080" height="1920"></canvas>
+ <div id="rig"><div class="st3d"><div class="cam" id="cam"></div></div></div>
+ <div id="scr"></div><div id="tx"></div>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:408px;font-family:var(--ui);font-weight:600;font-size:18px;color:#7C1F30">Sharh Kashf ash-Shubuhat</div>
+ <div class="ctr" id="e1" style="top:430px;font-family:var(--hd);font-weight:700;font-size:54px;letter-spacing:-1.2px;color:#141A33">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:494px;font-family:var(--ui);font-size:17px;color:#3A4326">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:532px"><span class="pill" id="btn">Shop the collection</span></div>
+ <div class="ctr" id="e4" style="top:598px;font-family:var(--ui);font-weight:600;font-size:15px;color:#3A4326">Link in bio</div>
+ <div id="flash"></div><div id="grain"></div>
+</div>
+<script>/*LIB*/
+var D2R=Math.PI/180,P=1600,CY=514,BS=1.6,BW=209*BS,BH=300*BS,Z0=19*BS/2,LK=7.75,E=15.0;
+setLight([.1,-.3,.95],.5,.58);
+var cam=$('cam'),bk=makeBook(cam,'ks');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+function pr(a,b,t){return cl((t-a)/(b-a))}
+
+// ---- the real front photo cut along a lozenge grid
+var SH=[],NX=4,NY=6,cw=BW/NX,ch=BH/NY;
+(function(){for(var j=0;j<=2*NY;j++)for(var i=0;i<=2*NX;i++){if((i+j)%2==0)continue;
+  var x=-BW/2+i*cw/2,y=-BH/2+j*ch/2;SH.push({x:x,y:y})}
+ SH.forEach(function(s,n){var o=.35;
+  function poly(g){return [[0,-ch/2-g],[cw/2+g,0],[0,ch/2+g],[-cw/2-g,0]]}
+  function css(g){return 'left:'+(-cw/2-2)*K+'px;top:'+(-ch/2-2)*K+'px;width:'+(cw+4)*K+'px;height:'+(ch+4)*K+'px;clip-path:polygon('+poly(g).map(function(q){
+     var X=Math.max(-BW/2,Math.min(BW/2,s.x+q[0]))-s.x,Y=Math.max(-BH/2,Math.min(BH/2,s.y+q[1]))-s.y;return X})&&''}
+  // clip the lozenge to the cover's edge
+  function clipP(g){var p=poly(g).map(function(q){return[q[0]+s.x,q[1]+s.y]});
+    [[1,0,BW/2],[-1,0,BW/2],[0,1,BH/2],[0,-1,BH/2]].forEach(function(h){p=half(p,-h[0],-h[1],h[2])});
+    return p.map(function(q){return ((q[0]-s.x+cw/2+2)*K).toFixed(2)+'px '+((q[1]-s.y+ch/2+2)*K).toFixed(2)+'px'}).join(',')}
+  var base='backface-visibility:hidden;left:'+(-cw/2-2)*K+'px;top:'+(-ch/2-2)*K+'px;width:'+(cw+4)*K+'px;height:'+(ch+4)*K+'px;';
+  s.r=el('','left:0;top:0;width:0;height:0',cam);
+  el('',base+'background:#B98E3C;transform:translateZ(-21px);clip-path:polygon('+clipP(0)+')',s.r);
+  el('',base+'background:#8E6A28;transform:translateZ(-11px);clip-path:polygon('+clipP(0)+')',s.r);
+  s.f=el('',base+'background:url(assets/ks_front.jpg) '+(-(s.x+BW/2-cw/2-2)*K)+'px '+(-(s.y+BH/2-ch/2-2)*K)+'px / '+BW*K+'px '+BH*K+'px no-repeat;clip-path:polygon('+clipP(o)+')',s.r);
+  s.d=rnd();var lo=s.y>40?-20:-330;s.z=lerp(lo,360,s.d);s.f0=rnd();
+ })})();
+// keep the part of polygon p where a*x+b*y+c>=0
+function half(p,a,b,c){var o=[];for(var i=0;i<p.length;i++){var A=p[i],B=p[(i+1)%p.length],da=a*A[0]+b*A[1]+c,db=a*B[0]+b*B[1]+c;
+  if(da>=0)o.push(A);if((da>=0)!=(db>=0)){var u=da/(da-db);o.push([A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u])}}return o}
+
+// ---- the room: two walls meeting in a corner, and a floor. Paint is laid on it by eye from one spot.
+var C=430,XC=74,T3=Math.tan(30*D2R),FL=BH/2+5,kq=P/(P+C),Q=[XC*kq,FL*kq];
+function hitFloor(X,Y){var s=FL/Y;return[s*X,FL,P-s*P]}
+function hitWall(X,Y,g){var s=(P+C+g*XC*T3)/(P+g*X*T3);return[s*X,s*Y,P-s*P]}
+function wl(g,d){return[XC+g*d*Math.cos(30*D2R),FL,-C+d*.5]}
+function front(p){var k=P/(P-p[2]);return[p[0]*k,p[1]*k]}
+var LP=front(wl(-1,900)),RP=front(wl(1,900));
+function side(A,B){var a=A[1]-B[1],b=B[0]-A[0];return[a,b,-(a*A[0]+b*A[1])]} // positive = below when A is left of B
+var hl=side(LP,Q),hr=side(Q,RP);
+function regions(p){return[
+  [half(half(p,-1,0,Q[0]),-hl[0],-hl[1],-hl[2]),function(q){return hitWall(q[0],q[1],-1)}],
+  [half(half(p,1,0,-Q[0]),-hr[0],-hr[1],-hr[2]),function(q){return hitWall(q[0],q[1],1)}],
+  [half(half(p,hl[0],hl[1],hl[2]),hr[0],hr[1],hr[2]),function(q){return hitFloor(q[0],q[1])}]]}
+function star(R,n,a){var p=[],r=R*Math.cos(45*D2R)/Math.cos(22.5*D2R);for(var i=0;i<16;i++){var g=(i*22.5+a)*D2R,q=i%2?r:R;p.push([q*Math.cos(g),q*Math.sin(g)])}return p}
+var IV=['#FFFCEC','#EEE8CC','#DED8B2'],OX=['#8C2437','#741B2B','#661725'],GO=['#D9A945','#C39336','#B08430'];
+var c=$('cv').getContext('2d');c.scale(2,2);
+var V={};
+function pj(p){var x=p[0]*V.c+p[2]*V.s,z=-p[0]*V.s+p[2]*V.c,y=p[1]*V.cp-z*V.sp;z=p[1]*V.sp+z*V.cp;var k=P/Math.max(60,P-z);return[270+V.sx+(x*k-V.kx)*V.z,CY+V.sy+(y*k-V.ky)*V.z]}
+function fill(pts,col){if(pts.length<3)return;c.beginPath();pts.forEach(function(p,i){var q=pj(p);c[i?'lineTo':'moveTo'](q[0],q[1])});c.closePath();c.fillStyle=col;c.fill()}
+function paint(poly,cols){regions(poly).forEach(function(r,i){fill(r[0].map(r[1]),cols[i])})}
+
+// ---- words
+var W=[['l1',-1,2.45,'Kashf ash-Shubuhat,',45],['l2',-1,2.45,'explained in Arabic.',45],
+ ['l1',2.7,4.35,'Bound together'],['l2',2.8,4.35,'with a second sharh.',45],
+ ['l1',5.1,6.95,'From the side,'],['l2',5.2,6.95,'fifty-eight pieces.'],
+ ['l1',LK-.05,9.0,'From the front,'],['l2',LK+.05,9.0,'one hardcover.'],
+ ['l1',9.25,10.55,'By Shaykh'],['l2',9.35,10.55,'Ibn Uthaymeen.'],
+ ['l1',10.8,12.0,'Number five in his'],['l2',10.9,12.0,'collected works.'],
+ ['l1',12.25,13.35,'A slim spine,'],['l2',12.35,13.35,'lettered in gold.'],
+ ['l1',13.6,E,'Shipped worldwide'],['l2',13.7,E,'from New Jersey.']].map(function(a){
+  var m=el('ln '+a[0],a[4]?'font-size:'+a[4]+'px':'',$('tx'));
+  var L=a[3].split('').map(function(ch,i){return{e:el('','',m,ch,'i'),d:(i*7%5-2)/2}});
+  return{m:m,L:L,s:a[1],o:a[2]}});
+var NT=[[-1,2.45,'Sharh by Shaykh Ibn Uthaymeen. One volume, hardcover.'],
+ [2.95,4.35,'Sharh al-Usul as-Sittah, named on the same cover.'],
+ [5.4,6.95,'The real cover, cut along a lozenge grid.'],
+ [LK+.25,9.0,'Navy, oxblood and gold.'],
+ [9.5,10.55,'Muhammad ibn Salih al-Uthaymeen, in gold.'],
+ [11.05,12.0,'Ibn Uthaymeen Charitable Foundation.'],
+ [12.5,13.35,'Title above, author below.'],
+ [13.85,E,'Order at daralathari.com']].map(function(a){return{e:el('nt','',$('tx'),a[2]),s:a[0],o:a[1]}});
+
+// camera: t, turn, pitch, look x, look y, zoom
+function fx(u,v){return[(u-.5)*BW,(v-.5)*BH]}
+var T1=fx(.42,.33),T2=fx(.43,.655),T3_=fx(.835,.175);
+var CK=[[0,-27,-6,6,0,.97],[2.0,0,0,0,0,1],[2.45,0,0,0,0,1],[3.05,0,0,T1[0],T1[1]-16,1.62],[4.25,0,0,T1[0],T1[1]-10,1.68],
+ [4.75,0,0,0,-8,.9],[6.05,30,-13,52,-22,.84],[6.5,31,-13,54,-22,.84],[LK,0,0,0,0,1],[9.0,0,0,0,0,1.03],
+ [9.6,0,0,T2[0],T2[1]-10,1.75],[10.5,0,0,T2[0],T2[1]-8,1.8],[11.1,0,0,T3_[0]-10,T3_[1]+6,2.05],[11.95,0,0,T3_[0]-10,T3_[1]+8,2.12],
+ [12.6,0,0,0,-4,1.0],[13.3,2,-1,0,-4,1.03],[13.95,9,-6,0,-14,.93],[E,3,-3,0,-10,.96],[E+.35,20,-9,0,20,.95],[E+1.15,0,0,0,68,1.0],[18,0,0,0,68,1.015]];
+var BK=[[0,0],[12.0,0],[12.65,-68],[13.3,-60],[13.95,-32],[E,-27],[E+.15,-20]];
+window.__seek=function(t){
+  var k=keyed(CK,t);if(t<2.0){var q0=oc(t/2);k=CK[0].slice(1).map(function(a,i){return lerp(a,CK[1][i+1],q0)})}
+  var lk=t-LK,sh=lk>0&&lk<.35?Math.sin(lk*48)*4*(1-lk/.35):0,e=t-E;
+  V={c:Math.cos(k[0]*D2R),s:Math.sin(k[0]*D2R),cp:Math.cos(k[1]*D2R),sp:Math.sin(k[1]*D2R),kx:k[2],ky:k[3],z:k[4],sx:sh,sy:sh*.4};
+  // room
+  var g;c.fillStyle='#AAB65C';c.fillRect(0,0,540,960);
+  var up=function(p){return[p[0],-2200,p[2]]};
+  var c0=wl(1,0),cl_=wl(-1,1750),cr=wl(1,1750);
+  fill([c0,cl_,up(cl_),up(c0)],'#D9E0A0');fill([c0,cr,up(cr),up(c0)],'#C7D088');
+  g=c.createLinearGradient(0,0,0,960);g.addColorStop(0,'rgba(255,255,236,.22)');g.addColorStop(.5,'rgba(255,255,236,0)');g.addColorStop(1,'rgba(60,72,20,.2)');c.fillStyle=g;c.fillRect(0,0,540,960);
+  // painted star, true only from the front
+  var gr=e>0?lerp(300,345,io(e/1.1)):300;if(lk>0&&lk<.5)gr*=1+.05*Math.sin(lk/.5*Math.PI);
+
+  paint(star(gr,8,22.5),OX);paint(star(gr-13,8,22.5),IV);paint(star(gr-27,8,22.5),GO);paint(star(gr-30.5,8,22.5),IV);
+  // shadows on the floor
+  var sp=t<4.4||t>LK?0:t<4.72?sm(pr(4.4,4.72,t)):t<6.5?1:1-io(pr(6.6,LK,t)),cut=t>=4.4&&t<LK||e>.12,bo=cut?0:1;
+  c.save();c.filter='blur(14px)';
+  if(!cut||sp<1){c.globalAlpha=.42*(e>0?1-sm(e/.3):1)*(1-sp);var b=keyed(BK,t)[0]*D2R,hx=BW/2*Math.cos(b),hz=-BW/2*Math.sin(b);
+    fill([[-hx,FL,-hz+26],[hx,FL,hz+26],[hx-36,FL,hz-120],[-hx-36,FL,-hz-120]],'#39400F')}
+  if(sp>0){c.filter='blur(6px)';c.globalAlpha=.2*sp;SH.forEach(function(s){var z=lerp(Z0,s.z,sp),m=(P-z)/(P-Z0),x=s.x*m,w=cw*.42;fill([[x-w,FL,z],[x,FL,z+11],[x+w,FL,z],[x,FL,z-11]],'#39400F')})}
+  c.restore();
+  // 3D
+  $('rig').style.transform='translate('+(270+sh)+'px,'+(CY+sh*.4)+'px) scale('+k[4]+') translate('+(-270-k[2])+'px,'+(-CY-k[3])+'px)';
+  cam.style.transform='rotateX('+k[1]+'deg) rotateY('+k[0]+'deg)';
+  var bt=keyed(BK,t)[0],y=t<.45?-16*(1-oc(t/.45)):0;if(lk>0&&lk<.4)y=-7*Math.sin(lk/.4*Math.PI)*(1-lk/.4);
+  pose(bk,{x:0,y:y,ry:bt,s:BS,hide:!bo,g:1});
+  // lighting follows the camera too
+  var lg0=(t<2?1-.12*(1-oc(t/2)):1);bk.root.style.filter='none';
+  // end: the book itself parts into lozenges and drops away
+  SH.forEach(function(s){if(!cut){s.r.style.display='none';return}s.r.style.display='block';
+    var z,yy=0,rz=0,ry=0;
+    if(e>.12){var u=Math.max(0,e-.12-(1-(s.y+BH/2)/BH)*.28-s.f0*.1);z=Z0+s.d*160*sm(u/.4);yy=2600*u*u;rz=(s.f0-.5)*160*u;ry=(s.d-.5)*200*u;if(yy>1100){s.r.style.display='none';return}}
+    else z=lerp(Z0,s.z,sp);
+    var m=(P-z)/(P-Z0);s.r.style.transform=(e>.12?'rotateY('+(-20*(1-sm((e-.12)/.3)))+'deg) ':'')+'translate3d('+s.x*m+'px,'+(s.y*m+yy)+'px,'+z+'px) rotateY('+ry+'deg) rotateZ('+rz+'deg) scale3d('+m/K+','+m/K+','+m/K+')'});
+  var gq=cl((lk-.4)/.9);gl.style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;gl.style.left=(-60+170*gq)+'%';
+  $('flash').style.opacity=lk>0&&lk<.3?.35*(1-lk/.3):0;
+  $('scr').style.opacity=sm((k[4]-1.14)/.25);
+  // words: letters slide into line as if the eye were moving to the right spot
+  W.forEach(function(o){var v=t>=o.s&&t<o.o+.25;o.m.style.display=v?'block':'none';if(!v)return;
+    var a=o.s<0?0:1-oc((t-o.s)/.5),b=ic((t-o.o)/.24);
+    o.L.forEach(function(l){l.e.style.transform='translate('+(l.d*34*a-l.d*30*b).toFixed(1)+'px,'+(a*a*44*(1+l.d*.3)-b*56).toFixed(1)+'px)'})});
+  NT.forEach(function(o){var v=t>=o.s&&t<o.o+.22;o.e.style.display=v?'block':'none';if(!v)return;
+    var a=o.s<0?1:oc((t-o.s)/.45);o.e.style.opacity=a*(1-sm((t-o.o)/.2));o.e.style.transform='translateX('+((1-a)*16)+'px)'});
+  var l=oc((e-.75)/.55);$('lgo').style.opacity=e>0?l:0;$('lgo').style.transform='scale('+lerp(1.12,1,l)+')';
+  [['e0',.9],['e1',.95],['e2',1.08],['e3',1.18],['e4',1.3]].forEach(function(a){var q=oc((e-a[1])/.45),n=$(a[0]);n.style.opacity=e>0?q:0;n.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=e>1.9?((e-1.9)%1.3)/1.3:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);
+</script></body></html>
