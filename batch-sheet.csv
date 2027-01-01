@@ -257,8 +257,13 @@ reel_id,date_et,time_et,account,type,hook,body,cta,template,book,file,status,met
 1230-03,2026-12-30,15:00,main,TRIAL_REEL,O5,v3 body,v3 end card,v3,sn,batch-2026-12-30/1230-03_O5_sn.mp4,published (auto-share off),494009695,,rijal-05
 1230-04,2026-12-30,18:00,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,mt,batch-2026-12-30/1230-04_O4_mt.mp4,published (auto-share off),494009754,,haiyyah-05
 1230-05,2026-12-30,21:00,main,TRIAL_REEL,O1,v3 body,v3 end card,v3,sth,batch-2026-12-30/1230-05_O1_sth.mp4,published (auto-share off),494009811,,nooniyyah-05
-1231-01,2026-12-31,09:22,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,sb9,batch-2026-12-31/1231-01_O4_sb9.mp4,scheduled (auto-share off),496188617,,haiyyah-02
-1231-02,2026-12-31,12:16,main,TRIAL_REEL,O1,v3 body,v3 end card,v3,tp,batch-2026-12-31/1231-02_O1_tp.mp4,scheduled (auto-share off),496188653,,laamiyyah-05
-1231-03,2026-12-31,15:11,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,ft,batch-2026-12-31/1231-03_O3_ft.mp4,scheduled (auto-share off),496188682,,rijal-06
-1231-04,2026-12-31,18:05,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,bi,batch-2026-12-31/1231-04_O6_bi.mp4,scheduled (auto-share off),496188716,,haiyyah-06
-1231-05,2026-12-31,21:00,main,TRIAL_REEL,O5,v3 body,v3 end card,v3,pi,batch-2026-12-31/1231-05_O5_pi.mp4,scheduled (auto-share off),496188740,,nooniyyah-06
+1231-01,2026-12-31,09:22,main,TRIAL_REEL,O4,v3 body,v3 end card,v3,sb9,batch-2026-12-31/1231-01_O4_sb9.mp4,published (auto-share off),496188617,,haiyyah-02
+1231-02,2026-12-31,12:16,main,TRIAL_REEL,O1,v3 body,v3 end card,v3,tp,batch-2026-12-31/1231-02_O1_tp.mp4,published (auto-share off),496188653,,laamiyyah-05
+1231-03,2026-12-31,15:11,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,ft,batch-2026-12-31/1231-03_O3_ft.mp4,published (auto-share off),496188682,,rijal-06
+1231-04,2026-12-31,18:05,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,bi,batch-2026-12-31/1231-04_O6_bi.mp4,published (auto-share off),496188716,,haiyyah-06
+1231-05,2026-12-31,21:00,main,TRIAL_REEL,O5,v3 body,v3 end card,v3,pi,batch-2026-12-31/1231-05_O5_pi.mp4,published (auto-share off),496188740,,nooniyyah-06
+0101-01,2027-01-01,09:00,main,TRIAL_REEL,O1,v3 body,v3 end card,v3,zad,batch-2027-01-01/0101-01_O1_zad.mp4,awaiting yes,,,laamiyyah-06
+0101-02,2027-01-01,12:00,main,TRIAL_REEL,O3,v3 body,v3 end card,v3,fh,batch-2027-01-01/0101-02_O3_fh.mp4,awaiting yes,,,rijal-07
+0101-03,2027-01-01,15:00,main,TRIAL_REEL,O5,v3 body,v3 end card,v3,ks,batch-2027-01-01/0101-03_O5_ks.mp4,awaiting yes,,,haiyyah-07
+0101-04,2027-01-01,18:00,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,sn,batch-2027-01-01/0101-04_O6_sn.mp4,awaiting yes,,,nooniyyah-07
+0101-05,2027-01-01,21:00,main,TRIAL_REEL,O6,v3 body,v3 end card,v3,sb,batch-2027-01-01/0101-05_O6_sb.mp4,awaiting yes,,,haiyyah-08
