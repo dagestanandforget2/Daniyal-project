@@ -1,0 +1,143 @@
+<!--FONTS Chonburi:chonburi:latin:400:normal;Niramit:niramit:latin:500,600:normal -->
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Half Turn</title>
+<style>
+/*FONTS*/
+:root{--hd:'Chonburi',serif;--ui:'Niramit',sans-serif}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:540px;height:960px;overflow:hidden;background:#F4CEC4}
+canvas{position:absolute;left:0;top:0;width:540px;height:960px}
+#rig{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+.st3d{position:absolute;inset:0;perspective:1600px;perspective-origin:270px 495px}
+.cam{position:absolute;left:270px;top:495px;width:0;height:0;transform-style:preserve-3d}
+.cam *{transform-style:preserve-3d;position:absolute}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transform-style:flat !important;background-size:100% 100%;background-repeat:no-repeat}
+.face *{transform-style:flat !important}
+.paperx{background:repeating-linear-gradient(to right,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+.papery{background:repeating-linear-gradient(to bottom,#f4f1ea 0 3.5px,#d9d3c4 3.5px 6px)}
+#glint{position:absolute;left:-60%;top:-20%;width:45%;height:140%;background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,232,170,.6),rgba(255,240,190,0));transform:rotate(18deg);opacity:0;mix-blend-mode:screen}
+.ctr{position:absolute;left:0;width:540px;text-align:center;opacity:0;color:#4A1738}
+#lgo{position:absolute;left:197px;top:146px;width:146px;height:146px;mix-blend-mode:multiply;opacity:0}
+.pill{display:inline-block;background:#4A1738;color:#FFE9DC;font-family:var(--ui);font-weight:600;font-size:22px;padding:13px 34px 14px;border-radius:999px}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;pointer-events:none;background:url(assets/grain.png);background-size:128px 128px}
+.pre{position:absolute;opacity:0;pointer-events:none;width:2px;height:2px}
+</style></head><body>
+<div id="stage">
+ <canvas id="cv" width="1080" height="1920"></canvas>
+ <div id="rig"><div class="st3d"><div class="cam" id="cam"></div></div></div>
+ <canvas id="ct" width="1080" height="1920"></canvas>
+ <img id="lgo" src="assets/logo_dark.png" alt="Dar Al Athari">
+ <div class="ctr" id="e0" style="top:306px;font-family:var(--ui);font-weight:600;font-size:18px">The Pillars of Islam &amp; Iman</div>
+ <div class="ctr" id="e1" style="top:332px;font-family:var(--hd);font-size:45px;line-height:1.3">daralathari.com</div>
+ <div class="ctr" id="e2" style="top:398px;font-family:var(--ui);font-weight:500;font-size:18px">Shipped from New Jersey.</div>
+ <div class="ctr" id="e3" style="top:448px"><span class="pill" id="btn">Browse the books</span></div>
+ <div class="ctr" id="e4" style="top:520px;font-family:var(--ui);font-weight:600;font-size:16px">Link in bio</div>
+ <img class="pre" id="iF" src="assets/pi_front.jpg"><img class="pre" id="iS" src="assets/pi_spine.jpg">
+ <div class="pre" style="font-family:var(--hd)">a</div><div class="pre" style="font-family:var(--ui);font-weight:500">a</div><div class="pre" style="font-family:var(--ui);font-weight:600">a</div>
+ <div id="grain"></div>
+</div>
+<script>/*LIB*/
+var D2R=Math.PI/180,P=1600,CY=495,BS=1.6,BW=188*BS,BH=300*BS,BD=23*BS,HZ=195,CT=BH/2,RD=232,E=15.0,LAND=6.6,UP=5.0;
+var ROSE='#F4CEC4',MUL='#4A1738',CORAL='#E5573F',AMBER='#F2AE4E';
+setLight([.1,-.3,.95],.52,.56);
+var cam=$('cam'),bk=makeBook(cam,'pi');
+var gl=document.createElement('div');gl.id='glint';bk.f.front.appendChild(gl);
+function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+var c=$('cv').getContext('2d'),d=$('ct').getContext('2d'),oc1=mk(1080,700),o1=oc1.getContext('2d'),tx=mk(1080,360),tc=tx.getContext('2d');
+function pr(a,b,t){return cl((t-a)/(b-a))}
+function wob(y,t,a){return a*Math.sin(9*Math.log(y+16)-t*3.1)*(2.2+y*.045)+a*Math.sin(23*Math.log(y+30)+t*2.1)*(.6+y*.012)}
+
+// half a disc standing on, or lying in, the water. dir -1 up, 1 down. a = how wet it is
+function half(g,r,dir,col,a,t){g.beginPath();var y,L=[],s=1.5;
+  for(y=0;y<=r;y+=s){var w=Math.sqrt(Math.max(0,r*r-y*y)),f=wob(y,t,a);L.push([w,f,y])}
+  L.forEach(function(q,i){g[i?'lineTo':'moveTo'](-q[0]+q[1],dir*q[2])});for(var i=L.length-1;i>=0;i--)g.lineTo(L[i][0]+L[i][1],dir*L[i][2]);
+  g.closePath();g.fillStyle=col;g.fill()}
+var GL=[];for(var i=0;i<46;i++)GL.push([rnd(),rnd(),rnd(),rnd()]);
+function glints(g,dir,col,a,t){if(a<.02)return;g.fillStyle=col;GL.forEach(function(q){var y=10+q[0]*q[0]*560,w=(10+q[1]*60)*(.35+y/260),x=(q[2]-.5)*760+Math.sin(t*.7+q[3]*9)*12,h=1+y/190;
+  g.globalAlpha=a*(.10+.22*Math.pow(.5+.5*Math.sin(t*1.7+q[3]*20),2));g.beginPath();g.ellipse(x,dir*y,w/2,h,0,0,7);g.fill()});g.globalAlpha=1}
+function sky(g,dir,c0,c1){var l=g.createLinearGradient(0,0,0,dir*700);l.addColorStop(0,c0);l.addColorStop(1,c1);g.fillStyle=l;g.fillRect(-1700,dir<0?-1700:0,3400,1700)}
+function world(g,R,t){var n=sm(pr(40,140,R)),rA=n,rB=1-n; // wetness of side A (rose) and side B (mulberry)
+  g.save();g.translate(0,HZ);g.rotate(R*D2R);
+  sky(g,-1,'#F9DDD3','#EFBDB4');sky(g,1,'#5A1F44','#391029');
+  half(g,RD,-1,CORAL,rA,t);half(g,RD,1,AMBER,rB,t);
+  glints(g,-1,'#FFF6EE',rA*1.6,t);glints(g,1,'#F3A7A0',rB,t);
+  g.fillStyle='rgba(255,240,228,.75)';g.fillRect(-1700,-.8,3400,1.6);
+  g.restore()}
+
+// the book's own reflection: each face mirrored in the water line, solved column by column
+function faceCols(g,img,x0,z0,x1,z1,shade,lift){var X0=x0*P/(P-z0),X1=x1*P/(P-z1);if(X1-X0<.6)return;
+  var dx=x1-x0,dz=z1-z0,st=1;for(var X=X0;X<X1;X+=st){var u=(X*(P-z0)-P*x0)/(P*dx+X*dz);u=cl(u);var k=P/(P-(z0+u*dz)),top=CT*k+2*lift-CT,h=BH*k;
+    g.drawImage(img,u*(img.naturalWidth-3),0,2.5,img.naturalHeight,540+X*2,(top+h)*2,2*st+.8,-h*2)}
+  g.fillStyle='rgba(0,0,0,'+shade+')';g.globalCompositeOperation='source-atop';g.fillRect(540+X0*2,0,(X1-X0)*2,700);g.globalCompositeOperation='source-over'}
+function reflect(g,ry,lift,al,wat,t){if(al<.02)return;var s=Math.sin(ry*D2R),q=Math.cos(ry*D2R);
+  function W(x,z){return[x*q+z*s,-x*s+z*q]}
+  o1.setTransform(1,0,0,1,0,0);o1.clearRect(0,0,1080,700);
+  // the canvas is flipped per column by drawing with a negative height
+  var a=W(-BW/2,BD/2),b=W(BW/2,BD/2),e=W(-BW/2,-BD/2);
+  faceCols(o1,$('iF'),a[0],a[1],b[0],b[1],.1,lift);
+  if(s>0.01)faceCols(o1,$('iS'),e[0],e[1],a[0],a[1],.3,lift);
+  o1.globalCompositeOperation='source-atop';o1.fillStyle=wat;o1.globalAlpha=.3;o1.fillRect(0,0,1080,700);o1.globalAlpha=1;
+  o1.globalCompositeOperation='destination-out';var l=o1.createLinearGradient(0,0,0,470);l.addColorStop(0,'rgba(0,0,0,.05)');l.addColorStop(1,'rgba(0,0,0,.72)');o1.fillStyle=l;o1.fillRect(0,0,1080,700);o1.globalCompositeOperation='source-over';
+  g.globalAlpha=al;for(var y=0;y<346;y+=1.5)g.drawImage(oc1,0,y*2,1080,3,-270+wob(y+18,t,1),CT+y,540,1.9);g.globalAlpha=1}
+
+var RG=[[.32,1],[.62,.6],[1.9,.35],[4.96,.9],[LAND,1.3],[LAND+.16,1],[LAND+.36,.7],[LAND+.62,.45],[9.2,.3],[12.1,.8],[12.35,.5],[13.5,.6]];
+function rings(g,t,n){g.save();g.beginPath();g.rect(-1700,HZ+1,3400,1500);g.clip();
+  RG.forEach(function(q){var a=t-q[0];if(a<0||a>2.4)return;var r=150+oc(a/2.4)*330,al=q[1]*(1-sm(a/2.4))*.8;
+    g.strokeStyle=n>.5?'#FFF8F0':'#F6B9A8';g.globalAlpha=Math.min(1,al);g.lineWidth=1+3.2*(1-a/2.4);g.beginPath();g.ellipse(0,CT,r,r*.17,0,0,7);g.stroke()});g.restore();g.globalAlpha=1}
+var DR=[];for(i=0;i<64;i++)DR.push([rnd(),rnd(),rnd(),rnd()]);
+function drops(g,t){DR.forEach(function(q,i){var l=i>=24,a=t-(l?LAND:UP)-q[3]*.05;if(a<0)return;var sd=i%2?1:-1,x=sd*(70+q[0]*90)+sd*(40+q[1]*330)*a,y=CT-(l?300+q[2]*520:200+q[2]*330)*a+950*a*a;if(y>CT+30+q[1]*40)return;
+  g.fillStyle=l?(i%3?'#F9D9CF':AMBER):(i%3?'#6B2A52':CORAL);var r=1.6+q[0]*4.2;g.beginPath();g.ellipse(x,y,r,r*1.25,0,0,7);g.fill()})}
+
+// ---- words surface out of the water and sink back into it
+var W=[[-1,2.4,'The Pillars of Islam','& Iman, by Sheikh Zeno.','Sheikh Muhammad bin Jamil Zeno. English hardcover.'],
+ [2.75,4.3,'Its title in Arabic','and in English.','Gold lettering, with a crimson panel.'],
+ [LAND+.12,8.55,'Deep green boards,','lettered in gold.','One volume, in English, from Darussalam.'],
+ [8.85,10.2,'Written by Sheikh','Muhammad bin Jamil Zeno.','As named on the front cover.'],
+ [10.5,11.7,'Published by','Darussalam.','The emblem sits at the foot of the cover.'],
+ [12.0,13.3,'The spine carries','both titles too.','Arabic above, English below.'],
+ [13.55,14.8,'Shipped worldwide','from New Jersey.','Order at daralathari.com']];
+var FS={};
+function fit(a,b){var s=43;do{tc.font='400 '+s+'px Chonburi';s-=.5}while(Math.max(tc.measureText(a).width,tc.measureText(b).width)>431);return s+.5}
+function words(g,t,n){W.forEach(function(w,i){if(t<w[0]||t>w[1]+.3)return;
+  var a=w[0]<0?0:1-oc((t-w[0])/.62),b=ic((t-w[1])/.3),amp=a*30+b*34,al=(w[0]<0?1:sm((t-w[0])/.2))*(1-sm((t-w[1]-.06)/.22));
+  tc.setTransform(2,0,0,2,0,0);tc.clearRect(0,0,540,180);var s=FS[i]||(FS[i]=fit(w[2],w[3]));
+  tc.textBaseline='alphabetic';tc.fillStyle=n>.5?'#FFE6DA':MUL;tc.font='400 '+s+'px Chonburi';tc.fillText(w[2],40,46);tc.fillText(w[3],40,46+s*1.14);
+  tc.fillStyle=n>.5?'#F3B9A9':'#7A2B4C';tc.font='600 17px Niramit';tc.fillText(w[4],41,46+s*1.14+31);
+  g.globalAlpha=al;var Y=92+a*16+b*12;
+  if(amp<.15)g.drawImage(tx,0,Y,540,180);else for(var y=0;y<180;y+=1.5)g.drawImage(tx,0,y*2,1080,3,amp*Math.sin(y*.13-t*13)+amp*.35*Math.sin(y*.31+t*9),Y+y,540,1.6);
+  g.globalAlpha=1})}
+function edge(g,y,t,a,up){g.beginPath();g.moveTo(-5,up?-20:980);for(var x=-5;x<=545;x+=5)g.lineTo(x,y+a*(Math.sin(x*.021+t*2.6)+.5*Math.sin(x*.049-t*1.9)));g.lineTo(545,up?-20:980);g.closePath();g.fill()}
+
+function fx(u,v){return[(u-.5)*BW,(v-.5)*BH]}
+var T1=fx(.515,.385),T2=fx(.51,.745),T3=fx(.515,.843);
+var CK=[[0,0,-4,1.05],[2.0,0,0,1],[2.4,0,0,1],[3.05,T1[0],T1[1]-16,1.5],[4.2,T1[0],T1[1]-12,1.56],[4.95,0,4,.95],[6.4,0,4,.95],[LAND+.1,0,0,1.03],[7.3,0,0,1],[8.55,0,-2,1.03],
+ [9.2,T2[0],T2[1]-20,1.72],[10.2,T2[0],T2[1]-18,1.78],[10.8,T3[0],T3[1]-30,2.35],[11.7,T3[0],T3[1]-28,2.45],[12.35,0,-8,.96],[13.3,0,-8,.98],[13.9,0,0,.97],[E,0,4,1.0],[18,0,4,1]];
+var BK=[[0,31],[2.0,0],[UP-.05,0],[LAND,360],[11.7,360],[12.4,430],[13.3,425],[13.95,390],[E+.3,383]];
+window.__seek=function(t){
+  var k=keyed(CK,t),ry=keyed(BK,t)[0];if(t<2){var q0=oc(t/2);k=[0,lerp(-4,0,q0),lerp(1.05,1,q0)];ry=lerp(31,0,q0)}
+  var e=t-E,lk=t-LAND,sh=lk>0&&lk<.4?Math.sin(lk*46)*5*(1-lk/.4):0;
+  var ro=io(pr(UP,6.5,t)),R=180*ro+(t>6.5?4*Math.sin((t-6.5)*7)*Math.exp(-(t-6.5)*2.6):0),n=ro;
+  var ap=pr(UP,LAND,t),lift=t<.34?7*(1-ic(t/.34)):ap>0&&ap<1?4*105*ap*(1-ap):0;
+  var bob=(1-pr(2.2,2.5,t))*Math.sin(t*2.4)*0;
+  function camT(g){g.setTransform(2,0,0,2,0,0);g.translate(270+sh*.3,CY+sh);g.scale(k[2],k[2]);g.translate(-k[0],-k[1])}
+  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,540,960);camT(c);
+  world(c,R,t);
+  var still=(ap>0&&ap<1)?Math.max(1-sm(ap/.12),sm((ap-.9)/.1)):1;
+  rings(c,t,n);reflect(c,ry,lift,.92*still,n>.5?'#F0BDB4':'#4A1738',t);
+  $('rig').style.transform='translate('+(270+sh*.3)+'px,'+(CY+sh)+'px) scale('+k[2]+') translate('+(-270-k[0])+'px,'+(-CY-k[1])+'px)';
+  pose(bk,{x:0,y:-lift,ry:ry,rz:ap>0&&ap<1?-11*Math.sin(ap*Math.PI*2):0,rx:ap>0&&ap<1?9*Math.sin(ap*Math.PI):0,s:BS,hide:e>.95});
+  var gq=cl((lk-.35)/.9);gl.style.opacity=gq>0&&gq<1?Math.sin(gq*Math.PI):0;gl.style.left=(-60+170*gq)+'%';
+  // top layer
+  d.setTransform(2,0,0,2,0,0);d.clearRect(0,0,540,960);
+  if(t>UP-.1&&t<8.2){camT(d);drops(d,t);d.setTransform(2,0,0,2,0,0)}
+  var pz=sm((k[2]-1.12)/.3);if(pz>0){var y=lerp(-30,252,pz);d.fillStyle=n>.5?AMBER:CORAL;edge(d,y+7,t,4,1);d.fillStyle=n>.5?'#4F1A3C':'#F6D3C9';edge(d,y,t,4,1)}
+  if(t<E)words(d,t,n);
+  if(e>0){var q=io(e/.95),am=16*(1-sm((e-.3)/.8));d.fillStyle=CORAL;edge(d,lerp(800,-60,io((e+.04)/.9)),t,am,0);d.fillStyle='#F8D8CE';edge(d,lerp(840,-50,io((e-.06)/.92)),t+.6,am,0);
+    // the closing view: the same sun, back on the water
+    var u=oc((e-1.02)/.9),v=oc((e-.6)/.5);if(v>0){d.save();d.beginPath();d.rect(0,0,540,780);d.clip();d.translate(270,780+(1-u)*165);half(d,158,-1,CORAL,0,t);d.restore();
+      d.save();d.translate(270,780);d.beginPath();d.rect(-270,0,540,200);d.clip();d.translate(0,(1-v)*200);sky(d,1,'#5A1F44','#391029');half(d,158*u,1,AMBER,1,t);glints(d,1,'#F3A7A0',1,t);d.restore()}}
+  var l=oc((e-.75)/.55);$('lgo').style.opacity=e>0?l:0;$('lgo').style.transform='scale('+lerp(1.12,1,l)+')';
+  [['e0',.9],['e1',.95],['e2',1.08],['e3',1.18],['e4',1.3]].forEach(function(a){var q=oc((e-a[1])/.45),m=$(a[0]);m.style.opacity=e>0?q:0;m.style.transform='translateY('+((1-q)*16)+'px)'});
+  var pp=e>1.9?((e-1.9)%1.3)/1.3:0;$('btn').style.transform='scale('+(1+.045*sm(pp/.25)*(1-sm((pp-.25)/.25)))+')';
+};
+window.__seek(0);document.fonts.ready.then(function(){FS={};window.__seek(0)});window.addEventListener('load',function(){window.__seek(0)});
+</script></body></html>
